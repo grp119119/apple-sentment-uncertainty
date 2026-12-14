@@ -76,8 +76,9 @@ class VisualEmotionDetector:
         self.idx_to_class = {i: cls_name for i, cls_name in enumerate(HSEMOTION_CLASSES)}
 
     def _preprocess_face(self, img: np.ndarray) -> np.ndarray:
-        # BGR 格式输入预处理 (ImageNet 均值方差归一化)
-        x = cv2.resize(img, (self.img_size, self.img_size)) / 255.0
+        # 将 OpenCV BGR 人脸裁剪图转为 HSEmotion 要求的 RGB，再做 ImageNet 均值方差归一化
+        rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        x = cv2.resize(rgb, (self.img_size, self.img_size)) / 255.0
         x[..., 0] = (x[..., 0] - 0.485) / 0.229
         x[..., 1] = (x[..., 1] - 0.456) / 0.224
         x[..., 2] = (x[..., 2] - 0.406) / 0.225
@@ -88,7 +89,7 @@ class VisualEmotionDetector:
         image_input: str | Path | np.ndarray,
         source: PerceptionSource = PerceptionSource.OFFLINE_DATASET,
     ) -> PerceptionRecord:
-        """Detect face and predict facial emotion distribution from a file or array."""
+        """Detect face and predict facial emotion distribution from a file or OpenCV BGR array."""
         start_time = time.perf_counter()
         now = time.time()
 

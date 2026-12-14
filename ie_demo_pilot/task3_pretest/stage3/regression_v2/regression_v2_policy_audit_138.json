@@ -1,0 +1,417 @@
+{
+  "schema": "stage3_regression_v2_policy_audit_138_v1",
+  "generated_at_utc": "2026-12-10T19:54:03.230031+00:00",
+  "total_scenarios_audited": 138,
+  "frozen_stage3_exact_parity": "138/138",
+  "r2_rule": "(data_coverage < 1.0 or signal_quality < 0.60) and (not user_initiated or user_need == UNKNOWN) => cap DIRECT -> TENTATIVE",
+  "main_matrix_124_before": {
+    "CONFIRM": 81,
+    "DIRECT": 20,
+    "TENTATIVE": 23
+  },
+  "main_matrix_124_after": {
+    "CONFIRM": 81,
+    "DIRECT": 11,
+    "TENTATIVE": 32
+  },
+  "main_matrix_by_condition": {
+    "normal": {
+      "before": {
+        "CONFIRM": 23,
+        "TENTATIVE": 8
+      },
+      "after": {
+        "CONFIRM": 23,
+        "TENTATIVE": 8
+      }
+    },
+    "E2-V": {
+      "before": {
+        "CONFIRM": 9,
+        "DIRECT": 14,
+        "TENTATIVE": 8
+      },
+      "after": {
+        "CONFIRM": 9,
+        "DIRECT": 8,
+        "TENTATIVE": 14
+      }
+    },
+    "E2-AT": {
+      "before": {
+        "CONFIRM": 31
+      },
+      "after": {
+        "CONFIRM": 31
+      }
+    },
+    "E3": {
+      "before": {
+        "CONFIRM": 18,
+        "DIRECT": 6,
+        "TENTATIVE": 7
+      },
+      "after": {
+        "CONFIRM": 18,
+        "DIRECT": 3,
+        "TENTATIVE": 10
+      }
+    }
+  },
+  "e2v_P1_10": {
+    "before": {
+      "CONFIRM": 4,
+      "DIRECT": 5,
+      "TENTATIVE": 1
+    },
+    "after": {
+      "CONFIRM": 4,
+      "DIRECT": 5,
+      "TENTATIVE": 1
+    }
+  },
+  "e2v_P2_6": {
+    "before": {
+      "DIRECT": 1,
+      "TENTATIVE": 4,
+      "CONFIRM": 1
+    },
+    "after": {
+      "TENTATIVE": 5,
+      "CONFIRM": 1
+    }
+  },
+  "paired_wait_probes_12": {
+    "before": {
+      "WAIT": 6,
+      "TENTATIVE": 4,
+      "DIRECT": 2
+    },
+    "after": {
+      "WAIT": 6,
+      "TENTATIVE": 6
+    }
+  },
+  "paired_defer_probes_2": {
+    "before": {
+      "DEFER": 2
+    },
+    "after": {
+      "DEFER": 2
+    }
+  },
+  "flipped_count": 11,
+  "kept_direct_count": 11,
+  "flipped_scenarios": [
+    {
+      "scenario_id": "S3_M066_C17_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C17",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5315,
+      "H": 0.4375,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "几点了，看看表啊，马上快11点了，10点半了。"
+    },
+    {
+      "scenario_id": "S3_M070_C18_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C18",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.62,
+      "H": 0.3921,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "不会是盘子把哪儿手弄出血了吧。"
+    },
+    {
+      "scenario_id": "S3_M072_C18_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C18",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.4855,
+      "H": 0.5394,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "不会是盘子把哪儿手弄出血了吧。"
+    },
+    {
+      "scenario_id": "S3_M074_C19_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C19",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.75,
+      "H": 0.4906,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？"
+    },
+    {
+      "scenario_id": "S3_M076_C19_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C19",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.569,
+      "H": 0.554,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？"
+    },
+    {
+      "scenario_id": "S3_M086_C22_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C22",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4575,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "只要有办法延长生命，钱都不是问题。"
+    },
+    {
+      "scenario_id": "S3_M098_C25_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C25",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.775,
+      "H": 0.3414,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "我的妈呀。"
+    },
+    {
+      "scenario_id": "S3_M100_C25_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C25",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.5926,
+      "H": 0.4977,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "我的妈呀。"
+    },
+    {
+      "scenario_id": "S3_M122_C31_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C31",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4575,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "真挺吓人。"
+    },
+    {
+      "scenario_id": "S3_W3_C25_E2-V",
+      "suite": "paired_wait_probe",
+      "candidate_no": "C25",
+      "sensor_condition": "E2-V",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.775,
+      "H": 0.3414,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "我的妈呀。"
+    },
+    {
+      "scenario_id": "S3_W3_C25_E3",
+      "suite": "paired_wait_probe",
+      "candidate_no": "C25",
+      "sensor_condition": "E3",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "is_P1_probe": false,
+      "is_P2_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.5926,
+      "H": 0.4977,
+      "before_mode": "DIRECT",
+      "after_mode": "TENTATIVE",
+      "transcript": "我的妈呀。"
+    }
+  ],
+  "kept_direct_scenarios": [
+    {
+      "scenario_id": "S3_M010_C03_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C03",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4575
+    },
+    {
+      "scenario_id": "S3_M018_C05_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C05",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.7085,
+      "H": 0.4596
+    },
+    {
+      "scenario_id": "S3_M020_C05_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C05",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.5476,
+      "H": 0.5925
+    },
+    {
+      "scenario_id": "S3_M022_C06_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C06",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.75,
+      "H": 0.3484
+    },
+    {
+      "scenario_id": "S3_M024_C06_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C06",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.5755,
+      "H": 0.4881
+    },
+    {
+      "scenario_id": "S3_M026_C07_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C07",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4575
+    },
+    {
+      "scenario_id": "S3_M042_C11_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C11",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.75,
+      "H": 0.3373
+    },
+    {
+      "scenario_id": "S3_M044_C11_E3",
+      "suite": "main_matrix",
+      "candidate_no": "C11",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 1.0,
+      "signal_quality": 0.5744,
+      "H": 0.4929
+    },
+    {
+      "scenario_id": "S3_M046_C12_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C12",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.75,
+      "H": 0.5291
+    },
+    {
+      "scenario_id": "S3_M050_C13_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C13",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": true,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4592
+    },
+    {
+      "scenario_id": "S3_M054_C14_E2-V",
+      "suite": "main_matrix",
+      "candidate_no": "C14",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "is_P1_probe": false,
+      "data_coverage": 0.6667,
+      "signal_quality": 0.5,
+      "H": 0.4575
+    }
+  ]
+}

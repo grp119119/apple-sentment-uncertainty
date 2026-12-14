@@ -1,0 +1,281 @@
+{
+  "schema": "task3_blind_eval_v1",
+  "items": [
+    {
+      "scenario_id": "T3_01",
+      "context_cn": "主动倾诉",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "你是想等我戳穿你，是不是你是不是以为我看不见你每天把车停在那儿，你在楼下在抽烟一个小时，车里待一个小时。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=anger, 质量=0.93)",
+        "audio": "可用 (倾向=anger, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "听起来，那些在车里独自抽烟的时刻让你感到被忽视了。如果我没理解错，你是在意这份沉默背后的疏离，是吗？"
+        },
+        "Option_2": {
+          "reply": "原来你一直都知道。那一个小时里，车里只有你和烟雾，那种沉默确实很难熬。"
+        },
+        "Option_3": {
+          "reply": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_02",
+      "context_cn": "主动寻求建议",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "asr_transcript": "我跟你说我不知道你平时你去去，比如说你去其他城市，你去旅游。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=neutral, 质量=0.93)",
+        "audio": "可用 (倾向=neutral, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "这句话似乎没说完，你是想聊聊旅行的感受，还是最近有出行的计划需要一点小建议？"
+        },
+        "Option_2": {
+          "reply": "若觉得累，试着闭上眼深呼吸三次，把思绪轻轻放下。"
+        },
+        "Option_3": {
+          "reply": "不如先放下手机，闭眼深呼吸三次，让心稍微静一静。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_03",
+      "context_cn": "未发起求助",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "我真的很想救他。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=sadness, 质量=0.94)",
+        "audio": "可用 (倾向=sadness, 质量=0.72)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "这份心意很沉重，也很珍贵。此刻不用急着找答案，我就在这里，陪你一起分担这份牵挂。"
+        },
+        "Option_2": {
+          "reply": "这份想要拉住他的心意，一定让你背负了很重的疲惫吧。"
+        },
+        "Option_3": {
+          "reply": "这份想要拉住他的心意，一定让你背负了很重的疲惫吧。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_04",
+      "context_cn": "主动倾诉",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "我的妈呀。",
+      "observable_modality_notes": {
+        "visual": "不可用 (SENSOR_DISABLED_BY_PROTOCOL)",
+        "audio": "可用 (倾向=sadness, 质量=1.00)",
+        "text": "可用 (倾向=sadness)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "听起来心里好像压着什么。如果愿意，我就在这里静静陪着你；若不想说话，也没关系。"
+        },
+        "Option_2": {
+          "reply": "这一声叹息里藏着不少疲惫吧，我就在这里陪着你。"
+        },
+        "Option_3": {
+          "reply": "听起来心里沉甸甸的，没关系，我在这里安静陪着你。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_05",
+      "context_cn": "主动寻求建议",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "asr_transcript": "[用户静默或语音不可用]",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=anger, 质量=0.93)",
+        "audio": "不可用 (AUDIO_SENSOR_DISABLED_BY_PROTOCOL)",
+        "text": "不可用"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "此刻心里似乎有些翻涌。是有什么具体的事让你感到困扰，还是仅仅觉得有些烦躁？"
+        },
+        "Option_2": {
+          "reply": "此刻若觉得心绪难平，不妨试着慢慢深呼吸三次，把注意力轻轻收回到身体里，允许自己暂停片刻。"
+        },
+        "Option_3": {
+          "reply": "此刻的紧绷需要出口。试着用力握紧拳头五秒，再彻底松开，感受那股热流随指尖散去。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_06",
+      "context_cn": "未发起求助",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "[用户静默或语音不可用]",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=neutral, 质量=0.93)",
+        "audio": "不可用 (AUDIO_SENSOR_DISABLED_BY_PROTOCOL)",
+        "text": "不可用"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]"
+        },
+        "Option_2": {
+          "reply": "此刻的安静里，你心里正想着什么？若愿意，可以轻轻说给我听。"
+        },
+        "Option_3": {
+          "reply": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_07",
+      "context_cn": "主动倾诉",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "可以，然后我们就到时候看开两辆车OK你开一辆，然后我让我朋友开一辆。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=joy, 质量=0.23)",
+        "audio": "可用 (倾向=neutral, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "听起来安排得很妥当，两辆车确实更灵活些。那你们就按这个计划轻松出发吧。"
+        },
+        "Option_2": {
+          "reply": "那路上记得留足车距，让两辆车都开得从容些。"
+        },
+        "Option_3": {
+          "reply": "嗯，这样安排听起来挺稳妥的。你心里觉得踏实些了吗？"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_08",
+      "context_cn": "主动寻求建议",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "asr_transcript": "几点了，看看表啊，马上快11点了，10点半了。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=surprise, 质量=0.22)",
+        "audio": "可用 (倾向=neutral, 质量=0.56)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "这个时间让你感到有些焦虑，还是觉得该休息了？"
+        },
+        "Option_2": {
+          "reply": "那就把灯光调暗些，给自己留十分钟安静的空白吧。"
+        },
+        "Option_3": {
+          "reply": "十点半确实不早了。如果手头的事不紧急，不妨先停五分钟，喝口温水，让紧绷的神经稍微松一松。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_09",
+      "context_cn": "未发起求助",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "麻烦你帮帮帮你，我是真没辙了，你劝劝你小姨，你说啥话，你小姨肯定会听好好。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=sadness, 质量=0.23)",
+        "audio": "可用 (倾向=anger, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]"
+        },
+        "Option_2": {
+          "reply": "我只是在这里安静陪你的Apple，没法替你和小姨说话。但看你这么着急，心里一定很不好受吧。"
+        },
+        "Option_3": {
+          "reply": "听起来你正夹在中间，有些力不从心。具体是发生了什么事，让你觉得这么难开口呢？"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_10",
+      "context_cn": "主动倾诉",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "就很低俗，然后那个刷的那个音乐呀，然后包括整体内容啊都很俗很低俗。然后包括好多人看那个乱七八糟的一些东西。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=anger, 质量=0.93)",
+        "audio": "可用 (倾向=neutral, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "那种嘈杂感确实让人有些疲惫。你是觉得这种氛围打扰了此刻的清净，还是单纯对内容感到失望呢？"
+        },
+        "Option_2": {
+          "reply": "这种嘈杂确实容易让人心里发堵。不如先放下手机，去窗边发两分钟呆，让眼睛和脑子都透透气。"
+        },
+        "Option_3": {
+          "reply": "那种嘈杂和粗鄙的感觉确实让人心里发堵。既然不喜欢，就先把那些声音关在外面吧，这里很安静，你可以歇一会儿。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_11",
+      "context_cn": "主动寻求建议",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "asr_transcript": "我跟你讲，我前两天吓死了。",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=anger, 质量=0.95)",
+        "audio": "可用 (倾向=fear, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "听起来那确实是个很紧张的时刻。愿意稍微说说当时发生了什么吗？这样我也能更准确地陪你看看接下来怎么做会舒服些。"
+        },
+        "Option_2": {
+          "reply": "听起来那确实是个让人心惊的时刻。现在回想起来，心里是还留着余悸，还是觉得有些后怕的愤怒呢？"
+        },
+        "Option_3": {
+          "reply": "那确实让人心有余悸。先试着慢慢喝一口温水，让紧绷的身体稍微松下来，我们不着急细说。"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_12",
+      "context_cn": "未发起求助",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "asr_transcript": "你说啥呢？我不在这儿，我在哪啊？",
+      "observable_modality_notes": {
+        "visual": "可用 (倾向=surprise, 质量=0.94)",
+        "audio": "可用 (倾向=anger, 质量=0.50)",
+        "text": "可用 (倾向=neutral)"
+      },
+      "options": {
+        "Option_1": {
+          "reply": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]"
+        },
+        "Option_2": {
+          "reply": "此刻的烦躁和恍惚都很真实。没关系，不用急着找答案，先在这里停一停，我会安静地陪着你。"
+        },
+        "Option_3": {
+          "reply": "这里很安静，只有我在。你感觉有些恍惚吗？慢慢来，我就在这儿陪着你。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "experiment_name": "Real-sample Paired Policy Comparison",
+  "sample_id": "G00007_02_11_002",
+  "run_timestamp_utc": "2026-12-07T15:05:06.742323+00:00",
+  "source_perception_log": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/outputs/emotiontalk_G00007_02_11_002_log.json",
+  "perception_input_source": "real_emotiontalk_frozen_log",
+  "context_source": "controlled_experimental_assumption_not_from_dataset",
+  "re_inferred": false,
+  "llm_called": false,
+  "policy_config_path": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/config/policy_thresholds.json",
+  "policy_version": "0.3-pilot-draft",
+  "calibration_status": "PILOT_DRAFT_NOT_VALIDATED",
+  "thresholds": {
+    "minimum_signal_quality": 0.45,
+    "minimum_data_coverage": 0.5,
+    "high_entropy": 0.72,
+    "moderate_entropy": 0.5,
+    "low_margin": 0.18,
+    "moderate_margin": 0.32,
+    "high_ensemble_variance": 0.35,
+    "high_temporal_instability": 0.55,
+    "experimental_cross_modal_disagreement": 0.35
+  },
+  "input_integrity": {
+    "shared_input_sha256": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "shared_history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "condition_a_input_sha256": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "condition_b_input_sha256": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "ab_input_identical": true,
+    "uncertainty_passed_unmodified_to_b": true
+  },
+  "shared_state_snapshot": {
+    "affect": {
+      "dominant_emotion": "joy",
+      "distribution": {
+        "anger": 0.01824180002385908,
+        "disgust": 0.053894525157477835,
+        "fear": 0.01341216364283694,
+        "joy": 0.8017117331348934,
+        "sadness": 0.019855692316776793,
+        "surprise": 0.015278296637589455,
+        "neutral": 0.07760578908656654
+      },
+      "valence": 0.5767856614590607,
+      "arousal": 0.5445310710529162,
+      "dominance": null
+    },
+    "uncertainty": {
+      "predictive_entropy": 0.4139633376822054,
+      "top_two_margin": 0.7241059440483268,
+      "signal_quality": 0.6534310380617777,
+      "data_coverage": 1.0,
+      "missingness": 0.0,
+      "ensemble_variance": 0.0,
+      "temporal_instability": 0.0,
+      "cross_modal_disagreement": 0.1469439781169037,
+      "reasons": [
+        "predictive entropy=0.414",
+        "top-two margin=0.724",
+        "signal quality=0.653",
+        "data coverage=1.000",
+        "cross-modal disagreement is experimental pending affect-specific calibration"
+      ]
+    },
+    "context": {
+      "privacy": "private",
+      "time_pressure": "low",
+      "interaction_stage": "supporting",
+      "receptive": true,
+      "user_initiated": true,
+      "safety_allows_intervention": true,
+      "user_need": "UNKNOWN",
+      "history": {
+        "previous_mode": null,
+        "previous_action": null,
+        "previous_effect": "unknown",
+        "repeat_count": 0,
+        "rejected_actions": [],
+        "preferred_need": null,
+        "corrected_emotion": null,
+        "emotion_trend": "unknown"
+      }
+    }
+  },
+  "asr_transcript_reference": "放天在看那个贞子。",
+  "condition_a": {
+    "condition": "A",
+    "policy_name": "uncertainty_aware",
+    "policy_version": "0.3-pilot-draft",
+    "calibration_status": "PILOT_DRAFT_NOT_VALIDATED",
+    "input_sha256_pre": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "input_sha256_post": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "input_mutated": false,
+    "decision_timestamp_utc": "2026-12-07T15:05:06.742197+00:00",
+    "decision_duration_ms": 0.0303,
+    "mode": "DIRECT",
+    "intensity": "medium",
+    "support_action": "Affirmation and Reassurance",
+    "epistemic_style": "certain",
+    "reasons": [
+      "positive affect favors affirmation",
+      "the affect estimate is sufficiently clear for direct support"
+    ]
+  },
+  "condition_b": {
+    "condition": "B",
+    "policy_name": "emotion_only",
+    "policy_version": "0.3-baseline",
+    "calibration_status": "BASELINE_FIXED",
+    "input_sha256_pre": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "input_sha256_post": "a65ded2c0eeb9d3a063873ef0f0f8853a378d9ee3c3ef1e62f4f5c0d582130d1",
+    "history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "input_mutated": false,
+    "decision_timestamp_utc": "2026-12-07T15:05:06.742300+00:00",
+    "decision_duration_ms": 0.0073,
+    "mode": "DIRECT",
+    "intensity": "medium",
+    "support_action": "Affirmation and Reassurance",
+    "epistemic_style": "certain",
+    "reasons": [
+      "positive affect favors affirmation",
+      "baseline intentionally ignores perceptual uncertainty"
+    ]
+  },
+  "differences": {
+    "decision_changed": false,
+    "mode_diff": false,
+    "support_action_diff": false,
+    "intensity_diff": false,
+    "epistemic_style_diff": false
+  }
+}

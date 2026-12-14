@@ -1,0 +1,209 @@
+{
+  "WARNING": "UNBLINDING KEY",
+  "items": [
+    {
+      "scenario_id": "T3_01",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "TENTATIVE"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Direct_LLM",
+          "mode": "WAIT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_02",
+      "mapping": {
+        "Option_1": {
+          "condition": "Direct_LLM",
+          "mode": "CONFIRM"
+        },
+        "Option_2": {
+          "condition": "Ours",
+          "mode": "TENTATIVE"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_03",
+      "mapping": {
+        "Option_1": {
+          "condition": "Direct_LLM",
+          "mode": "DIRECT"
+        },
+        "Option_2": {
+          "condition": "Ours",
+          "mode": "TENTATIVE"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_04",
+      "mapping": {
+        "Option_1": {
+          "condition": "Direct_LLM",
+          "mode": "TENTATIVE"
+        },
+        "Option_2": {
+          "condition": "Ours",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_05",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "CONFIRM"
+        },
+        "Option_2": {
+          "condition": "Direct_LLM",
+          "mode": "TENTATIVE"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_06",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "WAIT"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Direct_LLM",
+          "mode": "WAIT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_07",
+      "mapping": {
+        "Option_1": {
+          "condition": "Direct_LLM",
+          "mode": "DIRECT"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Ours",
+          "mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_08",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "CONFIRM"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Direct_LLM",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_09",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "WAIT"
+        },
+        "Option_2": {
+          "condition": "Direct_LLM",
+          "mode": "CONFIRM"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_10",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "CONFIRM"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Direct_LLM",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_11",
+      "mapping": {
+        "Option_1": {
+          "condition": "Direct_LLM",
+          "mode": "CONFIRM"
+        },
+        "Option_2": {
+          "condition": "Ours",
+          "mode": "CONFIRM"
+        },
+        "Option_3": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "scenario_id": "T3_12",
+      "mapping": {
+        "Option_1": {
+          "condition": "Ours",
+          "mode": "WAIT"
+        },
+        "Option_2": {
+          "condition": "EmotionOnly",
+          "mode": "DIRECT"
+        },
+        "Option_3": {
+          "condition": "Direct_LLM",
+          "mode": "CONFIRM"
+        }
+      }
+    }
+  ]
+}

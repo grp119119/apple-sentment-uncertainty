@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微澜 · 研究者工作台</title><link rel="stylesheet" href="/style.css"><script src="/desk.js" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230a1929'/%3E%3Cpath d='M16 24Q3 19 5 10Q17 12 16 24Q29 19 27 10Q15 12 16 24M16 18Q9 11 16 4Q23 11 16 18' fill='%2394eedf'/%3E%3C/svg%3E">
+</head><body class="desk">
+<header><div class="brand"><i></i>微澜 <span>研究者工作台</span></div>
+<div class="nav"><span id="runMode"></span><span id="link">连接中</span><span id="perf">参与端 — FPS / — ms</span>
+<a href="/" target="_blank" rel="noopener">打开数字花园 ↗</a>
+<a href="/?view=sphere" target="_blank" rel="noopener">打开旧版粒子球 ↗</a></div></header>
+<main>
+<div class="toolbar">
+  <div><div class="overline" id="phase">STUDY 02　 /　PHASE 1B</div><h1 id="deskTitle">实时交互</h1></div>
+  <div class="actions"><button id="export">↓　导出会话 JSON</button><button id="void">作废本次会话</button><button id="stop" class="danger">■　紧急停止</button></div>
+</div>
+<section class="bar">
+  <label>对照条件<select id="condition"><option value="ours">ours · 不确定性感知</option><option value="baseline_emotion_only">baseline_emotion_only · 仅情绪</option></select></label>
+  <button class="solid" id="new">＋ 新被试会话</button>
+  <div class="status"><span id="status"></span><code id="session"></code></div>
+</section>
+<div class="hint" role="status" id="hint"></div>
+<section class="live-health" id="healthPanel" hidden>
+  <div class="row"><h2>设备与响应</h2><span id="workState" role="status"></span></div>
+  <div class="metrics">
+    <div>摄像头 · MAE-DFER<strong id="camera"></strong><span id="faces"></span></div>
+    <div>麦克风<strong id="microphone"></strong><meter id="level" min="0" max="1" value="0" aria-label="输入音量"></meter></div>
+    <div>语言后端<strong id="backend"></strong><span id="drops"></span></div>
+  </div>
+  <p class="mono" id="latency"></p>
+</section>
+<section class="garden-panel">
+ <div class="row"><h2>Digital Garden <span>数字花园</span></h2><span id="previewFlag" role="status">自动映射</span></div>
+ <p id="previewNote">仅 DEMO 视觉调试，不写入正式轮次</p>
+ <div class="presets">
+  <button data-preset="A"><b>A</b>晴光 · 主动回应</button>
+  <button data-preset="B"><b>B</b>微风 · 聆听确认</button>
+  <button data-preset="C"><b>C</b>细雨 · 静默呼吸</button>
+ </div>
+ <div class="channels">
+  <label>天空与气象<select id="skyMode">
+   <option value="sunny">晴光 · sunny</option><option value="rain">细雨 · rain</option>
+   <option value="wind">微风 · wind</option><option value="still">静夜 · still</option></select></label>
+  <label>不确定性薄雾<select id="mist">
+   <option value="low">低 · low</option><option value="moderate">中 · moderate</option><option value="high">高 · high</option></select></label>
+  <label>介入姿态<select id="posture">
+   <option value="open">舒展 · DIRECT (open)</option><option value="lean">探伸 · TENTATIVE (lean)</option>
+   <option value="listen">聆听 · CONFIRM (listen)</option><option value="rest">陪伴 · WAIT (rest)</option>
+   <option value="fade">退暗 · DEFER (fade)</option></select></label>
+  <label>成长阶段<select id="stage">
+   <option value="1">1　光种</option><option value="2">2　萌芽</option>
+   <option value="3">3　生长</option><option value="4">4　完整体</option></select></label>
+ </div>
+ <div class="row lockrow"><label><input type="checkbox" id="growthLock"> 锁定成长阶段（Study 2 对照保护）</label>
+ <button id="autoMap">恢复自动映射</button></div>
+</section>
+<div class="board">
+ <section class="scenes">
+  <div class="row"><h2>演练场景</h2><span class="chip" id="sceneNote">模拟信号</span></div>
+  <div class="choices">
+    <button data-scene="vent">主动吐槽<small>加班改稿 · 高强度</small></button>
+    <button data-scene="quiet">低落少言<small>短句 · 低强度</small></button>
+    <button data-scene="no_face">视觉缺失<small>E2-V · 面试后</small></button>
+    <button data-scene="visual">仅有画面<small>E2-AT · 模拟主动</small></button>
+    <button data-scene="unclear">连续确认<small>连续点两次看封顶</small></button>
+    <button data-scene="silence">无回应退场<small id="window">快进 15 秒静默</small></button>
+    <button data-scene="hush">拒绝出声<small>别说话</small></button>
+    <button data-scene="rest">口头退让<small>我想静静</small></button>
+    <button data-scene="resume">再次唤醒<small>我想接着说</small></button>
+    <button data-scene="exit">结束体验<small>我不想继续了</small></button>
+  </div>
+  <form id="custom"><label for="words">自定义模拟发言</label><div class="row"><input id="words" maxlength="1200" placeholder="输入一句话…" required><button class="solid">发送</button></div></form>
+  <button id="pulse">▂▅▇▃　模拟音量脉冲</button>
+ </section>
+ <div class="stack">
+  <section>
+   <div class="row"><h2>本轮观测</h2><code id="round"></code></div>
+   <div class="metrics"><div>H · 融合熵<strong id="entropy"></strong></div><div>C · 模态分歧<strong id="conflict"></strong></div><div>q_fus · 信号质量<strong id="quality"></strong></div></div>
+   <div class="path"><div>core_mode<b id="core"></b></div><span>→</span><div>guarded_mode<b id="guarded"></b></div><div>defer_mode<b id="deferMode"></b></div></div>
+   <p class="mono" id="flags"></p><p class="mono" id="guards"></p>
+   <div class="transcript" id="exchange"></div>
+  </section>
+  <section>
+   <div class="row"><h2>会话轨迹</h2><code id="count"></code></div>
+   <div id="trail"></div>
+  </section>
+ </div>
+</div>
+<footer id="versions"></footer>
+</main></body></html>

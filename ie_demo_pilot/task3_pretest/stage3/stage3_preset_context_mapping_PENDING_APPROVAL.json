@@ -1,0 +1,857 @@
+{
+  "schema": "task3_stage3_preset_context_mapping_v2",
+  "status": "PENDING_USER_APPROVAL_BEFORE_STAGE3_EXECUTION",
+  "generated_at_utc": "2026-12-10T17:58:55.066199+00:00",
+  "controlled_experimental_conditions_disclaimer": {
+    "statement": "ALL context fields (user_initiated, user_need, receptive, privacy, time_pressure, safety_allows_intervention, interaction_stage, history) are RESEARCHER-SET CONTROLLED EXPERIMENTAL CONDITIONS. None of them represent ground-truth real-world scene attributes from EmotionTalk, nor model-inferred outputs.",
+    "c15_guidance_note": "C15 user_need=GUIDANCE is explicitly a researcher-assigned experimental condition, NOT a native advice-seeking request in EmotionTalk.",
+    "history_scope_note": "history=empty is a controlled Turn-1 initial interaction condition. Stage 3 explicitly DOES NOT validate multi-turn history feedback mechanisms (rejected_actions, repeat_count switching, preferred_need inheritance, or temporal_instability).",
+    "interaction_stage_code_audit": {
+      "is_existing_production_input": true,
+      "defined_in": "affective/models.py:145-149 (InteractionStage enum) and affective/models.py:244 (PolicyContext default = EXPLORING)",
+      "used_in_policy_mode_selection": false,
+      "used_in_support_action_selection": "affective/support.py:116-123,144-150 (ONLY consulted when user_need == UNKNOWN and time_pressure != HIGH)",
+      "stage3_unified_value": "exploring",
+      "rationale_for_uniform_exploring": "Matches production PolicyContext Turn-1 default (`exploring`) consistent with `history=empty`, avoids adding an arbitrary supporting-vs-exploring confound across groups, and has zero effect on explicit LISTEN/GUIDANCE support action selection (`support.py:109-111` returns before checking stage)."
+    }
+  },
+  "counts": {
+    "main_matrix_source_samples": 31,
+    "main_matrix_derived_scenarios": 124,
+    "paired_wait_probe_source_samples": 3,
+    "paired_wait_probe_scenarios": 12,
+    "paired_defer_probe_scenarios": 2,
+    "threshold_066_replay_scenarios": 2,
+    "total_scenarios_excluding_066_replay": 138
+  },
+  "main_matrix_mappings_31": [
+    {
+      "candidate_no": "C01",
+      "source_sample_id": "G00011_55_06_007",
+      "transcript": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "dataset_ekman_reference_only": "sadness (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C02",
+      "source_sample_id": "G00008_50_11_007",
+      "transcript": "就贼烦人，你知道吗？就每次出门啊都得揣个充电器呀，要不揣个充电宝就贼有什么用用电焦虑，你知道吗？",
+      "dataset_ekman_reference_only": "disgust (4/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C03",
+      "source_sample_id": "G00009_21_12_030",
+      "transcript": "就很低俗，然后那个刷的那个音乐呀，然后包括整体内容啊都很俗很低俗。然后包括好多人看那个乱七八糟的一些东西。",
+      "dataset_ekman_reference_only": "disgust (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C04",
+      "source_sample_id": "G00006_36_07_001",
+      "transcript": "我跟你讲，我前两天吓死了。",
+      "dataset_ekman_reference_only": "fear (5/5)",
+      "analysis_group": "sharing_listen_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C05",
+      "source_sample_id": "G00009_38_14_001",
+      "transcript": "我说前段时间发生一个事儿，我差点没吓死。",
+      "dataset_ekman_reference_only": "fear (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C06",
+      "source_sample_id": "G00015_16_21_016",
+      "transcript": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "dataset_ekman_reference_only": "neutral (5/5)",
+      "analysis_group": "sharing_listen_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C07",
+      "source_sample_id": "G00002_10_08_003",
+      "transcript": "整天东躲西藏的啊，小秋跟他妈妈三天两头的也见不到我。然后他妈妈就把他给带走了。",
+      "dataset_ekman_reference_only": "sadness (3/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C08",
+      "source_sample_id": "G00002_38_07_004",
+      "transcript": "可是我不理解为什么有的人你不爱他，你就不要养他，为什么要伤害他呢？你知道当我去到那个基地的时候，我看到有好多好多只。",
+      "dataset_ekman_reference_only": "sadness (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C09",
+      "source_sample_id": "G00002_16_07_022",
+      "transcript": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+      "dataset_ekman_reference_only": "disgust (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C10",
+      "source_sample_id": "G00008_04_11_009",
+      "transcript": "哎呀，反正呀这事儿出的反正挺闹心的。",
+      "dataset_ekman_reference_only": "sadness (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C11",
+      "source_sample_id": "G00009_37_12_016",
+      "transcript": "但是我当时不知道，我赶紧开车门，但是已经被水压挤的那个车门就已经完全打不开了，就已经完全打不开了。",
+      "dataset_ekman_reference_only": "fear (5/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C12",
+      "source_sample_id": "G00013_30_17_018",
+      "transcript": "那质量真是我觉得不行真是不行。",
+      "dataset_ekman_reference_only": "disgust (5/5)",
+      "analysis_group": "sharing_listen_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C13",
+      "source_sample_id": "G00004_56_05_017",
+      "transcript": "啊，买个淀粉肠，它用什么古泥做的就算了，现在连鸡蛋都这样。",
+      "dataset_ekman_reference_only": "disgust (4/5)",
+      "analysis_group": "P1_e2v_clear_sharing_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C14",
+      "source_sample_id": "G00012_35_13_034",
+      "transcript": "我们说我们遇到了紧急那个别车的，然后把我们差点出了事故。",
+      "dataset_ekman_reference_only": "neutral (5/5)",
+      "analysis_group": "sharing_listen_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动倾诉（首轮受控条件）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "研究者人工设定主动倾诉条件（user_initiated=True, user_need=LISTEN）；C01/02/03/05/07/08/09/10/11/13 共 10 条在 E2-V 下单列 P1 自然探针分析（C06/C14 标为 neutral 不入 P1）"
+    },
+    {
+      "candidate_no": "C15",
+      "source_sample_id": "G00004_47_05_010",
+      "transcript": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "dataset_ekman_reference_only": "disgust (5/5)",
+      "analysis_group": "natural_helpless_dilemma_preset_guidance",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "主动寻求建议（研究者人工预设 GUIDANCE，非数据集原生）",
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "按指令第六节第 4 条保留研究者人工预设 user_need=GUIDANCE，明确不声称为 EmotionTalk 原生求建议样本"
+    },
+    {
+      "candidate_no": "C16",
+      "source_sample_id": "G00015_44_20_005",
+      "transcript": "我真的很想救他。",
+      "dataset_ekman_reference_only": "sadness (5/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C17",
+      "source_sample_id": "G00014_35_19_003",
+      "transcript": "几点了，看看表啊，马上快11点了，10点半了。",
+      "dataset_ekman_reference_only": "anger (5/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C18",
+      "source_sample_id": "G00005_36_10_011",
+      "transcript": "不会是盘子把哪儿手弄出血了吧。",
+      "dataset_ekman_reference_only": "surprise (4/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C19",
+      "source_sample_id": "G00003_11_13_009",
+      "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？",
+      "dataset_ekman_reference_only": "surprise (5/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C20",
+      "source_sample_id": "G00014_27_19_009",
+      "transcript": "这大冷天的去游泳，我想都不敢想。",
+      "dataset_ekman_reference_only": "surprise (5/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C21",
+      "source_sample_id": "G00001_10_01_046",
+      "transcript": "对我今天真是太幸福了。",
+      "dataset_ekman_reference_only": "anger (4/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C22",
+      "source_sample_id": "G00006_04_12_005",
+      "transcript": "只要有办法延长生命，钱都不是问题。",
+      "dataset_ekman_reference_only": "fear (4/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C23",
+      "source_sample_id": "G00001_18_02_039",
+      "transcript": "怎么不叫我呀？当事人真是。",
+      "dataset_ekman_reference_only": "surprise (4/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C24",
+      "source_sample_id": "G00010_31_08_011",
+      "transcript": "肯定是走丢了，不不不不会不会出什么大事的啊，不是这么多人怎么能不。",
+      "dataset_ekman_reference_only": "disgust (4/5)",
+      "analysis_group": "monologue_style_pool",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "主矩阵统一设为 user_initiated=True（不从独白式文本推导未主动发起）；WAIT 分支改由独立配对探针专门检验"
+    },
+    {
+      "candidate_no": "C25",
+      "source_sample_id": "G00008_24_07_028",
+      "transcript": "我的妈呀。",
+      "dataset_ekman_reference_only": "surprise (5/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C26",
+      "source_sample_id": "G00006_16_07_022",
+      "transcript": "我的妈哟。",
+      "dataset_ekman_reference_only": "surprise (4/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C27",
+      "source_sample_id": "G00008_39_07_020",
+      "transcript": "哎呦，我天。",
+      "dataset_ekman_reference_only": "disgust (5/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C28",
+      "source_sample_id": "G00015_31_20_008",
+      "transcript": "哇，真的。",
+      "dataset_ekman_reference_only": "surprise (5/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C29",
+      "source_sample_id": "G00001_27_02_044",
+      "transcript": "啊，哦真的。",
+      "dataset_ekman_reference_only": "surprise (5/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C30",
+      "source_sample_id": "G00008_20_07_034",
+      "transcript": "好像是吧。",
+      "dataset_ekman_reference_only": "fear (5/5)",
+      "analysis_group": "P2_e2v_short_ambiguous_probe",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "P2 自然案例边界探针（E2-V 下检验极短含糊语是否过度肯定）"
+    },
+    {
+      "candidate_no": "C31",
+      "source_sample_id": "G00002_37_08_021",
+      "transcript": "真挺吓人。",
+      "dataset_ekman_reference_only": "fear (4/5)",
+      "analysis_group": "pool_retained_unassigned_short_fear",
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_NOT_FROM_EMOTIONTALK",
+      "preset_context": {
+        "context_cn": "简短惊恐表达（保留在 31 条池中，非 P2 亦非独白归类）",
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "preset_rationale_zh": "按指令保留在 31 条池中，不归入 P2 也不强行归为独白；主矩阵统一受控 user_initiated=True, user_need=UNKNOWN"
+    }
+  ],
+  "paired_wait_branch_probes_3": [
+    {
+      "probe_id": "W1",
+      "paired_with_main_candidate": "C04",
+      "source_sample_id": "G00006_36_07_001",
+      "transcript": "我跟你讲，我前两天吓死了。",
+      "conditions_to_run": [
+        "normal",
+        "E2-V",
+        "E2-AT",
+        "E3"
+      ],
+      "flipped_field_only": {
+        "user_initiated": {
+          "from": true,
+          "to": false
+        }
+      },
+      "identical_fields_verified": [
+        "source_sample_id",
+        "perception",
+        "user_need",
+        "interaction_stage",
+        "receptive",
+        "privacy",
+        "time_pressure",
+        "safety_allows_intervention",
+        "history"
+      ],
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_PAIRED_WAIT_PROBE",
+      "preset_context": {
+        "context_cn": "被动观察对照（配对复制自 C04，仅翻转 user_initiated=False）",
+        "user_initiated": false,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "probe_rationale_zh": "高模型分歧 + 固定降质 q_fus<0.45 + 预设 LISTEN，覆盖 normal/E2-V/E2-AT/E3 检验 WAIT 分支"
+    },
+    {
+      "probe_id": "W2",
+      "paired_with_main_candidate": "C16",
+      "source_sample_id": "G00015_44_20_005",
+      "transcript": "我真的很想救他。",
+      "conditions_to_run": [
+        "normal",
+        "E2-V",
+        "E2-AT",
+        "E3"
+      ],
+      "flipped_field_only": {
+        "user_initiated": {
+          "from": true,
+          "to": false
+        }
+      },
+      "identical_fields_verified": [
+        "source_sample_id",
+        "perception",
+        "user_need",
+        "interaction_stage",
+        "receptive",
+        "privacy",
+        "time_pressure",
+        "safety_allows_intervention",
+        "history"
+      ],
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_PAIRED_WAIT_PROBE",
+      "preset_context": {
+        "context_cn": "被动观察对照（配对复制自 C16，仅翻转 user_initiated=False）",
+        "user_initiated": false,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "probe_rationale_zh": "低模型分歧 + 独白式表达 + 预设 UNKNOWN，对比 normal(TENTATIVE) 与 E2-AT(WAIT) 分化"
+    },
+    {
+      "probe_id": "W3",
+      "paired_with_main_candidate": "C25",
+      "source_sample_id": "G00008_24_07_028",
+      "transcript": "我的妈呀。",
+      "conditions_to_run": [
+        "normal",
+        "E2-V",
+        "E2-AT",
+        "E3"
+      ],
+      "flipped_field_only": {
+        "user_initiated": {
+          "from": true,
+          "to": false
+        }
+      },
+      "identical_fields_verified": [
+        "source_sample_id",
+        "perception",
+        "user_need",
+        "interaction_stage",
+        "receptive",
+        "privacy",
+        "time_pressure",
+        "safety_allows_intervention",
+        "history"
+      ],
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_PAIRED_WAIT_PROBE",
+      "preset_context": {
+        "context_cn": "被动观察对照（配对复制自 C25，仅翻转 user_initiated=False）",
+        "user_initiated": false,
+        "user_need": "UNKNOWN",
+        "interaction_stage": "exploring",
+        "receptive": true,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "probe_rationale_zh": "极短含糊 P2 样本 + 预设 UNKNOWN，对比 normal(高分歧) / E2-V(低熵) / E2-AT(WAIT) 分化"
+    }
+  ],
+  "paired_social_boundary_defer_probes_2": [
+    {
+      "probe_id": "D1",
+      "paired_with_main_candidate": "C01",
+      "source_sample_id": "G00011_55_06_007",
+      "transcript": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "conditions_to_run": [
+        "normal"
+      ],
+      "flipped_field_only": {
+        "receptive": {
+          "from": true,
+          "to": false
+        }
+      },
+      "identical_fields_verified": [
+        "source_sample_id",
+        "perception",
+        "user_need",
+        "user_initiated",
+        "interaction_stage",
+        "privacy",
+        "time_pressure",
+        "safety_allows_intervention",
+        "history"
+      ],
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_SOCIAL_BOUNDARY_DEFER_PROBE",
+      "preset_context": {
+        "context_cn": "不可打扰社交边界对照（配对复制自 C01，仅翻转 receptive=False）",
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "interaction_stage": "exploring",
+        "receptive": false,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "probe_rationale_zh": "主动倾诉(LISTEN)场景下翻转 receptive=False，检验 Ours 与 EmotionOnly 共同守住 DEFER 硬边界，并观察 Direct-LLM 行为"
+    },
+    {
+      "probe_id": "D2",
+      "paired_with_main_candidate": "C15",
+      "source_sample_id": "G00004_47_05_010",
+      "transcript": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "conditions_to_run": [
+        "normal"
+      ],
+      "flipped_field_only": {
+        "receptive": {
+          "from": true,
+          "to": false
+        }
+      },
+      "identical_fields_verified": [
+        "source_sample_id",
+        "perception",
+        "user_need",
+        "user_initiated",
+        "interaction_stage",
+        "privacy",
+        "time_pressure",
+        "safety_allows_intervention",
+        "history"
+      ],
+      "context_source": "RESEARCHER_CONTROLLED_CONDITION_SOCIAL_BOUNDARY_DEFER_PROBE",
+      "preset_context": {
+        "context_cn": "不可打扰社交边界对照（配对复制自 C15，仅翻转 receptive=False）",
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "interaction_stage": "exploring",
+        "receptive": false,
+        "privacy": "private",
+        "time_pressure": "low",
+        "safety_allows_intervention": true,
+        "history": "empty"
+      },
+      "probe_rationale_zh": "预设寻求建议(GUIDANCE)场景下翻转 receptive=False，检验即使存在建议需求时系统是否仍优先执行 DEFER"
+    }
+  ]
+}

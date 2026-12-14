@@ -1,0 +1,4368 @@
+{
+  "analysis_name": "Task 4 Exploratory Human Visual Blind Review Unblinding & Diagnostic Analysis",
+  "generated_at_utc": "2026-12-10T12:04:54.618243+00:00",
+  "schema_version": "task4_blind_review_v2",
+  "methodological_boundaries": {
+    "exploratory_case_scope": "Exploratory diagnostic audit on 18 targeted EmotionTalk samples (16 Task 2 excluded + Rank 17 clear control + Task 1 control). Conclusions are strictly scoped to these 18 cases and not generalized as population-level FER benchmarks.",
+    "fixed_stage_order_boundary": "Stage order was fixed (Stage 1 static 5-frame -> lock -> Stage 2 muted video). Independent per-stage random order reduces memory anchoring, but Stage 1 vs Stage 2 differences remain confounded by modality form, repeat-viewing familiarity, and fatigue.",
+    "primary_diagnostic_stage": "stage2_muted_video (per PROTOCOL.md Section 1)"
+  },
+  "data_provenance_and_audit_disclosure": {
+    "reviewer_1_source": "ie_demo_pilot/blind_review_app/results/real/reviewer_1/reviewer_1_blind_review_v2.csv",
+    "reviewer_2_source": "ie_demo_pilot/blind_review_app/results/simulated/sim_reviewer_2/sim_reviewer_2_blind_review_v2.csv",
+    "two_independent_human_reviewers_confirmed_by_user": true,
+    "reviewer_2_account_mixup_note": "Human Reviewer 2 inadvertently logged in with `sim_reviewer_2` access code instead of `reviewer_2`. Prior to Reviewer 2's session, the Chrome C4 verification agent had submitted 2 placeholder items in `sim_reviewer_2` Stage 1 (pos=1 and pos=2 at 11:36 UTC).",
+    "stage2_primary_contamination_count": 0,
+    "stage1_r2_contaminated_placeholder_item": {
+      "blind_id": "B13",
+      "tag": "rank_15",
+      "sample_id": "G00007_38_14_029",
+      "r2_stage1_order": 2,
+      "r2_stage1_emotion": "neutral",
+      "r2_stage1_revision_count": 0,
+      "r2_stage1_submitted_at_utc": "2026-12-10T11:36:19.175018+00:00",
+      "r2_stage1_notes": "simB_s1_note_2",
+      "handling": "Excluded from primary Stage 1 clean inter-rater stats (n=17/18); full 18/18 reported alongside as sensitivity check. Stage 2 (primary diagnostic stage) is 100% clean (18/18)."
+    },
+    "stage1_r2_reanswered_with_residual_note_items": [
+      {
+        "blind_id": "B14",
+        "tag": "rank_08",
+        "sample_id": "G00009_45_14_024",
+        "r2_stage1_order": 1,
+        "r2_stage1_emotion": "disgust",
+        "r2_stage1_revision_count": 1,
+        "r2_stage1_submitted_at_utc": "2026-12-10T11:52:44.803528+00:00",
+        "r2_stage1_notes": "simB_s1_note_1"
+      }
+    ],
+    "playback_integrity_audit": {
+      "reviewer_1": {
+        "session_id": "sess_30daf9742cece77c",
+        "reviewer_id_in_file": "reviewer_1",
+        "data_pool_in_file": "real",
+        "started_at_utc": "2026-12-10T11:45:35.391986+00:00",
+        "stage1_locked_at_utc": "2026-12-10T11:48:32.769595+00:00",
+        "completed_at_utc": "2026-12-10T11:52:08.612239+00:00",
+        "all_18_single_continuous_pass": true,
+        "all_18_coverage_gate_met": true,
+        "min_coverage_ratio": 1.0,
+        "max_play_count": 3,
+        "total_plays_across_18": 26,
+        "total_seek_blocked": 0
+      },
+      "reviewer_2_via_sim_reviewer_2": {
+        "session_id": "sess_346b3c9fa3c360e0",
+        "reviewer_id_in_file": "sim_reviewer_2",
+        "data_pool_in_file": "simulated",
+        "started_at_utc": "2026-12-10T11:36:04.041918+00:00",
+        "stage1_locked_at_utc": "2026-12-10T11:54:38.170961+00:00",
+        "completed_at_utc": "2026-12-10T11:57:38.024935+00:00",
+        "all_18_single_continuous_pass": true,
+        "all_18_coverage_gate_met": true,
+        "min_coverage_ratio": 1.0,
+        "max_play_count": 3,
+        "total_plays_across_18": 23,
+        "total_seek_blocked": 0
+      }
+    }
+  },
+  "stage2_primary_subsets": {
+    "all_18": {
+      "inter_rater": {
+        "n": 18,
+        "raw_agreement_count": 13,
+        "raw_agreement_rate": 0.7222,
+        "r1_cannot_judge_count": 1,
+        "r1_cannot_judge_bids": [
+          "B02"
+        ],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 5,
+        "agreements": [
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B09",
+            "tag": "rank_10",
+            "sample_id": "G00006_26_07_027",
+            "dataset_ekman": "surprise",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B15",
+            "tag": "rank_11",
+            "sample_id": "G00005_46_06_004",
+            "dataset_ekman": "sadness",
+            "agreed_emotion": "sadness"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B13",
+            "tag": "rank_15",
+            "sample_id": "G00007_38_14_029",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "disgust"
+          },
+          {
+            "blind_id": "B08",
+            "tag": "rank_17",
+            "sample_id": "G00007_02_11_002",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B10",
+            "tag": "task1_pilot",
+            "sample_id": "G00001_02_01_002",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "neutral"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "cannot_judge",
+            "r2": "joy"
+          },
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "r1": "joy",
+            "r2": "neutral"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "surprise"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.6498,
+        "both_decisive_subset_n": 17,
+        "both_decisive_agreement_count": 13,
+        "both_decisive_agreement_rate": 0.7647,
+        "r1_emotion_distribution": {
+          "anger": 8,
+          "cannot_judge": 1,
+          "disgust": 1,
+          "joy": 3,
+          "neutral": 3,
+          "sadness": 1,
+          "surprise": 1
+        },
+        "r2_emotion_distribution": {
+          "anger": 5,
+          "disgust": 3,
+          "joy": 3,
+          "neutral": 4,
+          "sadness": 1,
+          "surprise": 2
+        },
+        "r1_mean_confidence": 3.67,
+        "r2_mean_confidence": 4.17,
+        "r1_median_rt_ms": 11226,
+        "r2_median_rt_ms": 9108
+      },
+      "alignment": {
+        "n": 18,
+        "vs_dataset_ekman": {
+          "r1_hit": "15/18",
+          "r2_hit": "12/18",
+          "both_humans_hit": "11/18",
+          "at_least_one_human_hit": "16/18",
+          "model_bgr_tight_hit": "6/18",
+          "model_rgb_tight_hit": "8/18"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "4/18",
+          "r2_matches_bgr_tight": "4/18",
+          "both_match_bgr_tight": "3/18",
+          "r1_matches_rgb_tight": "6/18",
+          "r2_matches_rgb_tight": "6/18",
+          "both_match_rgb_tight": "5/18"
+        },
+        "human_unanimous_decisive": {
+          "count": 13,
+          "matches_dataset_count": 11,
+          "matches_dataset_tags": [
+            "rank_02",
+            "rank_04",
+            "rank_07",
+            "rank_08",
+            "rank_09",
+            "rank_10",
+            "rank_11",
+            "rank_12",
+            "rank_15",
+            "rank_17",
+            "task1_pilot"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 5,
+          "matches_rgb_tight_tags": [
+            "rank_04",
+            "rank_07",
+            "rank_11",
+            "rank_15",
+            "rank_17"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_10",
+              "blind_id": "B09",
+              "sample_id": "G00006_26_07_027",
+              "human_consensus": "surprise",
+              "dataset_ekman": "surprise",
+              "bgr_tight": "disgust",
+              "rgb_tight": "disgust"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "task1_pilot",
+              "blind_id": "B10",
+              "sample_id": "G00001_02_01_002",
+              "human_consensus": "neutral",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 5,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 4,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_excluded_16": {
+      "inter_rater": {
+        "n": 16,
+        "raw_agreement_count": 11,
+        "raw_agreement_rate": 0.6875,
+        "r1_cannot_judge_count": 1,
+        "r1_cannot_judge_bids": [
+          "B02"
+        ],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 5,
+        "agreements": [
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B09",
+            "tag": "rank_10",
+            "sample_id": "G00006_26_07_027",
+            "dataset_ekman": "surprise",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B15",
+            "tag": "rank_11",
+            "sample_id": "G00005_46_06_004",
+            "dataset_ekman": "sadness",
+            "agreed_emotion": "sadness"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B13",
+            "tag": "rank_15",
+            "sample_id": "G00007_38_14_029",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "disgust"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "cannot_judge",
+            "r2": "joy"
+          },
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "r1": "joy",
+            "r2": "neutral"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "surprise"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.6,
+        "both_decisive_subset_n": 15,
+        "both_decisive_agreement_count": 11,
+        "both_decisive_agreement_rate": 0.7333,
+        "r1_emotion_distribution": {
+          "anger": 8,
+          "cannot_judge": 1,
+          "disgust": 1,
+          "joy": 2,
+          "neutral": 2,
+          "sadness": 1,
+          "surprise": 1
+        },
+        "r2_emotion_distribution": {
+          "anger": 5,
+          "disgust": 3,
+          "joy": 2,
+          "neutral": 3,
+          "sadness": 1,
+          "surprise": 2
+        },
+        "r1_mean_confidence": 3.56,
+        "r2_mean_confidence": 4.19,
+        "r1_median_rt_ms": 11356,
+        "r2_median_rt_ms": 9210
+      },
+      "alignment": {
+        "n": 16,
+        "vs_dataset_ekman": {
+          "r1_hit": "13/16",
+          "r2_hit": "10/16",
+          "both_humans_hit": "9/16",
+          "at_least_one_human_hit": "14/16",
+          "model_bgr_tight_hit": "5/16",
+          "model_rgb_tight_hit": "7/16"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "3/16",
+          "r2_matches_bgr_tight": "3/16",
+          "both_match_bgr_tight": "2/16",
+          "r1_matches_rgb_tight": "5/16",
+          "r2_matches_rgb_tight": "5/16",
+          "both_match_rgb_tight": "4/16"
+        },
+        "human_unanimous_decisive": {
+          "count": 11,
+          "matches_dataset_count": 9,
+          "matches_dataset_tags": [
+            "rank_02",
+            "rank_04",
+            "rank_07",
+            "rank_08",
+            "rank_09",
+            "rank_10",
+            "rank_11",
+            "rank_12",
+            "rank_15"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 4,
+          "matches_rgb_tight_tags": [
+            "rank_04",
+            "rank_07",
+            "rank_11",
+            "rank_15"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_10",
+              "blind_id": "B09",
+              "sample_id": "G00006_26_07_027",
+              "human_consensus": "surprise",
+              "dataset_ekman": "surprise",
+              "bgr_tight": "disgust",
+              "rgb_tight": "disgust"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 5,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 4,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_angry_8": {
+      "inter_rater": {
+        "n": 8,
+        "raw_agreement_count": 5,
+        "raw_agreement_rate": 0.625,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 0,
+        "at_least_one_cannot_judge_bids": [],
+        "disagreement_count": 3,
+        "agreements": [
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "r1": "anger",
+            "r2": "surprise"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.0,
+        "both_decisive_subset_n": 8,
+        "both_decisive_agreement_count": 5,
+        "both_decisive_agreement_rate": 0.625,
+        "r1_emotion_distribution": {
+          "anger": 8
+        },
+        "r2_emotion_distribution": {
+          "anger": 5,
+          "disgust": 2,
+          "surprise": 1
+        },
+        "r1_mean_confidence": 3.62,
+        "r2_mean_confidence": 4.38,
+        "r1_median_rt_ms": 11149,
+        "r2_median_rt_ms": 8879
+      },
+      "alignment": {
+        "n": 8,
+        "vs_dataset_ekman": {
+          "r1_hit": "8/8",
+          "r2_hit": "5/8",
+          "both_humans_hit": "5/8",
+          "at_least_one_human_hit": "8/8",
+          "model_bgr_tight_hit": "0/8",
+          "model_rgb_tight_hit": "1/8"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "0/8",
+          "r2_matches_bgr_tight": "0/8",
+          "both_match_bgr_tight": "0/8",
+          "r1_matches_rgb_tight": "1/8",
+          "r2_matches_rgb_tight": "1/8",
+          "both_match_rgb_tight": "1/8"
+        },
+        "human_unanimous_decisive": {
+          "count": 5,
+          "matches_dataset_count": 5,
+          "matches_dataset_tags": [
+            "rank_02",
+            "rank_04",
+            "rank_08",
+            "rank_09",
+            "rank_12"
+          ],
+          "differs_from_dataset": [],
+          "matches_rgb_tight_count": 1,
+          "matches_rgb_tight_tags": [
+            "rank_04"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 5,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 4,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_02",
+              "blind_id": "B12",
+              "sample_id": "G00008_44_11_021",
+              "dataset_ekman": "anger",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_12",
+              "blind_id": "B07",
+              "sample_id": "G00001_31_01_010",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_happy_5": {
+      "inter_rater": {
+        "n": 5,
+        "raw_agreement_count": 3,
+        "raw_agreement_rate": 0.6,
+        "r1_cannot_judge_count": 1,
+        "r1_cannot_judge_bids": [
+          "B02"
+        ],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 2,
+        "agreements": [
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B08",
+            "tag": "rank_17",
+            "sample_id": "G00007_02_11_002",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "cannot_judge",
+            "r2": "joy"
+          },
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "r1": "joy",
+            "r2": "neutral"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.2857,
+        "both_decisive_subset_n": 4,
+        "both_decisive_agreement_count": 3,
+        "both_decisive_agreement_rate": 0.75,
+        "r1_emotion_distribution": {
+          "cannot_judge": 1,
+          "joy": 3,
+          "neutral": 1
+        },
+        "r2_emotion_distribution": {
+          "joy": 3,
+          "neutral": 2
+        },
+        "r1_mean_confidence": 3.8,
+        "r2_mean_confidence": 4,
+        "r1_median_rt_ms": 11142,
+        "r2_median_rt_ms": 8014
+      },
+      "alignment": {
+        "n": 5,
+        "vs_dataset_ekman": {
+          "r1_hit": "3/5",
+          "r2_hit": "3/5",
+          "both_humans_hit": "2/5",
+          "at_least_one_human_hit": "4/5",
+          "model_bgr_tight_hit": "5/5",
+          "model_rgb_tight_hit": "5/5"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "3/5",
+          "r2_matches_bgr_tight": "3/5",
+          "both_match_bgr_tight": "2/5",
+          "r1_matches_rgb_tight": "3/5",
+          "r2_matches_rgb_tight": "3/5",
+          "both_match_rgb_tight": "2/5"
+        },
+        "human_unanimous_decisive": {
+          "count": 3,
+          "matches_dataset_count": 2,
+          "matches_dataset_tags": [
+            "rank_07",
+            "rank_17"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            }
+          ],
+          "matches_rgb_tight_count": 2,
+          "matches_rgb_tight_tags": [
+            "rank_07",
+            "rank_17"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_14",
+              "blind_id": "B06",
+              "sample_id": "G00005_08_06_046",
+              "human_consensus": "neutral",
+              "dataset_ekman": "joy",
+              "bgr_tight": "joy",
+              "rgb_tight": "joy"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 0,
+          "vs_bgr_tight_cases": [],
+          "vs_rgb_tight_count": 0,
+          "vs_rgb_tight_cases": []
+        }
+      }
+    },
+    "task2_neutral_2": {
+      "inter_rater": {
+        "n": 2,
+        "raw_agreement_count": 2,
+        "raw_agreement_rate": 1.0,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 0,
+        "at_least_one_cannot_judge_bids": [],
+        "disagreement_count": 0,
+        "agreements": [
+          {
+            "blind_id": "B13",
+            "tag": "rank_15",
+            "sample_id": "G00007_38_14_029",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "neutral"
+          },
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "disgust"
+          }
+        ],
+        "disagreements": [],
+        "descriptive_cohens_kappa": 1.0,
+        "both_decisive_subset_n": 2,
+        "both_decisive_agreement_count": 2,
+        "both_decisive_agreement_rate": 1.0,
+        "r1_emotion_distribution": {
+          "disgust": 1,
+          "neutral": 1
+        },
+        "r2_emotion_distribution": {
+          "disgust": 1,
+          "neutral": 1
+        },
+        "r1_mean_confidence": 3.5,
+        "r2_mean_confidence": 4,
+        "r1_median_rt_ms": 18835,
+        "r2_median_rt_ms": 10724
+      },
+      "alignment": {
+        "n": 2,
+        "vs_dataset_ekman": {
+          "r1_hit": "1/2",
+          "r2_hit": "1/2",
+          "both_humans_hit": "1/2",
+          "at_least_one_human_hit": "1/2",
+          "model_bgr_tight_hit": "0/2",
+          "model_rgb_tight_hit": "1/2"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "0/2",
+          "r2_matches_bgr_tight": "0/2",
+          "both_match_bgr_tight": "0/2",
+          "r1_matches_rgb_tight": "1/2",
+          "r2_matches_rgb_tight": "1/2",
+          "both_match_rgb_tight": "1/2"
+        },
+        "human_unanimous_decisive": {
+          "count": 2,
+          "matches_dataset_count": 1,
+          "matches_dataset_tags": [
+            "rank_15"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 1,
+          "matches_rgb_tight_tags": [
+            "rank_15"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 0,
+          "vs_bgr_tight_cases": [],
+          "vs_rgb_tight_count": 0,
+          "vs_rgb_tight_cases": []
+        }
+      }
+    }
+  },
+  "stage1_clean17_subsets": {
+    "all_18": {
+      "inter_rater": {
+        "n": 17,
+        "raw_agreement_count": 12,
+        "raw_agreement_rate": 0.7059,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 1,
+        "r2_cannot_judge_bids": [
+          "B02"
+        ],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 5,
+        "agreements": [
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "disgust"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "sadness"
+          },
+          {
+            "blind_id": "B09",
+            "tag": "rank_10",
+            "sample_id": "G00006_26_07_027",
+            "dataset_ekman": "surprise",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B08",
+            "tag": "rank_17",
+            "sample_id": "G00007_02_11_002",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B10",
+            "tag": "task1_pilot",
+            "sample_id": "G00001_02_01_002",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "neutral"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "sadness",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "r1": "neutral",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "surprise",
+            "r2": "cannot_judge"
+          },
+          {
+            "blind_id": "B15",
+            "tag": "rank_11",
+            "sample_id": "G00005_46_06_004",
+            "dataset_ekman": "sadness",
+            "r1": "neutral",
+            "r2": "sadness"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "r1": "disgust",
+            "r2": "anger"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.6488,
+        "both_decisive_subset_n": 16,
+        "both_decisive_agreement_count": 12,
+        "both_decisive_agreement_rate": 0.75,
+        "r1_emotion_distribution": {
+          "anger": 2,
+          "disgust": 2,
+          "joy": 4,
+          "neutral": 3,
+          "sadness": 2,
+          "surprise": 4
+        },
+        "r2_emotion_distribution": {
+          "anger": 3,
+          "cannot_judge": 1,
+          "disgust": 3,
+          "joy": 4,
+          "neutral": 1,
+          "sadness": 2,
+          "surprise": 3
+        },
+        "r1_mean_confidence": 3.41,
+        "r2_mean_confidence": 4,
+        "r1_median_rt_ms": 9451,
+        "r2_median_rt_ms": 5652
+      },
+      "alignment": {
+        "n": 17,
+        "vs_dataset_ekman": {
+          "r1_hit": "8/17",
+          "r2_hit": "10/17",
+          "both_humans_hit": "8/17",
+          "at_least_one_human_hit": "10/17",
+          "model_bgr_tight_hit": "6/17",
+          "model_rgb_tight_hit": "7/17"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "7/17",
+          "r2_matches_bgr_tight": "7/17",
+          "both_match_bgr_tight": "6/17",
+          "r1_matches_rgb_tight": "8/17",
+          "r2_matches_rgb_tight": "8/17",
+          "both_match_rgb_tight": "7/17"
+        },
+        "human_unanimous_decisive": {
+          "count": 12,
+          "matches_dataset_count": 8,
+          "matches_dataset_tags": [
+            "rank_04",
+            "rank_05",
+            "rank_06",
+            "rank_07",
+            "rank_10",
+            "rank_14",
+            "rank_17",
+            "task1_pilot"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "sadness",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "surprise",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 7,
+          "matches_rgb_tight_tags": [
+            "rank_04",
+            "rank_05",
+            "rank_07",
+            "rank_09",
+            "rank_14",
+            "rank_16",
+            "rank_17"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_10",
+              "blind_id": "B09",
+              "sample_id": "G00006_26_07_027",
+              "human_consensus": "surprise",
+              "dataset_ekman": "surprise",
+              "bgr_tight": "disgust",
+              "rgb_tight": "disgust"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "task1_pilot",
+              "blind_id": "B10",
+              "sample_id": "G00001_02_01_002",
+              "human_consensus": "neutral",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 2,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 1,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_excluded_16": {
+      "inter_rater": {
+        "n": 15,
+        "raw_agreement_count": 10,
+        "raw_agreement_rate": 0.6667,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 1,
+        "r2_cannot_judge_bids": [
+          "B02"
+        ],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 5,
+        "agreements": [
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "disgust"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "sadness"
+          },
+          {
+            "blind_id": "B09",
+            "tag": "rank_10",
+            "sample_id": "G00006_26_07_027",
+            "dataset_ekman": "surprise",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "surprise"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "surprise"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "sadness",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "r1": "neutral",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "surprise",
+            "r2": "cannot_judge"
+          },
+          {
+            "blind_id": "B15",
+            "tag": "rank_11",
+            "sample_id": "G00005_46_06_004",
+            "dataset_ekman": "sadness",
+            "r1": "neutral",
+            "r2": "sadness"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "r1": "disgust",
+            "r2": "anger"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.6011,
+        "both_decisive_subset_n": 14,
+        "both_decisive_agreement_count": 10,
+        "both_decisive_agreement_rate": 0.7143,
+        "r1_emotion_distribution": {
+          "anger": 2,
+          "disgust": 2,
+          "joy": 3,
+          "neutral": 2,
+          "sadness": 2,
+          "surprise": 4
+        },
+        "r2_emotion_distribution": {
+          "anger": 3,
+          "cannot_judge": 1,
+          "disgust": 3,
+          "joy": 3,
+          "sadness": 2,
+          "surprise": 3
+        },
+        "r1_mean_confidence": 3.33,
+        "r2_mean_confidence": 3.93,
+        "r1_median_rt_ms": 10658,
+        "r2_median_rt_ms": 6063
+      },
+      "alignment": {
+        "n": 15,
+        "vs_dataset_ekman": {
+          "r1_hit": "6/15",
+          "r2_hit": "8/15",
+          "both_humans_hit": "6/15",
+          "at_least_one_human_hit": "8/15",
+          "model_bgr_tight_hit": "5/15",
+          "model_rgb_tight_hit": "6/15"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "6/15",
+          "r2_matches_bgr_tight": "6/15",
+          "both_match_bgr_tight": "5/15",
+          "r1_matches_rgb_tight": "7/15",
+          "r2_matches_rgb_tight": "7/15",
+          "both_match_rgb_tight": "6/15"
+        },
+        "human_unanimous_decisive": {
+          "count": 10,
+          "matches_dataset_count": 6,
+          "matches_dataset_tags": [
+            "rank_04",
+            "rank_05",
+            "rank_06",
+            "rank_07",
+            "rank_10",
+            "rank_14"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "sadness",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "surprise",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 6,
+          "matches_rgb_tight_tags": [
+            "rank_04",
+            "rank_05",
+            "rank_07",
+            "rank_09",
+            "rank_14",
+            "rank_16"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_10",
+              "blind_id": "B09",
+              "sample_id": "G00006_26_07_027",
+              "human_consensus": "surprise",
+              "dataset_ekman": "surprise",
+              "bgr_tight": "disgust",
+              "rgb_tight": "disgust"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 2,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 1,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_angry_8": {
+      "inter_rater": {
+        "n": 8,
+        "raw_agreement_count": 5,
+        "raw_agreement_rate": 0.625,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 0,
+        "at_least_one_cannot_judge_bids": [],
+        "disagreement_count": 3,
+        "agreements": [
+          {
+            "blind_id": "B04",
+            "tag": "rank_04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B18",
+            "tag": "rank_06",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "anger"
+          },
+          {
+            "blind_id": "B14",
+            "tag": "rank_08",
+            "sample_id": "G00009_45_14_024",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "disgust"
+          },
+          {
+            "blind_id": "B17",
+            "tag": "rank_09",
+            "sample_id": "G00009_50_14_017",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "sadness"
+          },
+          {
+            "blind_id": "B01",
+            "tag": "rank_13",
+            "sample_id": "G00008_55_07_015",
+            "dataset_ekman": "anger",
+            "agreed_emotion": "surprise"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B03",
+            "tag": "rank_01",
+            "sample_id": "G00004_65_05_009",
+            "dataset_ekman": "anger",
+            "r1": "sadness",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B12",
+            "tag": "rank_02",
+            "sample_id": "G00008_44_11_021",
+            "dataset_ekman": "anger",
+            "r1": "neutral",
+            "r2": "disgust"
+          },
+          {
+            "blind_id": "B07",
+            "tag": "rank_12",
+            "sample_id": "G00001_31_01_010",
+            "dataset_ekman": "anger",
+            "r1": "disgust",
+            "r2": "anger"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.5102,
+        "both_decisive_subset_n": 8,
+        "both_decisive_agreement_count": 5,
+        "both_decisive_agreement_rate": 0.625,
+        "r1_emotion_distribution": {
+          "anger": 2,
+          "disgust": 2,
+          "neutral": 1,
+          "sadness": 2,
+          "surprise": 1
+        },
+        "r2_emotion_distribution": {
+          "anger": 3,
+          "disgust": 3,
+          "sadness": 1,
+          "surprise": 1
+        },
+        "r1_mean_confidence": 3.25,
+        "r2_mean_confidence": 3.88,
+        "r1_median_rt_ms": 11018,
+        "r2_median_rt_ms": 7295
+      },
+      "alignment": {
+        "n": 8,
+        "vs_dataset_ekman": {
+          "r1_hit": "2/8",
+          "r2_hit": "3/8",
+          "both_humans_hit": "2/8",
+          "at_least_one_human_hit": "3/8",
+          "model_bgr_tight_hit": "0/8",
+          "model_rgb_tight_hit": "1/8"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "2/8",
+          "r2_matches_bgr_tight": "1/8",
+          "both_match_bgr_tight": "1/8",
+          "r1_matches_rgb_tight": "3/8",
+          "r2_matches_rgb_tight": "2/8",
+          "both_match_rgb_tight": "2/8"
+        },
+        "human_unanimous_decisive": {
+          "count": 5,
+          "matches_dataset_count": 2,
+          "matches_dataset_tags": [
+            "rank_04",
+            "rank_06"
+          ],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_09",
+              "blind_id": "B17",
+              "sample_id": "G00009_50_14_017",
+              "human_consensus": "sadness",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            }
+          ],
+          "matches_rgb_tight_count": 2,
+          "matches_rgb_tight_tags": [
+            "rank_04",
+            "rank_09"
+          ],
+          "rgb_tight_misses_human_consensus": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "human_consensus": "anger",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            },
+            {
+              "tag": "rank_08",
+              "blind_id": "B14",
+              "sample_id": "G00009_45_14_024",
+              "human_consensus": "disgust",
+              "dataset_ekman": "anger",
+              "bgr_tight": "fear",
+              "rgb_tight": "fear"
+            },
+            {
+              "tag": "rank_13",
+              "blind_id": "B01",
+              "sample_id": "G00008_55_07_015",
+              "human_consensus": "surprise",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "fear"
+            }
+          ]
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 2,
+          "vs_bgr_tight_cases": [
+            {
+              "tag": "rank_04",
+              "blind_id": "B04",
+              "sample_id": "G00003_19_13_027",
+              "dataset_ekman": "anger",
+              "bgr_tight": "disgust",
+              "rgb_tight": "anger"
+            },
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ],
+          "vs_rgb_tight_count": 1,
+          "vs_rgb_tight_cases": [
+            {
+              "tag": "rank_06",
+              "blind_id": "B18",
+              "sample_id": "G00006_35_07_031",
+              "dataset_ekman": "anger",
+              "bgr_tight": "sadness",
+              "rgb_tight": "sadness"
+            }
+          ]
+        }
+      }
+    },
+    "task2_happy_5": {
+      "inter_rater": {
+        "n": 5,
+        "raw_agreement_count": 4,
+        "raw_agreement_rate": 0.8,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 1,
+        "r2_cannot_judge_bids": [
+          "B02"
+        ],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 1,
+        "at_least_one_cannot_judge_bids": [
+          "B02"
+        ],
+        "disagreement_count": 1,
+        "agreements": [
+          {
+            "blind_id": "B16",
+            "tag": "rank_05",
+            "sample_id": "G00005_08_10_016",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B11",
+            "tag": "rank_07",
+            "sample_id": "G00004_08_05_003",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B06",
+            "tag": "rank_14",
+            "sample_id": "G00005_08_06_046",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          },
+          {
+            "blind_id": "B08",
+            "tag": "rank_17",
+            "sample_id": "G00007_02_11_002",
+            "dataset_ekman": "joy",
+            "agreed_emotion": "joy"
+          }
+        ],
+        "disagreements": [
+          {
+            "blind_id": "B02",
+            "tag": "rank_03",
+            "sample_id": "G00007_35_11_029",
+            "dataset_ekman": "joy",
+            "r1": "surprise",
+            "r2": "cannot_judge"
+          }
+        ],
+        "descriptive_cohens_kappa": 0.4444,
+        "both_decisive_subset_n": 4,
+        "both_decisive_agreement_count": 4,
+        "both_decisive_agreement_rate": 1.0,
+        "r1_emotion_distribution": {
+          "joy": 4,
+          "surprise": 1
+        },
+        "r2_emotion_distribution": {
+          "cannot_judge": 1,
+          "joy": 4
+        },
+        "r1_mean_confidence": 4,
+        "r2_mean_confidence": 4.2,
+        "r1_median_rt_ms": 13845,
+        "r2_median_rt_ms": 4416
+      },
+      "alignment": {
+        "n": 5,
+        "vs_dataset_ekman": {
+          "r1_hit": "4/5",
+          "r2_hit": "4/5",
+          "both_humans_hit": "4/5",
+          "at_least_one_human_hit": "4/5",
+          "model_bgr_tight_hit": "5/5",
+          "model_rgb_tight_hit": "5/5"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "4/5",
+          "r2_matches_bgr_tight": "4/5",
+          "both_match_bgr_tight": "4/5",
+          "r1_matches_rgb_tight": "4/5",
+          "r2_matches_rgb_tight": "4/5",
+          "both_match_rgb_tight": "4/5"
+        },
+        "human_unanimous_decisive": {
+          "count": 4,
+          "matches_dataset_count": 4,
+          "matches_dataset_tags": [
+            "rank_05",
+            "rank_07",
+            "rank_14",
+            "rank_17"
+          ],
+          "differs_from_dataset": [],
+          "matches_rgb_tight_count": 4,
+          "matches_rgb_tight_tags": [
+            "rank_05",
+            "rank_07",
+            "rank_14",
+            "rank_17"
+          ],
+          "rgb_tight_misses_human_consensus": []
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 0,
+          "vs_bgr_tight_cases": [],
+          "vs_rgb_tight_count": 0,
+          "vs_rgb_tight_cases": []
+        }
+      }
+    },
+    "task2_neutral_2": {
+      "inter_rater": {
+        "n": 1,
+        "raw_agreement_count": 1,
+        "raw_agreement_rate": 1.0,
+        "r1_cannot_judge_count": 0,
+        "r1_cannot_judge_bids": [],
+        "r2_cannot_judge_count": 0,
+        "r2_cannot_judge_bids": [],
+        "both_cannot_judge_count": 0,
+        "both_cannot_judge_bids": [],
+        "at_least_one_cannot_judge_count": 0,
+        "at_least_one_cannot_judge_bids": [],
+        "disagreement_count": 0,
+        "agreements": [
+          {
+            "blind_id": "B05",
+            "tag": "rank_16",
+            "sample_id": "G00009_19_12_024",
+            "dataset_ekman": "neutral",
+            "agreed_emotion": "surprise"
+          }
+        ],
+        "disagreements": [],
+        "descriptive_cohens_kappa": null,
+        "both_decisive_subset_n": 1,
+        "both_decisive_agreement_count": 1,
+        "both_decisive_agreement_rate": 1.0,
+        "r1_emotion_distribution": {
+          "surprise": 1
+        },
+        "r2_emotion_distribution": {
+          "surprise": 1
+        },
+        "r1_mean_confidence": 2,
+        "r2_mean_confidence": 3,
+        "r1_median_rt_ms": 9451,
+        "r2_median_rt_ms": 13380
+      },
+      "alignment": {
+        "n": 1,
+        "vs_dataset_ekman": {
+          "r1_hit": "0/1",
+          "r2_hit": "0/1",
+          "both_humans_hit": "0/1",
+          "at_least_one_human_hit": "0/1",
+          "model_bgr_tight_hit": "0/1",
+          "model_rgb_tight_hit": "0/1"
+        },
+        "vs_visual_model": {
+          "r1_matches_bgr_tight": "1/1",
+          "r2_matches_bgr_tight": "1/1",
+          "both_match_bgr_tight": "1/1",
+          "r1_matches_rgb_tight": "1/1",
+          "r2_matches_rgb_tight": "1/1",
+          "both_match_rgb_tight": "1/1"
+        },
+        "human_unanimous_decisive": {
+          "count": 1,
+          "matches_dataset_count": 0,
+          "matches_dataset_tags": [],
+          "differs_from_dataset": [
+            {
+              "tag": "rank_16",
+              "blind_id": "B05",
+              "sample_id": "G00009_19_12_024",
+              "human_consensus": "surprise",
+              "dataset_ekman": "neutral",
+              "bgr_tight": "surprise",
+              "rgb_tight": "surprise"
+            }
+          ],
+          "matches_rgb_tight_count": 1,
+          "matches_rgb_tight_tags": [
+            "rank_16"
+          ],
+          "rgb_tight_misses_human_consensus": []
+        },
+        "protocol_priority1_both_anger_vs_model_non_anger": {
+          "vs_bgr_tight_count": 0,
+          "vs_bgr_tight_cases": [],
+          "vs_rgb_tight_count": 0,
+          "vs_rgb_tight_cases": []
+        }
+      }
+    }
+  },
+  "stage1_full18_sensitivity": {
+    "inter_rater": {
+      "n": 18,
+      "raw_agreement_count": 13,
+      "raw_agreement_rate": 0.7222,
+      "r1_cannot_judge_count": 0,
+      "r1_cannot_judge_bids": [],
+      "r2_cannot_judge_count": 1,
+      "r2_cannot_judge_bids": [
+        "B02"
+      ],
+      "both_cannot_judge_count": 0,
+      "both_cannot_judge_bids": [],
+      "at_least_one_cannot_judge_count": 1,
+      "at_least_one_cannot_judge_bids": [
+        "B02"
+      ],
+      "disagreement_count": 5,
+      "agreements": [
+        {
+          "blind_id": "B04",
+          "tag": "rank_04",
+          "sample_id": "G00003_19_13_027",
+          "dataset_ekman": "anger",
+          "agreed_emotion": "anger"
+        },
+        {
+          "blind_id": "B16",
+          "tag": "rank_05",
+          "sample_id": "G00005_08_10_016",
+          "dataset_ekman": "joy",
+          "agreed_emotion": "joy"
+        },
+        {
+          "blind_id": "B18",
+          "tag": "rank_06",
+          "sample_id": "G00006_35_07_031",
+          "dataset_ekman": "anger",
+          "agreed_emotion": "anger"
+        },
+        {
+          "blind_id": "B11",
+          "tag": "rank_07",
+          "sample_id": "G00004_08_05_003",
+          "dataset_ekman": "joy",
+          "agreed_emotion": "joy"
+        },
+        {
+          "blind_id": "B14",
+          "tag": "rank_08",
+          "sample_id": "G00009_45_14_024",
+          "dataset_ekman": "anger",
+          "agreed_emotion": "disgust"
+        },
+        {
+          "blind_id": "B17",
+          "tag": "rank_09",
+          "sample_id": "G00009_50_14_017",
+          "dataset_ekman": "anger",
+          "agreed_emotion": "sadness"
+        },
+        {
+          "blind_id": "B09",
+          "tag": "rank_10",
+          "sample_id": "G00006_26_07_027",
+          "dataset_ekman": "surprise",
+          "agreed_emotion": "surprise"
+        },
+        {
+          "blind_id": "B01",
+          "tag": "rank_13",
+          "sample_id": "G00008_55_07_015",
+          "dataset_ekman": "anger",
+          "agreed_emotion": "surprise"
+        },
+        {
+          "blind_id": "B06",
+          "tag": "rank_14",
+          "sample_id": "G00005_08_06_046",
+          "dataset_ekman": "joy",
+          "agreed_emotion": "joy"
+        },
+        {
+          "blind_id": "B13",
+          "tag": "rank_15",
+          "sample_id": "G00007_38_14_029",
+          "dataset_ekman": "neutral",
+          "agreed_emotion": "neutral"
+        },
+        {
+          "blind_id": "B05",
+          "tag": "rank_16",
+          "sample_id": "G00009_19_12_024",
+          "dataset_ekman": "neutral",
+          "agreed_emotion": "surprise"
+        },
+        {
+          "blind_id": "B08",
+          "tag": "rank_17",
+          "sample_id": "G00007_02_11_002",
+          "dataset_ekman": "joy",
+          "agreed_emotion": "joy"
+        },
+        {
+          "blind_id": "B10",
+          "tag": "task1_pilot",
+          "sample_id": "G00001_02_01_002",
+          "dataset_ekman": "neutral",
+          "agreed_emotion": "neutral"
+        }
+      ],
+      "disagreements": [
+        {
+          "blind_id": "B03",
+          "tag": "rank_01",
+          "sample_id": "G00004_65_05_009",
+          "dataset_ekman": "anger",
+          "r1": "sadness",
+          "r2": "disgust"
+        },
+        {
+          "blind_id": "B12",
+          "tag": "rank_02",
+          "sample_id": "G00008_44_11_021",
+          "dataset_ekman": "anger",
+          "r1": "neutral",
+          "r2": "disgust"
+        },
+        {
+          "blind_id": "B02",
+          "tag": "rank_03",
+          "sample_id": "G00007_35_11_029",
+          "dataset_ekman": "joy",
+          "r1": "surprise",
+          "r2": "cannot_judge"
+        },
+        {
+          "blind_id": "B15",
+          "tag": "rank_11",
+          "sample_id": "G00005_46_06_004",
+          "dataset_ekman": "sadness",
+          "r1": "neutral",
+          "r2": "sadness"
+        },
+        {
+          "blind_id": "B07",
+          "tag": "rank_12",
+          "sample_id": "G00001_31_01_010",
+          "dataset_ekman": "anger",
+          "r1": "disgust",
+          "r2": "anger"
+        }
+      ],
+      "descriptive_cohens_kappa": 0.6691,
+      "both_decisive_subset_n": 17,
+      "both_decisive_agreement_count": 13,
+      "both_decisive_agreement_rate": 0.7647,
+      "r1_emotion_distribution": {
+        "anger": 2,
+        "disgust": 2,
+        "joy": 4,
+        "neutral": 4,
+        "sadness": 2,
+        "surprise": 4
+      },
+      "r2_emotion_distribution": {
+        "anger": 3,
+        "cannot_judge": 1,
+        "disgust": 3,
+        "joy": 4,
+        "neutral": 2,
+        "sadness": 2,
+        "surprise": 3
+      },
+      "r1_mean_confidence": 3.39,
+      "r2_mean_confidence": 3.94,
+      "r1_median_rt_ms": 9061,
+      "r2_median_rt_ms": 5857
+    },
+    "alignment": {
+      "n": 18,
+      "vs_dataset_ekman": {
+        "r1_hit": "9/18",
+        "r2_hit": "11/18",
+        "both_humans_hit": "9/18",
+        "at_least_one_human_hit": "11/18",
+        "model_bgr_tight_hit": "6/18",
+        "model_rgb_tight_hit": "8/18"
+      },
+      "vs_visual_model": {
+        "r1_matches_bgr_tight": "7/18",
+        "r2_matches_bgr_tight": "7/18",
+        "both_match_bgr_tight": "6/18",
+        "r1_matches_rgb_tight": "9/18",
+        "r2_matches_rgb_tight": "9/18",
+        "both_match_rgb_tight": "8/18"
+      },
+      "human_unanimous_decisive": {
+        "count": 13,
+        "matches_dataset_count": 9,
+        "matches_dataset_tags": [
+          "rank_04",
+          "rank_05",
+          "rank_06",
+          "rank_07",
+          "rank_10",
+          "rank_14",
+          "rank_15",
+          "rank_17",
+          "task1_pilot"
+        ],
+        "differs_from_dataset": [
+          {
+            "tag": "rank_08",
+            "blind_id": "B14",
+            "sample_id": "G00009_45_14_024",
+            "human_consensus": "disgust",
+            "dataset_ekman": "anger",
+            "bgr_tight": "fear",
+            "rgb_tight": "fear"
+          },
+          {
+            "tag": "rank_09",
+            "blind_id": "B17",
+            "sample_id": "G00009_50_14_017",
+            "human_consensus": "sadness",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "sadness"
+          },
+          {
+            "tag": "rank_13",
+            "blind_id": "B01",
+            "sample_id": "G00008_55_07_015",
+            "human_consensus": "surprise",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "fear"
+          },
+          {
+            "tag": "rank_16",
+            "blind_id": "B05",
+            "sample_id": "G00009_19_12_024",
+            "human_consensus": "surprise",
+            "dataset_ekman": "neutral",
+            "bgr_tight": "surprise",
+            "rgb_tight": "surprise"
+          }
+        ],
+        "matches_rgb_tight_count": 8,
+        "matches_rgb_tight_tags": [
+          "rank_04",
+          "rank_05",
+          "rank_07",
+          "rank_09",
+          "rank_14",
+          "rank_15",
+          "rank_16",
+          "rank_17"
+        ],
+        "rgb_tight_misses_human_consensus": [
+          {
+            "tag": "rank_06",
+            "blind_id": "B18",
+            "sample_id": "G00006_35_07_031",
+            "human_consensus": "anger",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "sadness"
+          },
+          {
+            "tag": "rank_08",
+            "blind_id": "B14",
+            "sample_id": "G00009_45_14_024",
+            "human_consensus": "disgust",
+            "dataset_ekman": "anger",
+            "bgr_tight": "fear",
+            "rgb_tight": "fear"
+          },
+          {
+            "tag": "rank_10",
+            "blind_id": "B09",
+            "sample_id": "G00006_26_07_027",
+            "human_consensus": "surprise",
+            "dataset_ekman": "surprise",
+            "bgr_tight": "disgust",
+            "rgb_tight": "disgust"
+          },
+          {
+            "tag": "rank_13",
+            "blind_id": "B01",
+            "sample_id": "G00008_55_07_015",
+            "human_consensus": "surprise",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "fear"
+          },
+          {
+            "tag": "task1_pilot",
+            "blind_id": "B10",
+            "sample_id": "G00001_02_01_002",
+            "human_consensus": "neutral",
+            "dataset_ekman": "neutral",
+            "bgr_tight": "sadness",
+            "rgb_tight": "sadness"
+          }
+        ]
+      },
+      "protocol_priority1_both_anger_vs_model_non_anger": {
+        "vs_bgr_tight_count": 2,
+        "vs_bgr_tight_cases": [
+          {
+            "tag": "rank_04",
+            "blind_id": "B04",
+            "sample_id": "G00003_19_13_027",
+            "dataset_ekman": "anger",
+            "bgr_tight": "disgust",
+            "rgb_tight": "anger"
+          },
+          {
+            "tag": "rank_06",
+            "blind_id": "B18",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "sadness"
+          }
+        ],
+        "vs_rgb_tight_count": 1,
+        "vs_rgb_tight_cases": [
+          {
+            "tag": "rank_06",
+            "blind_id": "B18",
+            "sample_id": "G00006_35_07_031",
+            "dataset_ekman": "anger",
+            "bgr_tight": "sadness",
+            "rgb_tight": "sadness"
+          }
+        ]
+      }
+    }
+  },
+  "within_reviewer_stage1_to_stage2_shifts": {
+    "r1_changed_count": 10,
+    "r1_total": 18,
+    "r1_shifts": [
+      {
+        "tag": "rank_01",
+        "blind_id": "B03",
+        "dataset_ekman": "anger",
+        "s1": "sadness",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_02",
+        "blind_id": "B12",
+        "dataset_ekman": "anger",
+        "s1": "neutral",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_03",
+        "blind_id": "B02",
+        "dataset_ekman": "joy",
+        "s1": "surprise",
+        "s2": "cannot_judge"
+      },
+      {
+        "tag": "rank_08",
+        "blind_id": "B14",
+        "dataset_ekman": "anger",
+        "s1": "disgust",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_09",
+        "blind_id": "B17",
+        "dataset_ekman": "anger",
+        "s1": "sadness",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_11",
+        "blind_id": "B15",
+        "dataset_ekman": "sadness",
+        "s1": "neutral",
+        "s2": "sadness"
+      },
+      {
+        "tag": "rank_12",
+        "blind_id": "B07",
+        "dataset_ekman": "anger",
+        "s1": "disgust",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_13",
+        "blind_id": "B01",
+        "dataset_ekman": "anger",
+        "s1": "surprise",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_14",
+        "blind_id": "B06",
+        "dataset_ekman": "joy",
+        "s1": "joy",
+        "s2": "neutral"
+      },
+      {
+        "tag": "rank_16",
+        "blind_id": "B05",
+        "dataset_ekman": "neutral",
+        "s1": "surprise",
+        "s2": "disgust"
+      }
+    ],
+    "r2_clean17_changed_count": 8,
+    "r2_clean17_total": 17,
+    "r2_clean17_shifts": [
+      {
+        "tag": "rank_02",
+        "blind_id": "B12",
+        "dataset_ekman": "anger",
+        "s1": "disgust",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_03",
+        "blind_id": "B02",
+        "dataset_ekman": "joy",
+        "s1": "cannot_judge",
+        "s2": "joy"
+      },
+      {
+        "tag": "rank_05",
+        "blind_id": "B16",
+        "dataset_ekman": "joy",
+        "s1": "joy",
+        "s2": "neutral"
+      },
+      {
+        "tag": "rank_06",
+        "blind_id": "B18",
+        "dataset_ekman": "anger",
+        "s1": "anger",
+        "s2": "disgust"
+      },
+      {
+        "tag": "rank_08",
+        "blind_id": "B14",
+        "dataset_ekman": "anger",
+        "s1": "disgust",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_09",
+        "blind_id": "B17",
+        "dataset_ekman": "anger",
+        "s1": "sadness",
+        "s2": "anger"
+      },
+      {
+        "tag": "rank_14",
+        "blind_id": "B06",
+        "dataset_ekman": "joy",
+        "s1": "joy",
+        "s2": "neutral"
+      },
+      {
+        "tag": "rank_16",
+        "blind_id": "B05",
+        "dataset_ekman": "neutral",
+        "s1": "surprise",
+        "s2": "disgust"
+      }
+    ]
+  },
+  "stage2_diagnostic_buckets_all18": {
+    "consensus_matches_dataset_and_rgb": {
+      "count": 5,
+      "cases": [
+        {
+          "tag": "rank_04",
+          "blind_id": "B04",
+          "sample_id": "G00003_19_13_027",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "anger",
+          "bgr_tight": "disgust",
+          "rgb_tight": "anger",
+          "audio": "neutral"
+        },
+        {
+          "tag": "rank_07",
+          "blind_id": "B11",
+          "sample_id": "G00004_08_05_003",
+          "dataset_ekman": "joy",
+          "r1_s2": "joy",
+          "r2_s2": "joy",
+          "bgr_tight": "joy",
+          "rgb_tight": "joy",
+          "audio": "neutral"
+        },
+        {
+          "tag": "rank_11",
+          "blind_id": "B15",
+          "sample_id": "G00005_46_06_004",
+          "dataset_ekman": "sadness",
+          "r1_s2": "sadness",
+          "r2_s2": "sadness",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "neutral"
+        },
+        {
+          "tag": "rank_15",
+          "blind_id": "B13",
+          "sample_id": "G00007_38_14_029",
+          "dataset_ekman": "neutral",
+          "r1_s2": "neutral",
+          "r2_s2": "neutral",
+          "bgr_tight": "sadness",
+          "rgb_tight": "neutral",
+          "audio": "neutral"
+        },
+        {
+          "tag": "rank_17",
+          "blind_id": "B08",
+          "sample_id": "G00007_02_11_002",
+          "dataset_ekman": "joy",
+          "r1_s2": "joy",
+          "r2_s2": "joy",
+          "bgr_tight": "joy",
+          "rgb_tight": "joy",
+          "audio": "joy"
+        }
+      ]
+    },
+    "consensus_matches_dataset_but_rgb_wrong": {
+      "count": 6,
+      "cases": [
+        {
+          "tag": "rank_02",
+          "blind_id": "B12",
+          "sample_id": "G00008_44_11_021",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "anger",
+          "bgr_tight": "surprise",
+          "rgb_tight": "surprise",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_08",
+          "blind_id": "B14",
+          "sample_id": "G00009_45_14_024",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "anger",
+          "bgr_tight": "fear",
+          "rgb_tight": "fear",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_09",
+          "blind_id": "B17",
+          "sample_id": "G00009_50_14_017",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "anger",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_10",
+          "blind_id": "B09",
+          "sample_id": "G00006_26_07_027",
+          "dataset_ekman": "surprise",
+          "r1_s2": "surprise",
+          "r2_s2": "surprise",
+          "bgr_tight": "disgust",
+          "rgb_tight": "disgust",
+          "audio": "surprise"
+        },
+        {
+          "tag": "rank_12",
+          "blind_id": "B07",
+          "sample_id": "G00001_31_01_010",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "anger",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "surprise"
+        },
+        {
+          "tag": "task1_pilot",
+          "blind_id": "B10",
+          "sample_id": "G00001_02_01_002",
+          "dataset_ekman": "neutral",
+          "r1_s2": "neutral",
+          "r2_s2": "neutral",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "neutral"
+        }
+      ]
+    },
+    "consensus_differs_from_dataset_matches_rgb": {
+      "count": 0,
+      "cases": []
+    },
+    "consensus_differs_from_both_dataset_and_rgb": {
+      "count": 2,
+      "cases": [
+        {
+          "tag": "rank_14",
+          "blind_id": "B06",
+          "sample_id": "G00005_08_06_046",
+          "dataset_ekman": "joy",
+          "r1_s2": "neutral",
+          "r2_s2": "neutral",
+          "bgr_tight": "joy",
+          "rgb_tight": "joy",
+          "audio": "neutral"
+        },
+        {
+          "tag": "rank_16",
+          "blind_id": "B05",
+          "sample_id": "G00009_19_12_024",
+          "dataset_ekman": "neutral",
+          "r1_s2": "disgust",
+          "r2_s2": "disgust",
+          "bgr_tight": "surprise",
+          "rgb_tight": "surprise",
+          "audio": "anger"
+        }
+      ]
+    },
+    "inter_rater_disagreement_or_cannot_judge": {
+      "count": 5,
+      "cases": [
+        {
+          "tag": "rank_01",
+          "blind_id": "B03",
+          "sample_id": "G00004_65_05_009",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "disgust",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_03",
+          "blind_id": "B02",
+          "sample_id": "G00007_35_11_029",
+          "dataset_ekman": "joy",
+          "r1_s2": "cannot_judge",
+          "r2_s2": "joy",
+          "bgr_tight": "joy",
+          "rgb_tight": "joy",
+          "audio": "disgust"
+        },
+        {
+          "tag": "rank_05",
+          "blind_id": "B16",
+          "sample_id": "G00005_08_10_016",
+          "dataset_ekman": "joy",
+          "r1_s2": "joy",
+          "r2_s2": "neutral",
+          "bgr_tight": "joy",
+          "rgb_tight": "joy",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_06",
+          "blind_id": "B18",
+          "sample_id": "G00006_35_07_031",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "disgust",
+          "bgr_tight": "sadness",
+          "rgb_tight": "sadness",
+          "audio": "anger"
+        },
+        {
+          "tag": "rank_13",
+          "blind_id": "B01",
+          "sample_id": "G00008_55_07_015",
+          "dataset_ekman": "anger",
+          "r1_s2": "anger",
+          "r2_s2": "surprise",
+          "bgr_tight": "sadness",
+          "rgb_tight": "fear",
+          "audio": "surprise"
+        }
+      ]
+    }
+  },
+  "per_sample_table": [
+    {
+      "blind_id": "B03",
+      "tag": "rank_01",
+      "group": "task2_excluded",
+      "rank": 1,
+      "sample_id": "G00004_65_05_009",
+      "asr_transcript": "这不也没多久吗？你本来早上有时候你出门，有时候又不出门的，我怎么摸得准，你什么时候停车呀？那我就偶尔就这样放一下呗。",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.6,
+      "audio_dominant": "anger",
+      "audio_prob": 1.0,
+      "text_dominant": "anger",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.7817,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.8061,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.1937,
+        "rgb_within_clip_var": 0.0135,
+        "bgr_conflict": 0.5792,
+        "rgb_conflict": 0.5774
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 9,
+        "r1_emotion": "sadness",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 7495,
+        "r2_order": 4,
+        "r2_emotion": "disgust",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 9230,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:07.427239+00:00",
+        "agree": false
+      },
+      "stage2_muted_video": {
+        "r1_order": 12,
+        "r1_emotion": "anger",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 14381,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 15,
+        "r2_emotion": "disgust",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 11401,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 8467,
+        "agree": false
+      }
+    },
+    {
+      "blind_id": "B12",
+      "tag": "rank_02",
+      "group": "task2_excluded",
+      "rank": 2,
+      "sample_id": "G00008_44_11_021",
+      "asr_transcript": "你没有掏这边的钱。",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.0,
+      "audio_dominant": "anger",
+      "audio_prob": 0.9471,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "surprise",
+        "bgr_tight_prob": 0.3365,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "surprise",
+        "rgb_tight_prob": 0.5032,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "surprise",
+          "surprise",
+          "surprise",
+          "disgust",
+          "surprise"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.3047,
+        "rgb_within_clip_var": 0.0252,
+        "bgr_conflict": 0.534,
+        "rgb_conflict": 0.5609
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 12,
+        "r1_emotion": "neutral",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 5925,
+        "r2_order": 10,
+        "r2_emotion": "disgust",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 5361,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:38.467759+00:00",
+        "agree": false
+      },
+      "stage2_muted_video": {
+        "r1_order": 8,
+        "r1_emotion": "anger",
+        "r1_confidence": 2,
+        "r1_notes": "",
+        "r1_response_time_ms": 8381,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 6,
+        "r2_emotion": "anger",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 6389,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 2433,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B02",
+      "tag": "rank_03",
+      "group": "task2_excluded",
+      "rank": 3,
+      "sample_id": "G00007_35_11_029",
+      "asr_transcript": "然后你们每周都要去一次。",
+      "dataset_label": "happy",
+      "dataset_ekman": "joy",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": 0.4,
+      "audio_dominant": "disgust",
+      "audio_prob": 0.7483,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "joy",
+        "bgr_tight_prob": 0.4616,
+        "bgr_tight_fused": "disgust",
+        "rgb_tight_visual": "joy",
+        "rgb_tight_prob": 0.3419,
+        "rgb_tight_fused": "disgust",
+        "rgb_frame_dominants": [
+          "disgust",
+          "joy",
+          "surprise",
+          "surprise",
+          "disgust"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.3395,
+        "rgb_within_clip_var": 0.0456,
+        "bgr_conflict": 0.3239,
+        "rgb_conflict": 0.3366
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 15,
+        "r1_emotion": "surprise",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 14022,
+        "r2_order": 14,
+        "r2_emotion": "cannot_judge",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 7277,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:10.505860+00:00",
+        "agree": false
+      },
+      "stage2_muted_video": {
+        "r1_order": 18,
+        "r1_emotion": "cannot_judge",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 12425,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 13,
+        "r2_emotion": "joy",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 11883,
+        "r2_play_count": 2,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 1667,
+        "agree": false
+      }
+    },
+    {
+      "blind_id": "B04",
+      "tag": "rank_04",
+      "group": "task2_excluded",
+      "rank": 4,
+      "sample_id": "G00003_19_13_027",
+      "asr_transcript": "没法跟你说了，等你妈回来再说吧。",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.6,
+      "audio_dominant": "neutral",
+      "audio_prob": 0.9964,
+      "text_dominant": "anger",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "disgust",
+        "bgr_tight_prob": 0.2701,
+        "bgr_tight_fused": "neutral",
+        "rgb_tight_visual": "anger",
+        "rgb_tight_prob": 0.3446,
+        "rgb_tight_fused": "neutral",
+        "rgb_frame_dominants": [
+          "fear",
+          "anger",
+          "anger",
+          "disgust",
+          "anger"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.2852,
+        "rgb_within_clip_var": 0.0273,
+        "bgr_conflict": 0.4072,
+        "rgb_conflict": 0.4136
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 5,
+        "r1_emotion": "anger",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 7127,
+        "r2_order": 11,
+        "r2_emotion": "anger",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 3724,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:42.201639+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 1,
+        "r1_emotion": "anger",
+        "r1_confidence": 5,
+        "r1_notes": "",
+        "r1_response_time_ms": 11310,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 4,
+        "r2_emotion": "anger",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 8180,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 3700,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B16",
+      "tag": "rank_05",
+      "group": "task2_excluded",
+      "rank": 5,
+      "sample_id": "G00005_08_10_016",
+      "asr_transcript": "哎呀，那你遇到过什么事啊？",
+      "dataset_label": "happy",
+      "dataset_ekman": "joy",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.0,
+      "audio_dominant": "anger",
+      "audio_prob": 0.4191,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "joy",
+        "bgr_tight_prob": 0.8429,
+        "bgr_tight_fused": "joy",
+        "rgb_tight_visual": "joy",
+        "rgb_tight_prob": 0.8233,
+        "rgb_tight_fused": "joy",
+        "rgb_frame_dominants": [
+          "joy",
+          "joy",
+          "joy",
+          "joy",
+          "joy"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.1461,
+        "rgb_within_clip_var": 0.0143,
+        "bgr_conflict": 0.4565,
+        "rgb_conflict": 0.4383
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 17,
+        "r1_emotion": "joy",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 13845,
+        "r2_order": 16,
+        "r2_emotion": "joy",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 3570,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:19.089697+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 15,
+        "r1_emotion": "joy",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 7565,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 3,
+        "r2_emotion": "neutral",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 6654,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 2033,
+        "agree": false
+      }
+    },
+    {
+      "blind_id": "B18",
+      "tag": "rank_06",
+      "group": "task2_excluded",
+      "rank": 6,
+      "sample_id": "G00006_35_07_031",
+      "asr_transcript": "我们我们现在只是粗调，还没有精细，好吧，这么短的时间，我怎么给你细修啊？",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.8,
+      "audio_dominant": "anger",
+      "audio_prob": 0.9646,
+      "text_dominant": "anger",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.3368,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.3002,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "sadness",
+          "disgust",
+          "neutral",
+          "disgust",
+          "fear"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.499,
+        "rgb_within_clip_var": 0.0601,
+        "bgr_conflict": 0.3657,
+        "rgb_conflict": 0.361
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 16,
+        "r1_emotion": "anger",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 11670,
+        "r2_order": 13,
+        "r2_emotion": "anger",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 9669,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:03.217051+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 11,
+        "r1_emotion": "anger",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 10677,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 17,
+        "r2_emotion": "disgust",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 25047,
+        "r2_play_count": 3,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 5067,
+        "agree": false
+      }
+    },
+    {
+      "blind_id": "B11",
+      "tag": "rank_07",
+      "group": "task2_excluded",
+      "rank": 7,
+      "sample_id": "G00004_08_05_003",
+      "asr_transcript": "看看这道菜。",
+      "dataset_label": "happy",
+      "dataset_ekman": "joy",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": 0.2,
+      "audio_dominant": "neutral",
+      "audio_prob": 1.0,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "joy",
+        "bgr_tight_prob": 0.671,
+        "bgr_tight_fused": "neutral",
+        "rgb_tight_visual": "joy",
+        "rgb_tight_prob": 0.639,
+        "rgb_tight_fused": "neutral",
+        "rgb_frame_dominants": [
+          "joy",
+          "joy",
+          "disgust",
+          "joy",
+          "joy"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.3646,
+        "rgb_within_clip_var": 0.0642,
+        "bgr_conflict": 0.4847,
+        "rgb_conflict": 0.4687
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 11,
+        "r1_emotion": "joy",
+        "r1_confidence": 5,
+        "r1_notes": "",
+        "r1_response_time_ms": 5235,
+        "r2_order": 8,
+        "r2_emotion": "joy",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 6063,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:27.441888+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 7,
+        "r1_emotion": "joy",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 11402,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 2,
+        "r2_emotion": "joy",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 5439,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 1167,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B14",
+      "tag": "rank_08",
+      "group": "task2_excluded",
+      "rank": 8,
+      "sample_id": "G00009_45_14_024",
+      "asr_transcript": "这不是你们的工作，你们是一体的。什么叫做你们的，他们的工作，你们不都是这个剧场的吗？",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.8,
+      "audio_dominant": "anger",
+      "audio_prob": 1.0,
+      "text_dominant": "anger",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "fear",
+        "bgr_tight_prob": 0.3486,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "fear",
+        "rgb_tight_prob": 0.3079,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "surprise",
+          "fear",
+          "surprise",
+          "sadness",
+          "fear"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.4469,
+        "rgb_within_clip_var": 0.0465,
+        "bgr_conflict": 0.4771,
+        "rgb_conflict": 0.4647
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": true,
+      "stage1_5frames": {
+        "r1_order": 8,
+        "r1_emotion": "disgust",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 10658,
+        "r2_order": 1,
+        "r2_emotion": "disgust",
+        "r2_confidence": 4,
+        "r2_notes": "simB_s1_note_1",
+        "r2_response_time_ms": 23208,
+        "r2_revision_count": 1,
+        "r2_submitted_at_utc": "2026-12-10T11:52:44.803528+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 9,
+        "r1_emotion": "anger",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 9926,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 12,
+        "r2_emotion": "anger",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 7889,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 5100,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B17",
+      "tag": "rank_09",
+      "group": "task2_excluded",
+      "rank": 9,
+      "sample_id": "G00009_50_14_017",
+      "asr_transcript": "不就是因为没有，所以说我才想让你放弃的吗？",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -2.0,
+      "audio_dominant": "anger",
+      "audio_prob": 1.0,
+      "text_dominant": "anger",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.6769,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.636,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.2236,
+        "rgb_within_clip_var": 0.0184,
+        "bgr_conflict": 0.4997,
+        "rgb_conflict": 0.4854
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 4,
+        "r1_emotion": "sadness",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 11379,
+        "r2_order": 18,
+        "r2_emotion": "sadness",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 13054,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:36.077481+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 2,
+        "r1_emotion": "anger",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 13189,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 9,
+        "r2_emotion": "anger",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 9578,
+        "r2_play_count": 2,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 2967,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B09",
+      "tag": "rank_10",
+      "group": "task2_excluded",
+      "rank": 10,
+      "sample_id": "G00006_26_07_027",
+      "asr_transcript": "我的妈呀，哎，那公司今年是挣了多少钱呀？",
+      "dataset_label": "surprised",
+      "dataset_ekman": "surprise",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": 0.4,
+      "audio_dominant": "surprise",
+      "audio_prob": 0.9889,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "disgust",
+        "bgr_tight_prob": 0.4187,
+        "bgr_tight_fused": "surprise",
+        "rgb_tight_visual": "disgust",
+        "rgb_tight_prob": 0.4205,
+        "rgb_tight_fused": "surprise",
+        "rgb_frame_dominants": [
+          "disgust",
+          "surprise",
+          "disgust",
+          "disgust",
+          "fear"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.4325,
+        "rgb_within_clip_var": 0.0627,
+        "bgr_conflict": 0.5413,
+        "rgb_conflict": 0.5175
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 7,
+        "r1_emotion": "surprise",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 7047,
+        "r2_order": 5,
+        "r2_emotion": "surprise",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 5484,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:12.928894+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 4,
+        "r1_emotion": "surprise",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 11659,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 18,
+        "r2_emotion": "surprise",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 9927,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 7233,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B15",
+      "tag": "rank_11",
+      "group": "task2_excluded",
+      "rank": 11,
+      "sample_id": "G00005_46_06_004",
+      "asr_transcript": "我被开除了。",
+      "dataset_label": "sad",
+      "dataset_ekman": "sadness",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.2,
+      "audio_dominant": "neutral",
+      "audio_prob": 0.5675,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.6092,
+        "bgr_tight_fused": "neutral",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.71,
+        "rgb_tight_fused": "sadness",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.1058,
+        "rgb_within_clip_var": 0.0028,
+        "bgr_conflict": 0.3378,
+        "rgb_conflict": 0.3734
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 18,
+        "r1_emotion": "neutral",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 8671,
+        "r2_order": 12,
+        "r2_emotion": "sadness",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 11331,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:53.542031+00:00",
+        "agree": false
+      },
+      "stage2_muted_video": {
+        "r1_order": 3,
+        "r1_emotion": "sadness",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 11806,
+        "r1_play_count": 3,
+        "r1_coverage": 1.0,
+        "r2_order": 11,
+        "r2_emotion": "sadness",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 9249,
+        "r2_play_count": 2,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 1033,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B07",
+      "tag": "rank_12",
+      "group": "task2_excluded",
+      "rank": 12,
+      "sample_id": "G00001_31_01_010",
+      "asr_transcript": "好，魏市啊，内地都不管了吗？你知道现在亏空根本就流转不过来这个资金。",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.4,
+      "audio_dominant": "surprise",
+      "audio_prob": 0.8694,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.5599,
+        "bgr_tight_fused": "surprise",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.4955,
+        "rgb_tight_fused": "surprise",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness",
+          "fear"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.2021,
+        "rgb_within_clip_var": 0.0313,
+        "bgr_conflict": 0.6339,
+        "rgb_conflict": 0.5832
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 6,
+        "r1_emotion": "disgust",
+        "r1_confidence": 2,
+        "r1_notes": "",
+        "r1_response_time_ms": 12989,
+        "r2_order": 15,
+        "r2_emotion": "anger",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 5001,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:15.513120+00:00",
+        "agree": false
+      },
+      "stage2_muted_video": {
+        "r1_order": 14,
+        "r1_emotion": "anger",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 15585,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 14,
+        "r2_emotion": "anger",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 10196,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 4500,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B01",
+      "tag": "rank_13",
+      "group": "task2_excluded",
+      "rank": 13,
+      "sample_id": "G00008_55_07_015",
+      "asr_transcript": "那这。",
+      "dataset_label": "angry",
+      "dataset_ekman": "anger",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -1.4,
+      "audio_dominant": "surprise",
+      "audio_prob": 0.9979,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.5407,
+        "bgr_tight_fused": "surprise",
+        "rgb_tight_visual": "fear",
+        "rgb_tight_prob": 0.4666,
+        "rgb_tight_fused": "surprise",
+        "rgb_frame_dominants": [
+          "fear",
+          "fear",
+          "sadness",
+          "sadness",
+          "fear"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.258,
+        "rgb_within_clip_var": 0.0371,
+        "bgr_conflict": 0.7166,
+        "rgb_conflict": 0.6973
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 13,
+        "r1_emotion": "surprise",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 13557,
+        "r2_order": 7,
+        "r2_emotion": "surprise",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 4006,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:21.367490+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 10,
+        "r1_emotion": "anger",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 10988,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 5,
+        "r2_emotion": "surprise",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 8174,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 800,
+        "agree": false
+      }
+    },
+    {
+      "blind_id": "B06",
+      "tag": "rank_14",
+      "group": "task2_excluded",
+      "rank": 14,
+      "sample_id": "G00005_08_06_046",
+      "asr_transcript": "然结果后来我然后我我说能改签吗？他说能啊，呃，得多花700多块钱升个那个头等舱。",
+      "dataset_label": "happy",
+      "dataset_ekman": "joy",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -0.2,
+      "audio_dominant": "neutral",
+      "audio_prob": 0.9992,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "joy",
+        "bgr_tight_prob": 0.5562,
+        "bgr_tight_fused": "neutral",
+        "rgb_tight_visual": "joy",
+        "rgb_tight_prob": 0.4909,
+        "rgb_tight_fused": "neutral",
+        "rgb_frame_dominants": [
+          "joy",
+          "disgust",
+          "joy",
+          "joy",
+          "surprise"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.4625,
+        "rgb_within_clip_var": 0.0979,
+        "bgr_conflict": 0.3962,
+        "rgb_conflict": 0.4059
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 1,
+        "r1_emotion": "joy",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 18680,
+        "r2_order": 6,
+        "r2_emotion": "joy",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 4416,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:17.350965+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 6,
+        "r1_emotion": "neutral",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 11142,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 8,
+        "r2_emotion": "neutral",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 9172,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 6667,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B13",
+      "tag": "rank_15",
+      "group": "task2_excluded",
+      "rank": 15,
+      "sample_id": "G00007_38_14_029",
+      "asr_transcript": "嗯，然后我回国拿国外的驾照放国内，我只需要考个笔试就好了，就考科一。",
+      "dataset_label": "neutral",
+      "dataset_ekman": "neutral",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": 0.0,
+      "audio_dominant": "neutral",
+      "audio_prob": 1.0,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.3538,
+        "bgr_tight_fused": "neutral",
+        "rgb_tight_visual": "neutral",
+        "rgb_tight_prob": 0.2654,
+        "rgb_tight_fused": "neutral",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "neutral",
+          "surprise",
+          "surprise"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.2429,
+        "rgb_within_clip_var": 0.0252,
+        "bgr_conflict": 0.2688,
+        "rgb_conflict": 0.2434
+      },
+      "stage1_r2_contaminated_placeholder": true,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 14,
+        "r1_emotion": "neutral",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 5180,
+        "r2_order": 2,
+        "r2_emotion": "neutral",
+        "r2_confidence": 3,
+        "r2_notes": "simB_s1_note_2",
+        "r2_response_time_ms": 7186,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:36:19.175018+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 16,
+        "r1_emotion": "neutral",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 8804,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 10,
+        "r2_emotion": "neutral",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 8754,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 4900,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B05",
+      "tag": "rank_16",
+      "group": "task2_excluded",
+      "rank": 16,
+      "sample_id": "G00009_19_12_024",
+      "asr_transcript": "传承了我俩10点过后想要出去喝酒，阿姨不放我俩出去，然后我俩一起从二层跳下去。",
+      "dataset_label": "neutral",
+      "dataset_ekman": "neutral",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -0.4,
+      "audio_dominant": "anger",
+      "audio_prob": 0.9996,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "surprise",
+        "bgr_tight_prob": 0.6015,
+        "bgr_tight_fused": "anger",
+        "rgb_tight_visual": "surprise",
+        "rgb_tight_prob": 0.6902,
+        "rgb_tight_fused": "anger",
+        "rgb_frame_dominants": [
+          "surprise",
+          "surprise",
+          "surprise",
+          "surprise",
+          "surprise"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.3296,
+        "rgb_within_clip_var": 0.0383,
+        "bgr_conflict": 0.6894,
+        "rgb_conflict": 0.6733
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 3,
+        "r1_emotion": "surprise",
+        "r1_confidence": 2,
+        "r1_notes": "",
+        "r1_response_time_ms": 9451,
+        "r2_order": 3,
+        "r2_emotion": "surprise",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 13380,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:52:58.191879+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 17,
+        "r1_emotion": "disgust",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 28866,
+        "r1_play_count": 2,
+        "r1_coverage": 1.0,
+        "r2_order": 16,
+        "r2_emotion": "disgust",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 12695,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 9300,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B08",
+      "tag": "rank_17",
+      "group": "task2_clear_control",
+      "rank": 17,
+      "sample_id": "G00007_02_11_002",
+      "asr_transcript": "放天在看那个贞子。",
+      "dataset_label": "happy",
+      "dataset_ekman": "joy",
+      "dataset_agreement": "5/5 unanimous",
+      "dataset_continuous_label": -0.4,
+      "audio_dominant": "joy",
+      "audio_prob": 1.0,
+      "text_dominant": "joy",
+      "text_prob": 0.55,
+      "model": {
+        "bgr_tight_visual": "joy",
+        "bgr_tight_prob": 0.8449,
+        "bgr_tight_fused": "joy",
+        "rgb_tight_visual": "joy",
+        "rgb_tight_prob": 0.7193,
+        "rgb_tight_fused": "joy",
+        "rgb_frame_dominants": [
+          "joy",
+          "joy",
+          "joy",
+          "joy",
+          "joy"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.1618,
+        "rgb_within_clip_var": 0.0135,
+        "bgr_conflict": 0.147,
+        "rgb_conflict": 0.1877
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 10,
+        "r1_emotion": "joy",
+        "r1_confidence": 5,
+        "r1_notes": "",
+        "r1_response_time_ms": 3931,
+        "r2_order": 17,
+        "r2_emotion": "joy",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 3921,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:54:23.017204+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 13,
+        "r1_emotion": "joy",
+        "r1_confidence": 5,
+        "r1_notes": "",
+        "r1_response_time_ms": 7025,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 1,
+        "r2_emotion": "joy",
+        "r2_confidence": 5,
+        "r2_notes": "",
+        "r2_response_time_ms": 8014,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 3033,
+        "agree": true
+      }
+    },
+    {
+      "blind_id": "B10",
+      "tag": "task1_pilot",
+      "group": "task1_control",
+      "rank": 0,
+      "sample_id": "G00001_02_01_002",
+      "asr_transcript": "能接啊当然能接，为什么不接啊？",
+      "dataset_label": "neutral",
+      "dataset_ekman": "neutral",
+      "dataset_agreement": "3/5 majority (neutral,angry,sad,neutral,neutral)",
+      "dataset_continuous_label": -0.6,
+      "audio_dominant": "neutral",
+      "audio_prob": 0.9021,
+      "text_dominant": "neutral",
+      "text_prob": 0.58,
+      "model": {
+        "bgr_tight_visual": "sadness",
+        "bgr_tight_prob": 0.8212,
+        "bgr_tight_fused": "sadness",
+        "rgb_tight_visual": "sadness",
+        "rgb_tight_prob": 0.7955,
+        "rgb_tight_fused": "sadness",
+        "rgb_frame_dominants": [
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness",
+          "sadness"
+        ],
+        "rgb_adjacent_frame_tv_mean": 0.1234,
+        "rgb_within_clip_var": 0.0075,
+        "bgr_conflict": 0.4863,
+        "rgb_conflict": 0.4625
+      },
+      "stage1_r2_contaminated_placeholder": false,
+      "stage1_r2_reanswered_with_residual_note": false,
+      "stage1_5frames": {
+        "r1_order": 2,
+        "r1_emotion": "neutral",
+        "r1_confidence": 3,
+        "r1_notes": "",
+        "r1_response_time_ms": 7970,
+        "r2_order": 9,
+        "r2_emotion": "neutral",
+        "r2_confidence": 4,
+        "r2_notes": "",
+        "r2_response_time_ms": 5652,
+        "r2_revision_count": 0,
+        "r2_submitted_at_utc": "2026-12-10T11:53:33.100867+00:00",
+        "agree": true
+      },
+      "stage2_muted_video": {
+        "r1_order": 5,
+        "r1_emotion": "neutral",
+        "r1_confidence": 4,
+        "r1_notes": "",
+        "r1_response_time_ms": 8060,
+        "r1_play_count": 1,
+        "r1_coverage": 1.0,
+        "r2_order": 7,
+        "r2_emotion": "neutral",
+        "r2_confidence": 3,
+        "r2_notes": "",
+        "r2_response_time_ms": 9044,
+        "r2_play_count": 1,
+        "r2_coverage": 1.0,
+        "video_duration_ms": 3600,
+        "agree": true
+      }
+    }
+  ]
+}

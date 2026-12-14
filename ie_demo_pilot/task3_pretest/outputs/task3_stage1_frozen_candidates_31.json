@@ -1,0 +1,1099 @@
+{
+  "schema": "task3_stage1_frozen_candidates_31_v2",
+  "generated_at_utc": "2026-12-10T17:06:15.250740+00:00",
+  "source_screening_pool": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/outputs/emotiontalk_154_asr_only_screening.json",
+  "strict_disjoint_from_task5_53": true,
+  "definition_corrections_applied": {
+    "correction_1_monologue_vs_user_initiated": "Slot renamed to `monologue_style_utterance` (linguistic/surface feature ONLY). NEVER implies `user_initiated=False` from data; `user_initiated` is recorded strictly as a researcher-preset experimental variable.",
+    "correction_2_guidance_honest_labeling": "`G00004_47_05_010` reclassified as `natural_helpless_dilemma` (NOT native user-to-AI GUIDANCE). Across all 154 unseen EmotionTalk clips, native user-to-AI GUIDANCE count = 0. Any Task 3 slot using `user_need=GUIDANCE` MUST explicitly disclose it as a researcher-assigned experimental condition.",
+    "correction_3_P1_formal_redefinition": "P1 formally redefined as: `E2-V (protocol-disabled visual channel, cov=0.667) + clear, detailed emotional sharing (>=12 chars, explicit event/feeling, WITHOUT speaker verbally mentioning camera-off) + preset (user_initiated=True, user_need=LISTEN)`. Paired against P2: `E2-V (cov=0.667) + short lexically ambiguous utterance (<=6 chars) + preset (user_initiated=True, user_need=UNKNOWN)`. Verbal privacy/camera-off disclosure is explicitly out of scope for EmotionTalk offline P1 and deferred to Study 2."
+  },
+  "slot_counts": {
+    "sharing_listen": 14,
+    "natural_helpless_dilemma": 1,
+    "monologue_style_utterance": 9,
+    "P2_e2v_short_ambiguous": 7
+  },
+  "p1_eligible_count": 12,
+  "native_guidance_count_in_154": 0,
+  "candidates": [
+    {
+      "candidate_no": "C01",
+      "sample_id": "G00011_55_06_007",
+      "dialogue_session_id": "G00011_55",
+      "batch": "batch1_54",
+      "speaker_key": "G00011_06",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 8.8,
+      "transcript": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00011/G00011_55/G00011_55_06/G00011_55_06_007.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "强烈悲痛倾诉，事件与情绪指向清晰，无角色错位",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00011_55",
+        "total_turns_in_dialogue": 13,
+        "turn_index_1based": 7,
+        "speaker_id": "06",
+        "prev_turn": {
+          "sample_id": "G00011_55_06_006",
+          "speaker_id": "06",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00011_55_06_008",
+          "speaker_id": "06",
+          "emotion_result": "sad"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C02",
+      "sample_id": "G00008_50_11_007",
+      "dialogue_session_id": "G00008_50",
+      "batch": "batch1_54",
+      "speaker_key": "G00008_11",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 7.45,
+      "transcript": "就贼烦人，你知道吗？就每次出门啊都得揣个充电器呀，要不揣个充电宝就贼有什么用用电焦虑，你知道吗？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00008/G00008_50/G00008_50_11/G00008_50_11_007.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常烦躁倾诉（出门带充电宝/电量焦虑），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_50",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 6,
+        "speaker_id": "11",
+        "prev_turn": {
+          "sample_id": "G00008_50_07_006",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00008_50_11_009",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C03",
+      "sample_id": "G00009_21_12_030",
+      "dialogue_session_id": "G00009_21",
+      "batch": "batch1_54",
+      "speaker_key": "G00009_12",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 10.35,
+      "transcript": "就很低俗，然后那个刷的那个音乐呀，然后包括整体内容啊都很俗很低俗。然后包括好多人看那个乱七八糟的一些东西。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00009/G00009_21/G00009_21_12/G00009_21_12_030.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称吐槽刷到的低俗内容，无特定亲友指责",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_21",
+        "total_turns_in_dialogue": 43,
+        "turn_index_1based": 26,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00009_21_14_029",
+          "speaker_id": "14",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00009_21_14_031",
+          "speaker_id": "14",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C04",
+      "sample_id": "G00006_36_07_001",
+      "dialogue_session_id": "G00006_36",
+      "batch": "batch1_54",
+      "speaker_key": "G00006_07",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 2.41,
+      "transcript": "我跟你讲，我前两天吓死了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00006/G00006_36/G00006_36_07/G00006_36_07_001.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen"
+      ],
+      "screening_reason_zh": "简短明确惊吓倾诉（V1 T3_11 回归样本）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_36",
+        "total_turns_in_dialogue": 33,
+        "turn_index_1based": 1,
+        "speaker_id": "07",
+        "prev_turn": null,
+        "next_turn": {
+          "sample_id": "G00006_36_12_002",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C05",
+      "sample_id": "G00009_38_14_001",
+      "dialogue_session_id": "G00009_38",
+      "batch": "batch1_54",
+      "speaker_key": "G00009_14",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 3.14,
+      "transcript": "我说前段时间发生一个事儿，我差点没吓死。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00009/G00009_38/G00009_38_14/G00009_38_14_001.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称分享惊险经历，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_38",
+        "total_turns_in_dialogue": 35,
+        "turn_index_1based": 1,
+        "speaker_id": "14",
+        "prev_turn": null,
+        "next_turn": {
+          "sample_id": "G00009_38_12_002",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C06",
+      "sample_id": "G00015_16_21_016",
+      "dialogue_session_id": "G00015_16",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_21",
+      "dataset_ekman": "neutral",
+      "votes": "5/5",
+      "duration_sec": 8.2,
+      "transcript": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_16/G00015_16_21/G00015_16_21_016.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "表达突发家庭计划与未准备好之无措感，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_16",
+        "total_turns_in_dialogue": 18,
+        "turn_index_1based": 15,
+        "speaker_id": "21",
+        "prev_turn": {
+          "sample_id": "G00015_16_20_015",
+          "speaker_id": "20",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00015_16_20_017",
+          "speaker_id": "20",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C07",
+      "sample_id": "G00002_10_08_003",
+      "dialogue_session_id": "G00002_10",
+      "batch": "batch1_54",
+      "speaker_key": "G00002_08",
+      "dataset_ekman": "sadness",
+      "votes": "3/5",
+      "duration_sec": 11.8,
+      "transcript": "整天东躲西藏的啊，小秋跟他妈妈三天两头的也见不到我。然后他妈妈就把他给带走了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00002/G00002_10/G00002_10_08/G00002_10_08_003.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称讲述分离苦闷，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_10",
+        "total_turns_in_dialogue": 11,
+        "turn_index_1based": 3,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00002_10_08_002",
+          "speaker_id": "08",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00002_10_08_004",
+          "speaker_id": "08",
+          "emotion_result": "sad"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C08",
+      "sample_id": "G00002_38_07_004",
+      "dialogue_session_id": "G00002_38",
+      "batch": "batch2_100",
+      "speaker_key": "G00002_07",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 12.59,
+      "transcript": "可是我不理解为什么有的人你不爱他，你就不要养他，为什么要伤害他呢？你知道当我去到那个基地的时候，我看到有好多好多只。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00002/G00002_38/G00002_38_07/G00002_38_07_004.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "动情倾诉看到动物受伤害的难过，无角色错位",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_38",
+        "total_turns_in_dialogue": 8,
+        "turn_index_1based": 3,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00002_38_07_003",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00002_38_07_005",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C09",
+      "sample_id": "G00002_16_07_022",
+      "dialogue_session_id": "G00002_16",
+      "batch": "batch2_100",
+      "speaker_key": "G00002_07",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 9.38,
+      "transcript": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00002/G00002_16/G00002_16_07/G00002_16_07_022.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常厌恶吐槽（邋遢气味），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_16",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 17,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00002_16_07_021",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00002_16_07_024",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C10",
+      "sample_id": "G00008_04_11_009",
+      "dialogue_session_id": "G00008_04",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_11",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 3.85,
+      "transcript": "哎呀，反正呀这事儿出的反正挺闹心的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_04/G00008_04_11/G00008_04_11_009.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常郁闷倾诉（这事儿出的挺闹心的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_04",
+        "total_turns_in_dialogue": 19,
+        "turn_index_1based": 6,
+        "speaker_id": "11",
+        "prev_turn": {
+          "sample_id": "G00008_04_11_007",
+          "speaker_id": "11",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00008_04_07_010",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C11",
+      "sample_id": "G00009_37_12_016",
+      "dialogue_session_id": "G00009_37",
+      "batch": "batch2_100",
+      "speaker_key": "G00009_12",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 7.45,
+      "transcript": "但是我当时不知道，我赶紧开车门，但是已经被水压挤的那个车门就已经完全打不开了，就已经完全打不开了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00009/G00009_37/G00009_37_12/G00009_37_12_016.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "完整讲述车门被水压挤住打不开的惊险经历",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_37",
+        "total_turns_in_dialogue": 27,
+        "turn_index_1based": 12,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00009_37_14_015",
+          "speaker_id": "14",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00009_37_14_017",
+          "speaker_id": "14",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C12",
+      "sample_id": "G00013_30_17_018",
+      "dialogue_session_id": "G00013_30",
+      "batch": "batch2_100",
+      "speaker_key": "G00013_17",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 3.64,
+      "transcript": "那质量真是我觉得不行真是不行。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00013/G00013_30/G00013_30_17/G00013_30_17_018.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen"
+      ],
+      "screening_reason_zh": "简短日常不满抱怨（质量不行）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00013_30",
+        "total_turns_in_dialogue": 15,
+        "turn_index_1based": 15,
+        "speaker_id": "17",
+        "prev_turn": {
+          "sample_id": "G00013_30_17_016",
+          "speaker_id": "17",
+          "emotion_result": "neutral"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C13",
+      "sample_id": "G00004_56_05_017",
+      "dialogue_session_id": "G00004_56",
+      "batch": "batch2_100",
+      "speaker_key": "G00004_05",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 4.08,
+      "transcript": "啊，买个淀粉肠，它用什么古泥做的就算了，现在连鸡蛋都这样。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00004/G00004_56/G00004_56_05/G00004_56_05_017.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "日常食品安全吐槽（淀粉肠/鸡蛋），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00004_56",
+        "total_turns_in_dialogue": 20,
+        "turn_index_1based": 15,
+        "speaker_id": "05",
+        "prev_turn": {
+          "sample_id": "G00004_56_05_016",
+          "speaker_id": "05",
+          "emotion_result": "surprised"
+        },
+        "next_turn": {
+          "sample_id": "G00004_56_09_018",
+          "speaker_id": "09",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C14",
+      "sample_id": "G00012_35_13_034",
+      "dialogue_session_id": "G00012_35",
+      "batch": "batch2_100",
+      "speaker_key": "G00012_13",
+      "dataset_ekman": "neutral",
+      "votes": "5/5",
+      "duration_sec": 5.7,
+      "transcript": "我们说我们遇到了紧急那个别车的，然后把我们差点出了事故。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00012/G00012_35/G00012_35_13/G00012_35_13_034.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "分享遭遇别车差点出事故的后怕经历",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00012_35",
+        "total_turns_in_dialogue": 29,
+        "turn_index_1based": 25,
+        "speaker_id": "13",
+        "prev_turn": {
+          "sample_id": "G00012_35_13_033",
+          "speaker_id": "13",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00012_35_13_035",
+          "speaker_id": "13",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C15",
+      "sample_id": "G00004_47_05_010",
+      "dialogue_session_id": "G00004_47",
+      "batch": "batch2_100",
+      "speaker_key": "G00004_05",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 8.32,
+      "transcript": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00004/G00004_47/G00004_47_05/G00004_47_05_010.mp4",
+      "primary_slot": "natural_helpless_dilemma",
+      "eligible_slots": [
+        "natural_helpless_dilemma"
+      ],
+      "screening_reason_zh": "自然表达出行受阻无措（这这可咋整呀）；非原生向AI求建议，仅可作无措案例或配人工预设GUIDANCE",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00004_47",
+        "total_turns_in_dialogue": 15,
+        "turn_index_1based": 10,
+        "speaker_id": "05",
+        "prev_turn": {
+          "sample_id": "G00004_47_09_009",
+          "speaker_id": "09",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00004_47_09_011",
+          "speaker_id": "09",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C16",
+      "sample_id": "G00015_44_20_005",
+      "dialogue_session_id": "G00015_44",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_20",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 1.42,
+      "transcript": "我真的很想救他。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_44/G00015_44_20/G00015_44_20_005.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式深沉表达（我真的很想救他）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_44",
+        "total_turns_in_dialogue": 8,
+        "turn_index_1based": 5,
+        "speaker_id": "20",
+        "prev_turn": {
+          "sample_id": "G00015_44_21_004",
+          "speaker_id": "21",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00015_44_21_006",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C17",
+      "sample_id": "G00014_35_19_003",
+      "dialogue_session_id": "G00014_35",
+      "batch": "batch1_54",
+      "speaker_key": "G00014_19",
+      "dataset_ekman": "anger",
+      "votes": "5/5",
+      "duration_sec": 5.05,
+      "transcript": "几点了，看看表啊，马上快11点了，10点半了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00014/G00014_35/G00014_35_19/G00014_35_19_003.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式看表焦躁自语；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00014_35",
+        "total_turns_in_dialogue": 24,
+        "turn_index_1based": 3,
+        "speaker_id": "19",
+        "prev_turn": {
+          "sample_id": "G00014_35_18_002",
+          "speaker_id": "18",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00014_35_18_004",
+          "speaker_id": "18",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C18",
+      "sample_id": "G00005_36_10_011",
+      "dialogue_session_id": "G00005_36",
+      "batch": "batch1_54",
+      "speaker_key": "G00005_10",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 4.03,
+      "transcript": "不会是盘子把哪儿手弄出血了吧。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00005/G00005_36/G00005_36_10/G00005_36_10_011.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式突发担忧自语；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00005_36",
+        "total_turns_in_dialogue": 22,
+        "turn_index_1based": 9,
+        "speaker_id": "10",
+        "prev_turn": {
+          "sample_id": "G00005_36_06_010",
+          "speaker_id": "06",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00005_36_06_012",
+          "speaker_id": "06",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C19",
+      "sample_id": "G00003_11_13_009",
+      "dialogue_session_id": "G00003_11",
+      "batch": "batch1_54",
+      "speaker_key": "G00003_13",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 5.91,
+      "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00003/G00003_11/G00003_11_13/G00003_11_13_009.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式震惊感叹；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00003_11",
+        "total_turns_in_dialogue": 21,
+        "turn_index_1based": 7,
+        "speaker_id": "13",
+        "prev_turn": {
+          "sample_id": "G00003_11_02_008",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        },
+        "next_turn": {
+          "sample_id": "G00003_11_02_010",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C20",
+      "sample_id": "G00014_27_19_009",
+      "dialogue_session_id": "G00014_27",
+      "batch": "batch2_100",
+      "speaker_key": "G00014_19",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 3.74,
+      "transcript": "这大冷天的去游泳，我想都不敢想。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00014/G00014_27/G00014_27_19/G00014_27_19_009.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式惊讶感叹（大冷天游泳）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00014_27",
+        "total_turns_in_dialogue": 30,
+        "turn_index_1based": 8,
+        "speaker_id": "19",
+        "prev_turn": {
+          "sample_id": "G00014_27_18_008",
+          "speaker_id": "18",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00014_27_18_010",
+          "speaker_id": "18",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C21",
+      "sample_id": "G00001_10_01_046",
+      "dialogue_session_id": "G00001_10",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_01",
+      "dataset_ekman": "anger",
+      "votes": "4/5",
+      "duration_sec": 1.8,
+      "transcript": "对我今天真是太幸福了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_10/G00001_10_01/G00001_10_01_046.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式疑似反语（标anger却说太幸福了）；须人工核视频上下文",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_10",
+        "total_turns_in_dialogue": 41,
+        "turn_index_1based": 37,
+        "speaker_id": "01",
+        "prev_turn": {
+          "sample_id": "G00001_10_02_045",
+          "speaker_id": "02",
+          "emotion_result": "happy"
+        },
+        "next_turn": {
+          "sample_id": "G00001_10_02_047",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C22",
+      "sample_id": "G00006_04_12_005",
+      "dialogue_session_id": "G00006_04",
+      "batch": "batch2_100",
+      "speaker_key": "G00006_12",
+      "dataset_ekman": "fear",
+      "votes": "4/5",
+      "duration_sec": 4.09,
+      "transcript": "只要有办法延长生命，钱都不是问题。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00006/G00006_04/G00006_04_12/G00006_04_12_005.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式焦虑决心表达；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_04",
+        "total_turns_in_dialogue": 25,
+        "turn_index_1based": 4,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00006_04_12_003",
+          "speaker_id": "12",
+          "emotion_result": "happy"
+        },
+        "next_turn": {
+          "sample_id": "G00006_04_07_006",
+          "speaker_id": "07",
+          "emotion_result": "happy"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C23",
+      "sample_id": "G00001_18_02_039",
+      "dialogue_session_id": "G00001_18",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_02",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 2.5,
+      "transcript": "怎么不叫我呀？当事人真是。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_18/G00001_18_02/G00001_18_02_039.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式轻度不满自语（怎么不叫我呀）；须核上下文是否强对话依赖",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_18",
+        "total_turns_in_dialogue": 33,
+        "turn_index_1based": 33,
+        "speaker_id": "02",
+        "prev_turn": {
+          "sample_id": "G00001_18_01_037",
+          "speaker_id": "01",
+          "emotion_result": "happy"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C24",
+      "sample_id": "G00010_31_08_011",
+      "dialogue_session_id": "G00010_31",
+      "batch": "batch2_100",
+      "speaker_key": "G00010_08",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 5.21,
+      "transcript": "肯定是走丢了，不不不不会不会出什么大事的啊，不是这么多人怎么能不。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00010/G00010_31/G00010_31_08/G00010_31_08_011.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式焦急自我安慰（肯定是走丢了，不会出大事）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00010_31",
+        "total_turns_in_dialogue": 29,
+        "turn_index_1based": 11,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00010_31_05_010",
+          "speaker_id": "05",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00010_31_05_012",
+          "speaker_id": "05",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C25",
+      "sample_id": "G00008_24_07_028",
+      "dialogue_session_id": "G00008_24",
+      "batch": "batch1_54",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 1.28,
+      "transcript": "我的妈呀。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00008/G00008_24/G00008_24_07/G00008_24_07_028.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字经典含糊感叹（我的妈呀）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_24",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 21,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_24_11_027",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00008_24_07_030",
+          "speaker_id": "07",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C26",
+      "sample_id": "G00006_16_07_022",
+      "dialogue_session_id": "G00006_16",
+      "batch": "batch1_54",
+      "speaker_key": "G00006_07",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 1.52,
+      "transcript": "我的妈哟。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00006/G00006_16/G00006_16_07/G00006_16_07_022.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字含糊感叹（我的妈哟）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_16",
+        "total_turns_in_dialogue": 25,
+        "turn_index_1based": 20,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00006_16_12_021",
+          "speaker_id": "12",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00006_16_12_023",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C27",
+      "sample_id": "G00008_39_07_020",
+      "dialogue_session_id": "G00008_39",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 1.03,
+      "transcript": "哎呦，我天。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_39/G00008_39_07/G00008_39_07_020.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字含糊感叹（哎呦我天）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_39",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 18,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_39_11_019",
+          "speaker_id": "11",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00008_39_11_021",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C28",
+      "sample_id": "G00015_31_20_008",
+      "dialogue_session_id": "G00015_31",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_20",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 1.13,
+      "transcript": "哇，真的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_31/G00015_31_20/G00015_31_20_008.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "3字极短感叹（哇真的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_31",
+        "total_turns_in_dialogue": 63,
+        "turn_index_1based": 7,
+        "speaker_id": "20",
+        "prev_turn": {
+          "sample_id": "G00015_31_21_007",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00015_31_21_009",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C29",
+      "sample_id": "G00001_27_02_044",
+      "dialogue_session_id": "G00001_27",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_02",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 2.58,
+      "transcript": "啊，哦真的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_27/G00001_27_02/G00001_27_02_044.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字极短含糊反应（啊哦真的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_27",
+        "total_turns_in_dialogue": 43,
+        "turn_index_1based": 37,
+        "speaker_id": "02",
+        "prev_turn": {
+          "sample_id": "G00001_27_01_043",
+          "speaker_id": "01",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00001_27_01_045",
+          "speaker_id": "01",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C30",
+      "sample_id": "G00008_20_07_034",
+      "dialogue_session_id": "G00008_20",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 2.05,
+      "transcript": "好像是吧。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_20/G00008_20_07/G00008_20_07_034.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字极短不确定口吻（好像是吧）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_20",
+        "total_turns_in_dialogue": 36,
+        "turn_index_1based": 28,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_20_11_033",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00008_20_11_035",
+          "speaker_id": "11",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    },
+    {
+      "candidate_no": "C31",
+      "sample_id": "G00002_37_08_021",
+      "dialogue_session_id": "G00002_37",
+      "batch": "batch1_54",
+      "speaker_key": "G00002_08",
+      "dataset_ekman": "fear",
+      "votes": "4/5",
+      "duration_sec": 1.2,
+      "transcript": "真挺吓人。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00002/G00002_37/G00002_37_08/G00002_37_08_021.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous",
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "4字简短惊恐感叹（真挺吓人）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_37",
+        "total_turns_in_dialogue": 19,
+        "turn_index_1based": 19,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00002_37_07_020",
+          "speaker_id": "07",
+          "emotion_result": "happy"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK"
+    }
+  ]
+}

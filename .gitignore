@@ -36,3 +36,10 @@ models/visual/face_detection_yunet_2023mar (1).onnx
 # data/journeys/
 # data/session_history.json
 # 郭润苹开题报告_原版备份.docx
+
+# ---------- 盲评大体积视频、离线分发包、预览截图与实时会话导出 ----------
+*.mp4
+ie_demo_pilot/study1/Study1_Blind_Review_Offline_Pack.zip
+ie_demo_pilot/study2/exports/
+ie_demo_pilot/study2/web/garden_preview/*.png
+

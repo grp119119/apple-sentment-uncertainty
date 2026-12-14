@@ -1,0 +1,17 @@
+{
+  "schema_version": "task5_blind_review_35_v1",
+  "accounts": [
+    {
+      "reviewer_id": "reviewer_1",
+      "pool": "real",
+      "display_name": "独立评审 1",
+      "code_sha256": "f5d9a1153ac83b0b95ce3347f89cde184bdf606544319ef8a4c55d0090b0e372"
+    },
+    {
+      "reviewer_id": "sim_verify",
+      "pool": "simulated",
+      "display_name": "模拟自检账号",
+      "code_sha256": "8d581fe68a42d82db422a237578b8ceecccb7ff25db155caf841656ce13d0dcd"
+    }
+  ]
+}

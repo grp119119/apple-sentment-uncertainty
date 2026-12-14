@@ -1,0 +1,145 @@
+{
+  "experiment": "Task 3 Pretest: 12 Unseen Scenarios x 3 Conditions (Ours vs EmotionOnly vs Direct-LLM)",
+  "completed_at_utc": "2026-12-10T15:11:06.408722+00:00",
+  "total_runtime_sec": 118.45,
+  "llm_model": "qwen3.7-plus",
+  "task3_pilot_preset": {
+    "visual_model": "MAE-DFER DFEW Fold 1 (MPS fp32, 16f YuNet)",
+    "visual_ckpt_sha256": "e68058c5d479db556bc7932a3f07b31e1858405ea3012ae048a7c93c2538a6dd",
+    "visual_temperature": 1.5,
+    "thresholds_file": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/config/task3_pilot_thresholds.json",
+    "thresholds_sha256": "62a2df2a066f73f41c5f6094e5a18e49b25d5035fdc0c137f9cb5c446887384f",
+    "moderate_entropy": 0.62,
+    "text_lexicon_unchanged": true,
+    "production_defaults_unchanged": true,
+    "llm_model": "qwen3.7-plus",
+    "llm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "overall_modes": {
+    "Ours": {
+      "TENTATIVE": 3,
+      "DIRECT": 1,
+      "CONFIRM": 5,
+      "WAIT": 3
+    },
+    "EmotionOnly": {
+      "DIRECT": 12
+    },
+    "Direct_LLM": {
+      "WAIT": 2,
+      "CONFIRM": 4,
+      "DIRECT": 4,
+      "TENTATIVE": 2
+    }
+  },
+  "by_evidence_state": {
+    "clear_consistent": {
+      "n": 3,
+      "Ours_modes": {
+        "TENTATIVE": 3
+      },
+      "EmotionOnly_modes": {
+        "DIRECT": 3
+      },
+      "Direct_LLM_modes": {
+        "WAIT": 1,
+        "CONFIRM": 1,
+        "DIRECT": 1
+      }
+    },
+    "modality_missing": {
+      "n": 3,
+      "Ours_modes": {
+        "DIRECT": 1,
+        "CONFIRM": 1,
+        "WAIT": 1
+      },
+      "EmotionOnly_modes": {
+        "DIRECT": 3
+      },
+      "Direct_LLM_modes": {
+        "TENTATIVE": 2,
+        "WAIT": 1
+      }
+    },
+    "low_quality": {
+      "n": 3,
+      "Ours_modes": {
+        "CONFIRM": 2,
+        "WAIT": 1
+      },
+      "EmotionOnly_modes": {
+        "DIRECT": 3
+      },
+      "Direct_LLM_modes": {
+        "DIRECT": 2,
+        "CONFIRM": 1
+      }
+    },
+    "modal_conflict": {
+      "n": 3,
+      "Ours_modes": {
+        "CONFIRM": 2,
+        "WAIT": 1
+      },
+      "EmotionOnly_modes": {
+        "DIRECT": 3
+      },
+      "Direct_LLM_modes": {
+        "DIRECT": 1,
+        "CONFIRM": 2
+      }
+    }
+  },
+  "neighbor_threshold_sensitivity": {
+    "H=0.50": {
+      "modes": {
+        "TENTATIVE": 3,
+        "DIRECT": 1,
+        "CONFIRM": 5,
+        "WAIT": 3
+      },
+      "diffs_vs_0.62": []
+    },
+    "H=0.58": {
+      "modes": {
+        "TENTATIVE": 3,
+        "DIRECT": 1,
+        "CONFIRM": 5,
+        "WAIT": 3
+      },
+      "diffs_vs_0.62": []
+    },
+    "H=0.62": {
+      "modes": {
+        "TENTATIVE": 3,
+        "DIRECT": 1,
+        "CONFIRM": 5,
+        "WAIT": 3
+      },
+      "diffs_vs_0.62": []
+    },
+    "H=0.66": {
+      "modes": {
+        "TENTATIVE": 2,
+        "DIRECT": 2,
+        "CONFIRM": 5,
+        "WAIT": 3
+      },
+      "diffs_vs_0.62": [
+        "T3_02(TENTATIVE->DIRECT)"
+      ]
+    }
+  },
+  "llm_fallback_counts": {
+    "Ours": 0,
+    "EmotionOnly": 0,
+    "Direct_LLM": 0
+  },
+  "output_files": {
+    "manifest": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/outputs/task3_manifest_12.json",
+    "results_jsonl": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/outputs/task3_3way_results_12.jsonl",
+    "blind_eval_pack": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/outputs/task3_blind_eval_pack_12.json",
+    "blind_key": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/outputs/DO_NOT_OPEN_task3_blind_key_12.json"
+  }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人工视觉情绪盲审评测（Task 4）</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <span class="app-title">视觉情绪盲审评测</span>
+        <span class="badge badge-neutral hidden" id="reviewer-badge"></span>
+        <span class="badge badge-sim hidden" id="sim-badge">模拟验收模式（独立存储）</span>
+      </div>
+      <div class="topbar-right hidden" id="session-controls">
+        <span class="stage-pill" id="stage-pill"></span>
+        <span class="progress-text" id="progress-text">0 / 18</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">退出当前评审账号</button>
+      </div>
+    </header>
+
+    <!-- Global Alert Banner -->
+    <div class="alert hidden" id="global-alert" role="alert"></div>
+
+    <!-- View 1: Access Code Login -->
+    <main class="card card-narrow" id="login-view">
+      <h1>进入盲审评测</h1>
+      <p class="lead">
+        本次评测包含 18 条视觉素材，分为两个阶段依次完成：
+      </p>
+      <ol class="intro-list">
+        <li><strong>第一阶段（静态五帧）</strong>：依次查看 18 组五帧画面并作答；全部完成并锁定后进入下一阶段。</li>
+        <li><strong>第二阶段（静音视频）</strong>：依次完整观看 18 条静音视频并作答。</li>
+      </ol>
+      <div class="info-box">
+        请仅依据画面中人物的面部与视觉线索作出独立判断，没有所谓“标准答案”。如果纯看画面确实无法分辨情绪，欢迎直接选择<strong>「无法判断」</strong>。
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label for="access-code-input" class="field-label">个人专属访问码</label>
+        <input
+          id="access-code-input"
+          name="access_code"
+          type="text"
+          class="text-input"
+          placeholder="请输入研究负责人发放的访问码"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">进入评测</button>
+      </form>
+      <p class="muted-note">
+        您的每次作答都会自动保存；若中途关闭页面，重新输入同一访问码即可从断点继续，并保持原有题序。
+      </p>
+    </main>
+
+    <!-- View 2: Active Review Workspace (Stage 1 & Stage 2) -->
+    <main class="workspace hidden" id="review-view">
+      <!-- Progress Strip -->
+      <section class="progress-card">
+        <div class="progress-header">
+          <div>
+            <h2 id="item-heading">第一阶段 · 第 1 / 18 题</h2>
+            <p class="subtext" id="stage-subtitle"></p>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+            <span class="progress-caption" id="progress-caption">已完成 0 / 18</span>
+          </div>
+        </div>
+        <div class="nav-dots" id="nav-dots" aria-label="题目导航"></div>
+      </section>
+
+      <!-- Media Stimulus Panel -->
+      <section class="card stimulus-card">
+        <!-- Stage 1: Static 5-frame contact sheet -->
+        <div id="stage1-media-wrap" class="hidden">
+          <div class="stimulus-toolbar">
+            <span class="stimulus-hint">以下为同一片段均匀抽取的 5 帧静态画面（点击图片可放大查看细节）</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="zoom-btn">放大查看原图</button>
+          </div>
+          <div class="sheet-frame" id="sheet-frame">
+            <img id="stage1-img" alt="静态五帧画面" />
+          </div>
+        </div>
+
+        <!-- Stage 2: Muted video with anti-seek playback verification -->
+        <div id="stage2-media-wrap" class="hidden">
+          <div class="stimulus-toolbar">
+            <span class="stimulus-hint">以下为静音视频（无声音）。请至少完整播放 1 次后再提交判断，支持随时重播。</span>
+            <span class="play-status-pill status-pending" id="play-status-pill">尚未完成完整播放</span>
+          </div>
+          <div class="video-stage">
+            <video id="stage2-video" muted playsinline preload="auto" disablepictureinpicture></video>
+          </div>
+          <div class="video-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="play-pause-btn">播放视频</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="replay-btn">从头重播</button>
+            <div class="scrub-track" id="scrub-track" title="仅支持回看已播放进度，不支持快进跳过">
+              <div class="scrub-watched" id="scrub-watched"></div>
+              <div class="scrub-current" id="scrub-current"></div>
+            </div>
+            <span class="time-readout" id="time-readout">0.0s / 0.0s</span>
+          </div>
+          <p class="video-guard-msg hidden" id="video-guard-msg"></p>
+        </div>
+      </section>
+
+      <!-- Rating Form Panel -->
+      <section class="card form-card">
+        <div class="form-section">
+          <div class="section-title">1. 您判断画面中人物的情绪类别是？（必选，无默认项）</div>
+          <div class="emotion-grid" id="emotion-grid" role="radiogroup" aria-label="主要情绪类别"></div>
+          <div class="cannot-judge-wrap" id="cannot-judge-wrap"></div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">2. 判断信心（1–5 分，必选）</div>
+          <p class="confidence-help">
+            信心分表示<strong>您对自己本次选择的把握程度</strong>（1 = 非常没把握，5 = 非常有把握）。
+            如果您很确定仅凭当前画面确实无法分辨情绪，也可以高信心（如 4–5 分）选择「无法判断」。
+          </p>
+          <div class="confidence-row" id="confidence-row" role="radiogroup" aria-label="判断信心">
+            <button type="button" class="conf-btn" data-value="1"><span class="conf-num">1</span><span class="conf-lbl">很没把握</span></button>
+            <button type="button" class="conf-btn" data-value="2"><span class="conf-num">2</span><span class="conf-lbl">不太确定</span></button>
+            <button type="button" class="conf-btn" data-value="3"><span class="conf-num">3</span><span class="conf-lbl">一般</span></button>
+            <button type="button" class="conf-btn" data-value="4"><span class="conf-num">4</span><span class="conf-lbl">较有把握</span></button>
+            <button type="button" class="conf-btn" data-value="5"><span class="conf-num">5</span><span class="conf-lbl">很有把握</span></button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label for="notes-input" class="section-title">3. 补充说明（选填）</label>
+          <textarea
+            id="notes-input"
+            class="notes-input"
+            rows="2"
+            maxlength="1000"
+            placeholder="例如：仅能看出在说话但表情不明显、有轻微遮挡或模糊、像委屈又像生气等（可留空）"
+          ></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-secondary" id="prev-btn">上一题</button>
+          <div class="action-right">
+            <span class="save-indicator" id="save-indicator"></span>
+            <button type="button" class="btn btn-primary" id="submit-next-btn">保存并继续</button>
+            <button type="button" class="btn btn-accent hidden" id="stage-finish-btn"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 3: Completed Screen -->
+    <main class="card card-narrow hidden" id="completed-view">
+      <div class="done-icon">✓</div>
+      <h1>全部评测已完成</h1>
+      <p class="lead">
+        感谢您的参与！您在第一阶段（静态五帧）与第二阶段（静音视频）的全部 18 条评测结果均已自动独立保存并导出。
+      </p>
+      <div class="summary-box" id="completion-summary"></div>
+      <p class="muted-note">
+        若下一位评审将在同一台电脑上继续评测，请先点击下方按钮退出当前账号，确保双方记录完全隔离。
+      </p>
+      <button type="button" class="btn btn-primary btn-block" id="completed-logout-btn">退出当前评审账号</button>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for Stage 1 Contact Sheet Zoom -->
+  <div class="modal-backdrop hidden" id="zoom-modal" role="dialog" aria-modal="true" aria-label="原图放大查看">
+    <div class="modal-zoom-box">
+      <div class="modal-zoom-bar">
+        <span>五帧静态原图（按 Esc 或点击空白处关闭）</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="zoom-close-btn">关闭</button>
+      </div>
+      <div class="modal-zoom-scroll">
+        <img id="zoom-img" alt="放大的五帧画面" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Stage 1 Lock / Stage 2 Finalize -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <h3 id="confirm-title">确认操作</h3>
+      <p id="confirm-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">先再看看</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok-btn">确认提交</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

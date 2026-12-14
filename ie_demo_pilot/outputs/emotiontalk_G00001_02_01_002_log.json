@@ -1,0 +1,427 @@
+{
+  "experiment_id": "iedenmo_emotiontalk_single_sample_v1",
+  "sample_id": "G00001_02_01_002",
+  "started_utc": "2026-12-07T14:24:49.138674+00:00",
+  "inference_finished_utc": "2026-12-07T14:24:55.809588+00:00",
+  "input_files": {
+    "video_mp4": "/Users/appleg/datasets/EmotionTalk/pilot_sample/Multimodal/mp4/G00001/G00001_02/G00001_02_01/G00001_02_01_002.mp4",
+    "audio_m4a": "/Users/appleg/datasets/EmotionTalk/pilot_sample/G00001_02_01_002.m4a",
+    "annotation_json_post_hoc_only": "/Users/appleg/datasets/EmotionTalk/pilot_sample/Multimodal/json/G00001/G00001_02/G00001_02_01/G00001_02_01_002.json"
+  },
+  "runtime_ms": {
+    "audio_and_asr_ms": 6341.84,
+    "video_5frames_and_agg_ms": 328.84,
+    "fusion_ms": 0.13,
+    "total_inference_ms": 6670.94
+  },
+  "video_channel": {
+    "metadata": {
+      "reported_fps": 30.0,
+      "reported_frame_count": 108,
+      "actual_decoded_frame_count": 108,
+      "width": 1080,
+      "height": 1920,
+      "estimated_duration_sec": 3.6,
+      "requested_sample_count": 5
+    },
+    "sampled_timestamps_sec": [
+      0.0,
+      0.9,
+      1.8,
+      2.6667,
+      3.5667
+    ],
+    "valid_frame_count": 5,
+    "total_sampled_frames": 5,
+    "per_frame_results": [
+      {
+        "sample_index": 1,
+        "frame_index": 0,
+        "timestamp_sec": 0.0,
+        "source": "dataset",
+        "available": true,
+        "missing_reason": null,
+        "signal_quality": 0.9286,
+        "latency_ms": 36.49,
+        "dominant_emotion": {
+          "emotion": "sadness",
+          "probability": 0.9258
+        },
+        "mapped_scores": {
+          "anger": 0.0099,
+          "disgust": 0.0331,
+          "fear": 0.0187,
+          "joy": 0.0007,
+          "sadness": 0.9258,
+          "surprise": 0.0009,
+          "neutral": 0.0109
+        },
+        "raw_scores": {
+          "Anger": 0.0099,
+          "Contempt": 0.0014,
+          "Disgust": 0.0317,
+          "Fear": 0.0187,
+          "Happiness": 0.0007,
+          "Neutrality": 0.0109,
+          "Sadness": 0.9258,
+          "Surprise": 0.0009,
+          "_bbox_x": 591.0,
+          "_bbox_y": 715.0,
+          "_bbox_w": 174.0,
+          "_bbox_h": 227.0
+        }
+      },
+      {
+        "sample_index": 2,
+        "frame_index": 27,
+        "timestamp_sec": 0.9,
+        "source": "dataset",
+        "available": true,
+        "missing_reason": null,
+        "signal_quality": 0.9383,
+        "latency_ms": 25.24,
+        "dominant_emotion": {
+          "emotion": "sadness",
+          "probability": 0.6997
+        },
+        "mapped_scores": {
+          "anger": 0.004,
+          "disgust": 0.0157,
+          "fear": 0.2342,
+          "joy": 0.0026,
+          "sadness": 0.6997,
+          "surprise": 0.0186,
+          "neutral": 0.0251
+        },
+        "raw_scores": {
+          "Anger": 0.004,
+          "Contempt": 0.0058,
+          "Disgust": 0.01,
+          "Fear": 0.2342,
+          "Happiness": 0.0026,
+          "Neutrality": 0.0251,
+          "Sadness": 0.6997,
+          "Surprise": 0.0186,
+          "_bbox_x": 596.0,
+          "_bbox_y": 717.0,
+          "_bbox_w": 175.0,
+          "_bbox_h": 225.0
+        }
+      },
+      {
+        "sample_index": 3,
+        "frame_index": 54,
+        "timestamp_sec": 1.8,
+        "source": "dataset",
+        "available": true,
+        "missing_reason": null,
+        "signal_quality": 0.9361,
+        "latency_ms": 26.32,
+        "dominant_emotion": {
+          "emotion": "sadness",
+          "probability": 0.709
+        },
+        "mapped_scores": {
+          "anger": 0.0033,
+          "disgust": 0.02,
+          "fear": 0.2318,
+          "joy": 0.0015,
+          "sadness": 0.709,
+          "surprise": 0.0178,
+          "neutral": 0.0167
+        },
+        "raw_scores": {
+          "Anger": 0.0033,
+          "Contempt": 0.0031,
+          "Disgust": 0.0169,
+          "Fear": 0.2318,
+          "Happiness": 0.0015,
+          "Neutrality": 0.0167,
+          "Sadness": 0.709,
+          "Surprise": 0.0178,
+          "_bbox_x": 593.0,
+          "_bbox_y": 713.0,
+          "_bbox_w": 176.0,
+          "_bbox_h": 232.0
+        }
+      },
+      {
+        "sample_index": 4,
+        "frame_index": 80,
+        "timestamp_sec": 2.6667,
+        "source": "dataset",
+        "available": true,
+        "missing_reason": null,
+        "signal_quality": 0.9364,
+        "latency_ms": 25.86,
+        "dominant_emotion": {
+          "emotion": "sadness",
+          "probability": 0.9011
+        },
+        "mapped_scores": {
+          "anger": 0.0054,
+          "disgust": 0.004,
+          "fear": 0.0602,
+          "joy": 0.0002,
+          "sadness": 0.9011,
+          "surprise": 0.0054,
+          "neutral": 0.0236
+        },
+        "raw_scores": {
+          "Anger": 0.0054,
+          "Contempt": 0.0016,
+          "Disgust": 0.0024,
+          "Fear": 0.0602,
+          "Happiness": 0.0002,
+          "Neutrality": 0.0236,
+          "Sadness": 0.9011,
+          "Surprise": 0.0054,
+          "_bbox_x": 594.0,
+          "_bbox_y": 713.0,
+          "_bbox_w": 176.0,
+          "_bbox_h": 230.0
+        }
+      },
+      {
+        "sample_index": 5,
+        "frame_index": 107,
+        "timestamp_sec": 3.5667,
+        "source": "dataset",
+        "available": true,
+        "missing_reason": null,
+        "signal_quality": 0.9369,
+        "latency_ms": 26.27,
+        "dominant_emotion": {
+          "emotion": "sadness",
+          "probability": 0.8716
+        },
+        "mapped_scores": {
+          "anger": 0.0044,
+          "disgust": 0.0288,
+          "fear": 0.0846,
+          "joy": 0.0011,
+          "sadness": 0.8716,
+          "surprise": 0.0022,
+          "neutral": 0.0071
+        },
+        "raw_scores": {
+          "Anger": 0.0044,
+          "Contempt": 0.0021,
+          "Disgust": 0.0267,
+          "Fear": 0.0846,
+          "Happiness": 0.0011,
+          "Neutrality": 0.0071,
+          "Sadness": 0.8716,
+          "Surprise": 0.0022,
+          "_bbox_x": 593.0,
+          "_bbox_y": 710.0,
+          "_bbox_w": 175.0,
+          "_bbox_h": 237.0
+        }
+      }
+    ],
+    "aggregated_record": {
+      "modality": "visual",
+      "source": "dataset",
+      "model_name": "yunet+hsemotion_windowed",
+      "model_version": "1.0",
+      "timestamp": 1796653495.809437,
+      "raw_scores": {
+        "valid_frames": 5.0
+      },
+      "mapped_scores": {
+        "anger": 0.0054,
+        "disgust": 0.0203,
+        "fear": 0.1261,
+        "joy": 0.0012,
+        "sadness": 0.8212,
+        "surprise": 0.009,
+        "neutral": 0.0167
+      },
+      "signal_quality": 0.9352,
+      "available": true,
+      "missing_reason": null,
+      "transcript": null,
+      "correlation_id": null,
+      "latency_ms": 0.0
+    },
+    "aggregated_dominant": {
+      "emotion": "sadness",
+      "probability": 0.8212
+    }
+  },
+  "audio_channel": {
+    "record": {
+      "modality": "audio",
+      "source": "dataset",
+      "model_name": "iic/emotion2vec_plus_base",
+      "model_version": "plus_base",
+      "timestamp": 1796653489.1388018,
+      "raw_scores": {
+        "生气/angry": 0.00011734055442502722,
+        "厌恶/disgusted": 0.0001447704271413386,
+        "恐惧/fearful": 2.577693885541521e-05,
+        "开心/happy": 6.182734796311706e-05,
+        "中立/neutral": 0.9020740985870361,
+        "其他/other": 4.819195510208374e-06,
+        "难过/sad": 0.0015936574200168252,
+        "吃惊/surprised": 0.09597744792699814,
+        "<unk>": 2.018841200879251e-07
+      },
+      "mapped_scores": {
+        "anger": 0.0001,
+        "disgust": 0.0001,
+        "fear": 0.0,
+        "joy": 0.0001,
+        "sadness": 0.0016,
+        "surprise": 0.096,
+        "neutral": 0.9021
+      },
+      "signal_quality": 0.5,
+      "available": true,
+      "missing_reason": null,
+      "transcript": null,
+      "correlation_id": "audio_session_1796653489138",
+      "latency_ms": 6341.78
+    },
+    "dominant_emotion": {
+      "emotion": "neutral",
+      "probability": 0.9021
+    }
+  },
+  "text_channel": {
+    "record": {
+      "modality": "text",
+      "source": "asr",
+      "model_name": "iic/SenseVoiceSmall+zh_lexicon_v1",
+      "model_version": "small",
+      "timestamp": 1796653489.1388018,
+      "raw_scores": {
+        "transcript_len": 15.0,
+        "lexicon_hits": 0.0
+      },
+      "mapped_scores": {
+        "anger": 0.07,
+        "disgust": 0.07,
+        "fear": 0.07,
+        "joy": 0.07,
+        "sadness": 0.07,
+        "surprise": 0.07,
+        "neutral": 0.58
+      },
+      "signal_quality": 0.5,
+      "available": true,
+      "missing_reason": null,
+      "transcript": "能接啊当然能接，为什么不接啊？",
+      "correlation_id": "audio_session_1796653489138",
+      "latency_ms": 6341.78
+    },
+    "asr_transcript": "能接啊当然能接，为什么不接啊？",
+    "dominant_emotion": {
+      "emotion": "neutral",
+      "probability": 0.58
+    }
+  },
+  "signal_qualities": {
+    "visual_aggregated": 0.9352,
+    "audio": 0.5,
+    "text": 0.5,
+    "fused_overall": 0.6451
+  },
+  "fusion_output": {
+    "affect_estimate": {
+      "dominant_emotion": "sadness",
+      "distribution": {
+        "anger": 0.02072141633899378,
+        "disgust": 0.027934198337711477,
+        "fear": 0.07904001462445703,
+        "joy": 0.018701499712625424,
+        "sadness": 0.4153808102108314,
+        "surprise": 0.04722937804234836,
+        "neutral": 0.3909926827330326
+      },
+      "valence": -0.31878866539954154,
+      "arousal": 0.3791885500282759,
+      "dominance": null
+    },
+    "uncertainty_profile": {
+      "predictive_entropy": 0.6842875278375488,
+      "top_two_margin": 0.024388127477798782,
+      "signal_quality": 0.6450819929440816,
+      "data_coverage": 1.0,
+      "missingness": 0.0,
+      "ensemble_variance": 0.0,
+      "temporal_instability": 0.0,
+      "cross_modal_disagreement": 0.48617773362127287,
+      "reasons": [
+        "predictive entropy=0.684",
+        "top-two margin=0.024",
+        "signal quality=0.645",
+        "data coverage=1.000",
+        "cross-modal disagreement is experimental pending affect-specific calibration"
+      ]
+    },
+    "fusion_notes": [
+      "turn-level label space: Ekman six emotions plus Neutral",
+      "full probability distribution retained; top-1 is not treated as ground truth",
+      "scenario-level ESConv self-report labels are stored separately"
+    ]
+  },
+  "anomalies_and_missing_reasons": [],
+  "post_hoc_annotation_comparison": {
+    "annotation_used_as_model_input": false,
+    "annotation_loaded_after_inference_utc": "2026-12-07T14:24:55.809862+00:00",
+    "predicted_summary": {
+      "visual_dominant": {
+        "emotion": "sadness",
+        "probability": 0.8212
+      },
+      "audio_dominant": {
+        "emotion": "neutral",
+        "probability": 0.9021
+      },
+      "text_dominant": {
+        "emotion": "neutral",
+        "probability": 0.58
+      },
+      "fused_dominant": {
+        "emotion": "sadness",
+        "probability": 0.4154
+      },
+      "asr_transcript": "能接啊当然能接，为什么不接啊？"
+    },
+    "raw_human_annotation": {
+      "data": {
+        "A": {
+          "emotion": "neutral",
+          "Confidence_degree": "9",
+          "Continuous_label": -1
+        },
+        "B": {
+          "emotion": "angry",
+          "Confidence_degree": "9",
+          "Continuous_label": -1
+        },
+        "C": {
+          "emotion": "sad",
+          "Confidence_degree": "5",
+          "Continuous_label": -1
+        },
+        "D": {
+          "emotion": "neutral",
+          "Confidence_degree": "7",
+          "Continuous_label": 0
+        },
+        "E": {
+          "emotion": "neutral",
+          "Confidence_degree": "9",
+          "Continuous_label": 0
+        }
+      },
+      "speaker_id": "01",
+      "emotion_result": "neutral",
+      "Continuous label_result": -0.6,
+      "file_name": "G00001/G00001_02/G00001_02_01/G00001_02_01_002.mp4"
+    }
+  }
+}

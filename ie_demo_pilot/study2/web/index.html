@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微澜 · 陪伴空间</title><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230a1929'/%3E%3Cpath d='M16 24Q3 19 5 10Q17 12 16 24Q29 19 27 10Q15 12 16 24M16 18Q9 11 16 4Q23 11 16 18' fill='%2394eedf'/%3E%3C/svg%3E">
+<script src="/garden_mapper.js" defer></script>
+<script src="/garden_renderer.js" defer></script>
+<script src="/orb.js" defer></script>
+</head><body class="space" data-screen="ready">
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="welcome" class="welcome">
+  <div class="signature"><i></i>微澜　/　陪伴空间</div>
+  <h1>按你的节奏来</h1>
+  <!-- consent -->
+  <p>正式体验中，摄像头画面与麦克风音频只在本地感知，语音由本地 ASR 转写。原始音视频不上传，仅将转写文本与脱敏上下文摘要发送至云端 <span class="model-name">qwen3.7-plus</span> 生成文字回复。</p>
+  <p>你可以随时说「结束」或「不想继续了」，也可以直接示意研究者立即中止。</p>
+  <p class="demo">当前为本地演示，不开启摄像头、麦克风或云服务。发言由研究者模拟，退出请示意研究者。</p>
+  <!-- /consent -->
+  <button id="begin" disabled>开始体验 <span>→</span></button>
+  <small id="connection" role="status">正在连接本地空间…</small>
+</main>
+<p id="caption" aria-live="polite"></p>
+<p id="goodbye" hidden>体验已结束</p>
+</body></html>

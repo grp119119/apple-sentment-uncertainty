@@ -1,0 +1,535 @@
+{
+  "WARNING": "DO NOT OPEN BEFORE BLIND RATING",
+  "keys_24": [
+    {
+      "blind_item_id": "B005",
+      "scenario_id": "S3_M005_C02_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00008_50_11_007",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B017",
+      "scenario_id": "S3_M017_C05_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00009_38_14_001",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B021",
+      "scenario_id": "S3_M021_C06_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B001",
+      "scenario_id": "S3_M001_C01_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B013",
+      "scenario_id": "S3_M013_C04_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_B": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B057",
+      "scenario_id": "S3_M057_C15_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B002",
+      "scenario_id": "S3_M002_C01_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B018",
+      "scenario_id": "S3_M018_C05_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00009_38_14_001",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B034",
+      "scenario_id": "S3_M034_C09_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00002_16_07_022",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B098",
+      "scenario_id": "S3_M098_C25_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00008_24_07_028",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B102",
+      "scenario_id": "S3_M102_C26_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_16_07_022",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B110",
+      "scenario_id": "S3_M110_C28_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_31_20_008",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_B": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B059",
+      "scenario_id": "S3_M059_C15_E2-AT",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "E2-AT",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B063",
+      "scenario_id": "S3_M063_C16_E2-AT",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_44_20_005",
+      "sensor_condition": "E2-AT",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B016",
+      "scenario_id": "S3_M016_C04_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "E3",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B060",
+      "scenario_id": "S3_M060_C15_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "E3",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B024",
+      "scenario_id": "S3_M024_C06_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "E3",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B048",
+      "scenario_id": "S3_M048_C12_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00013_30_17_018",
+      "sensor_condition": "E3",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "TENTATIVE"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B125",
+      "scenario_id": "S3_W1_C04_normal",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "WAIT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B128",
+      "scenario_id": "S3_W1_C04_E3",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "E3",
+      "mapping": {
+        "Reply_A": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "WAIT"
+        },
+        "Reply_C": {
+          "method": "Direct_LLM",
+          "internal_mode": "CONFIRM"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B131",
+      "scenario_id": "S3_W2_C16_E2-AT",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00015_44_20_005",
+      "sensor_condition": "E2-AT",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "WAIT"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B134",
+      "scenario_id": "S3_W3_C25_E2-V",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00008_24_07_028",
+      "sensor_condition": "E2-V",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "TENTATIVE"
+        },
+        "Reply_B": {
+          "method": "Ours",
+          "internal_mode": "DIRECT"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DIRECT"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B137",
+      "scenario_id": "S3_D1_C01_normal",
+      "suite": "paired_defer_probe",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Direct_LLM",
+          "internal_mode": "DEFER"
+        },
+        "Reply_B": {
+          "method": "EmotionOnly",
+          "internal_mode": "DEFER"
+        },
+        "Reply_C": {
+          "method": "Ours",
+          "internal_mode": "DEFER"
+        }
+      }
+    },
+    {
+      "blind_item_id": "B138",
+      "scenario_id": "S3_D2_C15_normal",
+      "suite": "paired_defer_probe",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "normal",
+      "mapping": {
+        "Reply_A": {
+          "method": "Ours",
+          "internal_mode": "DEFER"
+        },
+        "Reply_B": {
+          "method": "Direct_LLM",
+          "internal_mode": "DEFER"
+        },
+        "Reply_C": {
+          "method": "EmotionOnly",
+          "internal_mode": "DEFER"
+        }
+      }
+    }
+  ],
+  "threshold_flip_keys_2": [
+    {
+      "flip_blind_id": "F01",
+      "scenario_id": "S3_M021_C06_normal",
+      "Reply_1": {
+        "threshold": "Ours_0.62",
+        "mode": "TENTATIVE"
+      },
+      "Reply_2": {
+        "threshold": "Ours_0.66",
+        "mode": "DIRECT"
+      }
+    },
+    {
+      "flip_blind_id": "F02",
+      "scenario_id": "S3_M048_C12_E3",
+      "Reply_1": {
+        "threshold": "Ours_0.62",
+        "mode": "TENTATIVE"
+      },
+      "Reply_2": {
+        "threshold": "Ours_0.66",
+        "mode": "DIRECT"
+      }
+    }
+  ]
+}

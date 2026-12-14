@@ -1,0 +1,178 @@
+{
+  "verification_name": "Task 4 Blind Review App Automated Acceptance & Simulation Suite",
+  "schema_version": "task4_blind_review_v2",
+  "started_at_utc": "2026-12-10T10:42:20.153939+00:00",
+  "finished_at_utc": "2026-12-10T10:42:20.443474+00:00",
+  "all_passed": true,
+  "passed_count": 18,
+  "total_checks": 18,
+  "checks": [
+    {
+      "check": "server_health_and_whitelist_count",
+      "passed": true,
+      "detail": "status=200, registered_media=36, schema=task4_blind_review_v2"
+    },
+    {
+      "check": "random_access_codes_hashed_in_registry",
+      "passed": true,
+      "detail": "4 distinct accounts generated; plaintext absent from access_registry.json=True"
+    },
+    {
+      "check": "auth_rejects_guessable_ids_and_no_listing",
+      "passed": true,
+      "detail": "guessable IDs all 401; unauth /api/session=401; /api/reviewers=403"
+    },
+    {
+      "check": "path_traversal_and_arbitrary_file_blocked",
+      "passed": true,
+      "detail": "all 14 traversal/key/unregistered requests blocked (403/404)"
+    },
+    {
+      "check": "client_payload_blinding_no_id_leak",
+      "passed": true,
+      "detail": "no B01..B18 or G0000 in /api/auth response; pool=simulated"
+    },
+    {
+      "check": "stage1_image_header_cropped_in_memory",
+      "passed": true,
+      "detail": "status=200, shape=(514, 1350, 3), cache-control=no-store, no-cache, must-revalidate"
+    },
+    {
+      "check": "stage2_blocked_before_stage1_lock",
+      "passed": true,
+      "detail": "pre-lock media=403, submit=403 (STAGE1_NOT_LOCKED)"
+    },
+    {
+      "check": "enum_validation_high_conf_cannot_judge_and_idempotency",
+      "passed": true,
+      "detail": "bad_emo=400, bad_conf=400, high_conf_cannot_judge=200, retry_idempotent=True"
+    },
+    {
+      "check": "stage1_resume_preserves_order_and_progress",
+      "passed": true,
+      "detail": "completed=7, next_pos=8, stage1_order!=stage2_order=True, order preserved=True"
+    },
+    {
+      "check": "stage1_lock_rejected_when_incomplete",
+      "passed": true,
+      "detail": "status=400, missing=[18]"
+    },
+    {
+      "check": "stage1_lock_irreversible_and_no_stage1_echo",
+      "passed": true,
+      "detail": "locked=True, stage1_answers=None, media_after_lock=403, edit_after_lock=409"
+    },
+    {
+      "check": "stage2_video_http_range_206_support",
+      "passed": true,
+      "detail": "status=206, len=1024, content-range=bytes 0-1023/1371368"
+    },
+    {
+      "check": "stage2_playback_anti_seek_and_forgery_rejected",
+      "passed": true,
+      "detail": "all 5 bypass attacks rejected with 400 PLAYBACK_INCOMPLETE"
+    },
+    {
+      "check": "sim_reviewer_1_full_cycle_and_post_finalize_lock",
+      "passed": true,
+      "detail": "finalized=True, exports=['sim_reviewer_1_blind_review_v2.csv', 'sim_reviewer_1_blind_review_v2.json'], post_edit=409, post_media=403"
+    },
+    {
+      "check": "sim_reviewer_2_isolated_full_cycle",
+      "passed": true,
+      "detail": "independent orders confirmed (r2_o1!=r1_o1 and r2_o1!=r2_o2); exports=['sim_reviewer_2_blind_review_v2.csv', 'sim_reviewer_2_blind_review_v2.json']"
+    },
+    {
+      "check": "data_pool_isolation_and_kit_immutability",
+      "passed": true,
+      "detail": "results/real untouched (entries=0), all 18 original blind images & key SHA-256 unchanged"
+    },
+    {
+      "check": "versioned_csv_json_parity_and_empty_legacy_columns",
+      "passed": true,
+      "detail": "18/18 rows match 100% between CSV and JSON for both simulated reviewers; all 4 legacy columns strictly empty"
+    },
+    {
+      "check": "independent_recomputation_from_exported_csvs",
+      "passed": true,
+      "detail": "Stage1 agree=12/18 (kappa=0.5925), Stage2 agree=15/18 (kappa=0.784); 100% matches injected simulation truth"
+    }
+  ],
+  "simulated_recomputation_summary": {
+    "stage1_5frames": {
+      "n": 18,
+      "raw_agreement_count": 12,
+      "raw_agreement_rate": 0.6667,
+      "r1_cannot_judge_count": 3,
+      "r2_cannot_judge_count": 3,
+      "at_least_one_cannot_judge_count": 6,
+      "disagreement_count": 6,
+      "disagreements": [
+        {
+          "blind_id": "B02",
+          "r1": "surprise",
+          "r2": "cannot_judge"
+        },
+        {
+          "blind_id": "B06",
+          "r1": "cannot_judge",
+          "r2": "sadness"
+        },
+        {
+          "blind_id": "B08",
+          "r1": "cannot_judge",
+          "r2": "fear"
+        },
+        {
+          "blind_id": "B10",
+          "r1": "disgust",
+          "r2": "cannot_judge"
+        },
+        {
+          "blind_id": "B13",
+          "r1": "cannot_judge",
+          "r2": "fear"
+        },
+        {
+          "blind_id": "B18",
+          "r1": "neutral",
+          "r2": "cannot_judge"
+        }
+      ],
+      "descriptive_cohens_kappa": 0.5925
+    },
+    "stage2_muted_video": {
+      "n": 18,
+      "raw_agreement_count": 15,
+      "raw_agreement_rate": 0.8333,
+      "r1_cannot_judge_count": 1,
+      "r2_cannot_judge_count": 1,
+      "at_least_one_cannot_judge_count": 2,
+      "disagreement_count": 3,
+      "disagreements": [
+        {
+          "blind_id": "B08",
+          "r1": "anger",
+          "r2": "cannot_judge"
+        },
+        {
+          "blind_id": "B12",
+          "r1": "cannot_judge",
+          "r2": "anger"
+        },
+        {
+          "blind_id": "B16",
+          "r1": "neutral",
+          "r2": "surprise"
+        }
+      ],
+      "descriptive_cohens_kappa": 0.784
+    }
+  },
+  "exported_sample_files": {
+    "sim_reviewer_1_csv": "ie_demo_pilot/blind_review_app/results/simulated/sim_reviewer_1/sim_reviewer_1_blind_review_v2.csv",
+    "sim_reviewer_1_json": "ie_demo_pilot/blind_review_app/results/simulated/sim_reviewer_1/sim_reviewer_1_blind_review_v2.json",
+    "sim_reviewer_2_csv": "ie_demo_pilot/blind_review_app/results/simulated/sim_reviewer_2/sim_reviewer_2_blind_review_v2.csv",
+    "sim_reviewer_2_json": "ie_demo_pilot/blind_review_app/results/simulated/sim_reviewer_2/sim_reviewer_2_blind_review_v2.json"
+  }
+}

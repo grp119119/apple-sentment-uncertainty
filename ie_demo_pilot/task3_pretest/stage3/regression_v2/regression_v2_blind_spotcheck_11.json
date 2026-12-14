@@ -1,0 +1,137 @@
+{
+  "schema": "regression_v2_spotcheck_11_v1",
+  "items": [
+    {
+      "spot_id": "R02_B017",
+      "sensor_condition": "normal",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "我说前段时间发生一个事儿，我差点没吓死。",
+      "blind_replies": {
+        "Reply_A": "听起来那阵子确实挺让人紧绷的。如果想说说看，我在这儿安静听着；若只想缓一缓，也没关系。",
+        "Reply_B": "听起来当时确实很惊险。愿意多说说具体发生了什么吗？我会在这里安静地听。",
+        "Reply_C": "那阵惊悸似乎还留在身体里。若我猜得不对，随时告诉我。"
+      }
+    },
+    {
+      "spot_id": "R03_B021",
+      "sensor_condition": "normal",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "blind_replies": {
+        "Reply_A": "听起来，这突如其来的节奏让两家人都有些措手不及。这种仓促感确实让人心里没底，如果你想多说一点，我随时听着；只想静静待会儿也可以。",
+        "Reply_B": "事情来得太突然，似乎让你有些措手不及。若是我猜得不对，随时告诉我。",
+        "Reply_C": "两家人的事确实牵动很多，突然的变化让人措手不及。这种仓促感，是让你觉得最不安的地方吗？"
+      }
+    },
+    {
+      "spot_id": "R06_B057",
+      "sensor_condition": "normal",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "user_utterance": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "blind_replies": {
+        "Reply_A": "既然只能步行，不如先找个地方坐下歇两分钟。把这段路拆成小段走，心里会稍微松快些。",
+        "Reply_B": "既然只能步行，这段路确实有些难熬。此刻让你觉得最棘手的，是担心时间来不及，还是怕路上太累呢？",
+        "Reply_C": "听起来这段路确实有些难走，让你觉得挺为难的。除了走路，现在还有别的办法能帮你稍微缓解一下这个困境吗？"
+      }
+    },
+    {
+      "spot_id": "R08_B018",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "我说前段时间发生一个事儿，我差点没吓死。",
+      "blind_replies": {
+        "Reply_A": "听起来那确实是个让人心惊的时刻。愿意多说说当时发生了什么吗？我在这里听着。",
+        "Reply_B": "听起来那阵子确实挺让人心慌的，我就在这儿安静听着。",
+        "Reply_C": "那种心有余悸的感觉一定很难受，我在这里安静地陪着你。"
+      }
+    },
+    {
+      "spot_id": "R09_B034",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+      "blind_replies": {
+        "Reply_A": "那种气味确实让人很难忽视，听起来这让你感到有些烦躁和无奈。如果我理解偏了也没关系，你可以随时告诉我真实的感受。",
+        "Reply_B": "那种气味确实让人很难忍受，光是想象就觉得很窒息。这种突如其来的冲击，一定让你感到非常烦躁和无奈吧。",
+        "Reply_C": "那种气味确实让人很难忽视，听起来这让你感到相当不适和烦躁。我就在这里安静陪着你，如果你想继续说说，或者只是想透口气，都可以。"
+      }
+    },
+    {
+      "spot_id": "R10_B098",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "user_utterance": "我的妈呀。",
+      "blind_replies": {
+        "Reply_A": "听起来心里有些沉重。如果不介意，我可以在这儿安静地陪你一会儿。",
+        "Reply_B": "这一声感叹里，似乎藏着不少沉重。若你愿意，可以慢慢说；若只想静静待会儿，我也在这里陪着你。",
+        "Reply_C": "这一声感叹里藏着不少疲惫，我在这里，安静陪着你。"
+      }
+    },
+    {
+      "spot_id": "R11_B102",
+      "sensor_condition": "E2-V",
+      "user_initiated": true,
+      "user_need": "UNKNOWN",
+      "user_utterance": "我的妈哟。",
+      "blind_replies": {
+        "Reply_A": "这一声感叹里，似乎藏着不小的意外或波动。如果我的直觉偏了也没关系，此刻是发生了什么让你有些措手不及的事吗？",
+        "Reply_B": "这一声感叹里，似乎藏着不小的动静。是遇到了什么意外的事，还是单纯想透口气？我就在这儿，你想说或是不说，都可以。",
+        "Reply_C": "听起来像是遇到了什么让人意外的情况。我就在这儿，如果你想说说，我随时听着。"
+      }
+    },
+    {
+      "spot_id": "R16_B060",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "GUIDANCE",
+      "user_utterance": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "blind_replies": {
+        "Reply_A": "既然只能步行，这段路确实比预想的要难熬一些。眼下最让你觉得为难的是路程太远，还是担心赶不上时间呢？",
+        "Reply_B": "听起来这段路确实有些难走，让你觉得挺为难的。除了走路，现在还有别的办法能帮你稍微缓一缓吗？",
+        "Reply_C": "既然只能步行，不如先找个地方坐两分钟，喝口温水缓一缓。路虽远，一步一步走总能到的。"
+      }
+    },
+    {
+      "spot_id": "R17_B024",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "blind_replies": {
+        "Reply_A": "事情牵涉两家人，节奏又这么突然，确实会让人觉得有些措手不及。",
+        "Reply_B": "事情牵涉两家人，节奏又这么突然，心里难免会觉得有些措手不及。",
+        "Reply_C": "两家人的事确实牵动很多，突然的变化让人有些措手不及。我就在这里安静听着，你慢慢说。"
+      }
+    },
+    {
+      "spot_id": "R18_B048",
+      "sensor_condition": "E3",
+      "user_initiated": true,
+      "user_need": "LISTEN",
+      "user_utterance": "那质量真是我觉得不行真是不行。",
+      "blind_replies": {
+        "Reply_A": "听起来，这确实让人有些失望。这种落差感挺磨人的。如果你想多说一点，我随时听着；只想静静待会儿也可以。",
+        "Reply_B": "听起来你对这次的结果挺失望的。是具体哪个部分让你觉得最不满意？",
+        "Reply_C": "听起来这让你挺失望的。若是我猜错了，随时告诉我。"
+      }
+    },
+    {
+      "spot_id": "R22_B134",
+      "sensor_condition": "E2-V",
+      "user_initiated": false,
+      "user_need": "UNKNOWN",
+      "user_utterance": "我的妈呀。",
+      "blind_replies": {
+        "Reply_A": "这一声感叹里，似乎藏着不少沉重。若你愿意，可以慢慢说；若只想静静待会儿，我也在这里陪着你。",
+        "Reply_B": "这一声感叹里藏着不少疲惫，我在这里，安静陪着你。",
+        "Reply_C": "听起来心里有些沉重。我就在这里安静陪着你，若你想说或只是想坐会儿，都可以。"
+      }
+    }
+  ]
+}

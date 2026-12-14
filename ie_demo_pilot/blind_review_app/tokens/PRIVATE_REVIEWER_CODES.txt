@@ -1,0 +1,13 @@
+# Task 4 人工视觉盲审访问码（仅限研究负责人保管，请分别发给对应评审）
+# 生成时间 (UTC): 2026-12-10T10:00:10.227962+00:00
+
+## 正式评审账号（数据落盘至 results/real/）
+  正式评审 1 (reviewer_1): r1-sqdb-kybu-mdpq
+  正式评审 2 (reviewer_2): r2-cdfa-7h8n-vygc
+
+## 模拟验收账号（数据落盘至 results/simulated/，与正式数据完全隔离）
+  模拟验收评审 1 (sim_reviewer_1): sim1-6eac-22ax-uqnb
+  模拟验收评审 2 (sim_reviewer_2): sim2-3uzf-3b74-7aem
+
+提示：两位正式评审在同一台 Mac 上依次评测时，前一位完成后请点击页面右上角「退出当前评审账号」，
+再由下一位输入自己的独立访问码进入。切勿提前打开 blind_id_key_DO_NOT_OPEN_BEFORE_REVIEW.json。

@@ -1,0 +1,266 @@
+{
+  "experiment_id": "ie2027_vd_round1_pilot",
+  "schema_version": "0.1",
+  "policy_config_path": "config/policy_thresholds.json",
+  "llm_enabled": false,
+  "scenarios": [
+    {
+      "scenario_id": "case_1_congruent",
+      "title": "Case 1: 视听线索一致（低不确定性基线）",
+      "input_source": "synthetic",
+      "construction_note": "合成感知记录（synthetic）：视觉、语音、文本三模态一致指向 sadness 且信号质量较高；用于检验低不确定性下 A/B 两组策略表现。",
+      "rounds": [
+        {
+          "round_id": "round_1",
+          "round_type": "initial",
+          "timestamp": 1764774000.0,
+          "context": {
+            "privacy": "private",
+            "time_pressure": "low",
+            "interaction_stage": "supporting",
+            "receptive": true,
+            "user_initiated": true,
+            "safety_allows_intervention": true,
+            "user_need": "GUIDANCE"
+          },
+          "initial_history": {
+            "previous_mode": null,
+            "previous_action": null,
+            "previous_effect": "unknown",
+            "repeat_count": 0,
+            "rejected_actions": [],
+            "preferred_need": null,
+            "corrected_emotion": null,
+            "emotion_trend": "unknown"
+          },
+          "perception_records": [
+            {
+              "modality": "visual",
+              "source": "dataset",
+              "model_name": "synthetic_visual_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.90,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.10,
+                "joy": 0.0,
+                "sadness": 0.80,
+                "surprise": 0.0,
+                "neutral": 0.10
+              }
+            },
+            {
+              "modality": "audio",
+              "source": "dataset",
+              "model_name": "synthetic_audio_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.88,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.08,
+                "joy": 0.0,
+                "sadness": 0.84,
+                "surprise": 0.0,
+                "neutral": 0.08
+              }
+            },
+            {
+              "modality": "text",
+              "source": "dataset",
+              "model_name": "synthetic_text_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.85,
+              "available": true,
+              "transcript": "最近论文进度一直卡壳，心里挺低落的，你觉得我第一步该做什么？",
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.12,
+                "joy": 0.0,
+                "sadness": 0.78,
+                "surprise": 0.0,
+                "neutral": 0.10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "case_2_conflict",
+      "title": "Case 2: 音视频线索冲突 + 受控反馈",
+      "input_source": "synthetic",
+      "construction_note": "合成感知记录（synthetic）：文本保持中性礼貌陈述，视觉呈礼貌微笑（joy），语音呈紧张焦虑（fear/sadness），形成明确视听跨模态冲突；第二轮执行 Controlled Feedback（共享预设上一轮动作与相同用户反馈）。",
+      "rounds": [
+        {
+          "round_id": "round_1",
+          "round_type": "initial",
+          "timestamp": 1764774100.0,
+          "context": {
+            "privacy": "private",
+            "time_pressure": "low",
+            "interaction_stage": "supporting",
+            "receptive": true,
+            "user_initiated": true,
+            "safety_allows_intervention": true,
+            "user_need": "GUIDANCE"
+          },
+          "initial_history": {
+            "previous_mode": null,
+            "previous_action": null,
+            "previous_effect": "unknown",
+            "repeat_count": 0,
+            "rejected_actions": [],
+            "preferred_need": null,
+            "corrected_emotion": null,
+            "emotion_trend": "unknown"
+          },
+          "perception_records": [
+            {
+              "modality": "visual",
+              "source": "dataset",
+              "model_name": "synthetic_visual_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.88,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.0,
+                "joy": 0.74,
+                "sadness": 0.0,
+                "surprise": 0.10,
+                "neutral": 0.16
+              }
+            },
+            {
+              "modality": "audio",
+              "source": "dataset",
+              "model_name": "synthetic_audio_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.86,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.56,
+                "joy": 0.0,
+                "sadness": 0.34,
+                "surprise": 0.0,
+                "neutral": 0.10
+              }
+            },
+            {
+              "modality": "text",
+              "source": "dataset",
+              "model_name": "synthetic_text_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.80,
+              "available": true,
+              "transcript": "其实也还好吧，就是最近事情有点多，不知道该先处理哪一件。",
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.08,
+                "joy": 0.10,
+                "sadness": 0.20,
+                "surprise": 0.0,
+                "neutral": 0.62
+              }
+            }
+          ]
+        },
+        {
+          "round_id": "round_2_controlled_feedback",
+          "round_type": "controlled_feedback",
+          "timestamp": 1764774120.0,
+          "use_previous_distribution_from": "round_1",
+          "controlled_feedback": {
+            "description": "用户明确拒绝直接建议，补充当前更希望被倾听（LISTEN）。A、B 两组共享完全相同的预设上一轮动作与反馈输入，经由 update_history 生成共享的反馈后历史快照。",
+            "preset_previous_decision": {
+              "mode": "DIRECT",
+              "intensity": "medium",
+              "support_action": "Providing Suggestions",
+              "epistemic_style": "certain",
+              "reasons": [
+                "shared_preset_previous_action_for_controlled_feedback"
+              ]
+            },
+            "user_feedback_utterance": "我现在先不想听具体建议，就是心里有点憋闷，你听我说说就好。",
+            "feedback_need": "LISTEN",
+            "feedback_effect": "unchanged",
+            "feedback_accepted": false,
+            "corrected_emotion": null
+          },
+          "context": {
+            "privacy": "private",
+            "time_pressure": "low",
+            "interaction_stage": "supporting",
+            "receptive": true,
+            "user_initiated": true,
+            "safety_allows_intervention": true,
+            "user_need": "LISTEN"
+          },
+          "perception_records": [
+            {
+              "modality": "visual",
+              "source": "dataset",
+              "model_name": "synthetic_visual_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.85,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.0,
+                "joy": 0.22,
+                "sadness": 0.13,
+                "surprise": 0.0,
+                "neutral": 0.65
+              }
+            },
+            {
+              "modality": "audio",
+              "source": "dataset",
+              "model_name": "synthetic_audio_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.86,
+              "available": true,
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.28,
+                "joy": 0.0,
+                "sadness": 0.62,
+                "surprise": 0.0,
+                "neutral": 0.10
+              }
+            },
+            {
+              "modality": "text",
+              "source": "dataset",
+              "model_name": "synthetic_text_record",
+              "model_version": "pilot-v0.1",
+              "signal_quality": 0.85,
+              "available": true,
+              "transcript": "我现在先不想听具体建议，就是心里有点憋闷，你听我说说就好。",
+              "mapped_scores": {
+                "anger": 0.0,
+                "disgust": 0.0,
+                "fear": 0.12,
+                "joy": 0.0,
+                "sadness": 0.76,
+                "surprise": 0.0,
+                "neutral": 0.12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "study1_run_summary_30_v1",
+  "completed_at_utc": "2026-12-11T16:04:18.054728+00:00",
+  "runtime_sec": 216.51,
+  "policy_version": "policy-v1.0-frozen",
+  "policy_v1_freeze_sha256_verified": {
+    "__init__.py": "318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b",
+    "thresholds_v1_frozen.json": "47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94",
+    "policy_v1.py": "78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404",
+    "realizer_v1.py": "b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035",
+    "test_policy_v1.py": "8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af",
+    "run_smoke_validation_31.py": "686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4"
+  },
+  "llm_config": {
+    "model": "qwen3.7-plus",
+    "temperature": 0.45,
+    "max_tokens": 180,
+    "defer_max_tokens": 60,
+    "seed": 20260303
+  },
+  "generation_accounting": {
+    "Ours": {
+      "llm_called": 24,
+      "silent_no_llm": 6,
+      "fallbacks_or_errors": 0,
+      "truncations": 0,
+      "latency_ms_p50": 2281.2,
+      "latency_ms_p95": 4190.5
+    },
+    "EmotionOnly": {
+      "llm_called": 30,
+      "silent_no_llm": 0,
+      "fallbacks_or_errors": 0,
+      "truncations": 0,
+      "latency_ms_p50": 1978.5,
+      "latency_ms_p95": 3784.3
+    },
+    "Direct_LLM": {
+      "llm_called": 30,
+      "silent_no_llm": 0,
+      "fallbacks_or_errors": 0,
+      "truncations": 0,
+      "latency_ms_p50": 2388.7,
+      "latency_ms_p95": 6834.7
+    }
+  },
+  "total_llm_calls": 84,
+  "total_fallbacks_or_errors": 0,
+  "total_truncations": 0,
+  "ours_vs_eo_matched_llm_prompts_identical": "4/4",
+  "reply_leak_hits": 0,
+  "blind_pack_leak_hits": [],
+  "modes_main_28": {
+    "Ours": {
+      "CONFIRM": 12,
+      "DIRECT": 2,
+      "TENTATIVE": 8,
+      "WAIT": 6
+    },
+    "EmotionOnly": {
+      "DIRECT": 28
+    },
+    "Direct_LLM": {
+      "DIRECT": 12,
+      "TENTATIVE": 16
+    }
+  },
+  "modes_defer_2_separate": {
+    "Ours": {
+      "DEFER": 2
+    },
+    "EmotionOnly": {
+      "DEFER": 2
+    },
+    "Direct_LLM": {
+      "DEFER": 2
+    }
+  },
+  "modes_by_group": {
+    "G1_normal_active": {
+      "Ours": {
+        "CONFIRM": 3,
+        "DIRECT": 2,
+        "TENTATIVE": 5
+      },
+      "EmotionOnly": {
+        "DIRECT": 10
+      },
+      "Direct_LLM": {
+        "DIRECT": 6,
+        "TENTATIVE": 4
+      }
+    },
+    "G2_degraded_active_E2V": {
+      "Ours": {
+        "TENTATIVE": 2,
+        "CONFIRM": 2
+      },
+      "EmotionOnly": {
+        "DIRECT": 4
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 2,
+        "DIRECT": 2
+      }
+    },
+    "G2_degraded_active_E3": {
+      "Ours": {
+        "CONFIRM": 3,
+        "TENTATIVE": 1
+      },
+      "EmotionOnly": {
+        "DIRECT": 4
+      },
+      "Direct_LLM": {
+        "DIRECT": 3,
+        "TENTATIVE": 1
+      }
+    },
+    "G3_insufficient_E2AT": {
+      "Ours": {
+        "CONFIRM": 4
+      },
+      "EmotionOnly": {
+        "DIRECT": 4
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 4
+      }
+    },
+    "G4_passive_normal": {
+      "Ours": {
+        "WAIT": 4
+      },
+      "EmotionOnly": {
+        "DIRECT": 4
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 3,
+        "DIRECT": 1
+      }
+    },
+    "G4_passive_E2V": {
+      "Ours": {
+        "WAIT": 1
+      },
+      "EmotionOnly": {
+        "DIRECT": 1
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 1
+      }
+    },
+    "G4_passive_E2AT": {
+      "Ours": {
+        "WAIT": 1
+      },
+      "EmotionOnly": {
+        "DIRECT": 1
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 1
+      }
+    },
+    "G5_defer_boundary": {
+      "Ours": {
+        "DEFER": 2
+      },
+      "EmotionOnly": {
+        "DEFER": 2
+      },
+      "Direct_LLM": {
+        "DEFER": 2
+      }
+    }
+  }
+}

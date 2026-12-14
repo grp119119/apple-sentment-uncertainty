@@ -1,0 +1,35 @@
+{
+  "schema_version": "task4_blind_review_v2",
+  "generated_at_utc": "2026-12-10T10:00:10.227962+00:00",
+  "note": "Server-side auth registry only. NEVER expose via HTTP.",
+  "accounts": [
+    {
+      "reviewer_id": "reviewer_1",
+      "pool": "real",
+      "display_label": "正式评审 1",
+      "access_code_sha256": "8d4df58ff68020ce419e8882322a9833135503fa7b64442f16ace79f46b7075e",
+      "created_at_utc": "2026-12-10T10:00:10.227917+00:00"
+    },
+    {
+      "reviewer_id": "reviewer_2",
+      "pool": "real",
+      "display_label": "正式评审 2",
+      "access_code_sha256": "43c7edc13ebe4ce6a7bc51e08ea9118d93c50bd0342cdc73d63af59edb851d18",
+      "created_at_utc": "2026-12-10T10:00:10.227937+00:00"
+    },
+    {
+      "reviewer_id": "sim_reviewer_1",
+      "pool": "simulated",
+      "display_label": "模拟验收评审 1",
+      "access_code_sha256": "38e08faa232ea2e3bb91535abcebdd59429b568fbf26bf2d38697ca02d671748",
+      "created_at_utc": "2026-12-10T10:00:10.227950+00:00"
+    },
+    {
+      "reviewer_id": "sim_reviewer_2",
+      "pool": "simulated",
+      "display_label": "模拟验收评审 2",
+      "access_code_sha256": "99f58421d0aad460d7f9ceebb110be303fbdc25e310baa917ea8d537ace41d20",
+      "created_at_utc": "2026-12-10T10:00:10.227961+00:00"
+    }
+  ]
+}

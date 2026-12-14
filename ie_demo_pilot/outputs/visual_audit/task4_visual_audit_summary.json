@@ -1,0 +1,895 @@
+{
+  "experiment": "Task 4 Visual Pipeline Read-Only Diagnostic Audit",
+  "generated_utc": "2026-12-08T13:15:51.043255+00:00",
+  "git_commit_sha": "35e0c865d415bd728295e21f6322b6ff35c3e375",
+  "runtime_sec": 32.92,
+  "production_code_modified": false,
+  "thresholds_modified": false,
+  "fusion_weights_modified": false,
+  "models_replaced": false,
+  "total_samples": 18,
+  "baseline_reproduction_all_exact": true,
+  "any_multi_face_across_all_18": true,
+  "subsets": {
+    "all_18": {
+      "n": 18,
+      "bgr_tight": {
+        "visual_hit_human": "6/18",
+        "fused_hit_human": "9/18",
+        "av_consistent": "1/18",
+        "passed_clarity_criteria": "1/18",
+        "mean_entropy": 0.7459,
+        "mean_margin": 0.2204,
+        "mean_conflict": 0.4636,
+        "mean_within_clip_ensemble_variance": 0.0382,
+        "mean_adjacent_frame_tv": 0.2946,
+        "visual_dominant_counts": {
+          "disgust": 2,
+          "fear": 1,
+          "joy": 5,
+          "sadness": 8,
+          "surprise": 2
+        }
+      },
+      "rgb_tight": {
+        "visual_hit_human": "8/18",
+        "fused_hit_human": "10/18",
+        "av_consistent": "2/18",
+        "passed_clarity_criteria": "1/18",
+        "mean_entropy": 0.7517,
+        "mean_margin": 0.2209,
+        "mean_conflict": 0.4584,
+        "mean_within_clip_ensemble_variance": 0.0351,
+        "mean_adjacent_frame_tv": 0.2846,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "disgust": 1,
+          "fear": 2,
+          "joy": 5,
+          "neutral": 1,
+          "sadness": 6,
+          "surprise": 2
+        }
+      },
+      "rgb_pad15": {
+        "visual_hit_human": "7/18",
+        "fused_hit_human": "10/18",
+        "av_consistent": "3/18",
+        "passed_clarity_criteria": "1/18",
+        "mean_entropy": 0.7595,
+        "mean_margin": 0.237,
+        "mean_conflict": 0.4383,
+        "mean_within_clip_ensemble_variance": 0.0334,
+        "mean_adjacent_frame_tv": 0.2895,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "disgust": 3,
+          "fear": 1,
+          "joy": 4,
+          "neutral": 1,
+          "sadness": 6,
+          "surprise": 2
+        }
+      },
+      "rgb_pad20": {
+        "visual_hit_human": "6/18",
+        "fused_hit_human": "10/18",
+        "av_consistent": "3/18",
+        "passed_clarity_criteria": "0/18",
+        "mean_entropy": 0.7696,
+        "mean_margin": 0.2468,
+        "mean_conflict": 0.4327,
+        "mean_within_clip_ensemble_variance": 0.0326,
+        "mean_adjacent_frame_tv": 0.2905,
+        "visual_dominant_counts": {
+          "disgust": 4,
+          "fear": 2,
+          "joy": 4,
+          "neutral": 1,
+          "sadness": 5,
+          "surprise": 2
+        }
+      }
+    },
+    "task2_excluded_16": {
+      "n": 16,
+      "bgr_tight": {
+        "visual_hit_human": "5/16",
+        "fused_hit_human": "8/16",
+        "av_consistent": "0/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7705,
+        "mean_margin": 0.2011,
+        "mean_conflict": 0.482,
+        "mean_within_clip_ensemble_variance": 0.0421,
+        "mean_adjacent_frame_tv": 0.3164,
+        "visual_dominant_counts": {
+          "disgust": 2,
+          "fear": 1,
+          "joy": 4,
+          "sadness": 7,
+          "surprise": 2
+        }
+      },
+      "rgb_tight": {
+        "visual_hit_human": "7/16",
+        "fused_hit_human": "9/16",
+        "av_consistent": "1/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7722,
+        "mean_margin": 0.2088,
+        "mean_conflict": 0.475,
+        "mean_within_clip_ensemble_variance": 0.0382,
+        "mean_adjacent_frame_tv": 0.3023,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "disgust": 1,
+          "fear": 2,
+          "joy": 4,
+          "neutral": 1,
+          "sadness": 5,
+          "surprise": 2
+        }
+      },
+      "rgb_pad15": {
+        "visual_hit_human": "6/16",
+        "fused_hit_human": "8/16",
+        "av_consistent": "2/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7776,
+        "mean_margin": 0.2253,
+        "mean_conflict": 0.454,
+        "mean_within_clip_ensemble_variance": 0.0366,
+        "mean_adjacent_frame_tv": 0.308,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "disgust": 3,
+          "fear": 1,
+          "joy": 3,
+          "neutral": 1,
+          "sadness": 5,
+          "surprise": 2
+        }
+      },
+      "rgb_pad20": {
+        "visual_hit_human": "5/16",
+        "fused_hit_human": "8/16",
+        "av_consistent": "2/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7841,
+        "mean_margin": 0.2364,
+        "mean_conflict": 0.448,
+        "mean_within_clip_ensemble_variance": 0.036,
+        "mean_adjacent_frame_tv": 0.3087,
+        "visual_dominant_counts": {
+          "disgust": 4,
+          "fear": 2,
+          "joy": 3,
+          "neutral": 1,
+          "sadness": 4,
+          "surprise": 2
+        }
+      }
+    },
+    "task2_angry_8": {
+      "n": 8,
+      "bgr_tight": {
+        "visual_hit_human": "0/8",
+        "fused_hit_human": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7713,
+        "mean_margin": 0.2184,
+        "mean_conflict": 0.5267,
+        "mean_within_clip_ensemble_variance": 0.0362,
+        "mean_adjacent_frame_tv": 0.3139,
+        "visual_dominant_counts": {
+          "disgust": 1,
+          "fear": 1,
+          "sadness": 5,
+          "surprise": 1
+        }
+      },
+      "rgb_tight": {
+        "visual_hit_human": "1/8",
+        "fused_hit_human": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7719,
+        "mean_margin": 0.2224,
+        "mean_conflict": 0.5179,
+        "mean_within_clip_ensemble_variance": 0.0324,
+        "mean_adjacent_frame_tv": 0.3017,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "fear": 2,
+          "sadness": 4,
+          "surprise": 1
+        }
+      },
+      "rgb_pad15": {
+        "visual_hit_human": "1/8",
+        "fused_hit_human": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7774,
+        "mean_margin": 0.2394,
+        "mean_conflict": 0.4955,
+        "mean_within_clip_ensemble_variance": 0.0294,
+        "mean_adjacent_frame_tv": 0.304,
+        "visual_dominant_counts": {
+          "anger": 1,
+          "disgust": 1,
+          "fear": 1,
+          "sadness": 4,
+          "surprise": 1
+        }
+      },
+      "rgb_pad20": {
+        "visual_hit_human": "0/8",
+        "fused_hit_human": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7825,
+        "mean_margin": 0.2511,
+        "mean_conflict": 0.4883,
+        "mean_within_clip_ensemble_variance": 0.0286,
+        "mean_adjacent_frame_tv": 0.2983,
+        "visual_dominant_counts": {
+          "disgust": 2,
+          "fear": 2,
+          "sadness": 3,
+          "surprise": 1
+        }
+      }
+    },
+    "task2_happy_5": {
+      "n": 5,
+      "bgr_tight": {
+        "visual_hit_human": "5/5",
+        "fused_hit_human": "2/5",
+        "av_consistent": "1/5",
+        "passed_clarity_criteria": "1/5",
+        "mean_entropy": 0.6863,
+        "mean_margin": 0.287,
+        "mean_conflict": 0.3617,
+        "mean_within_clip_ensemble_variance": 0.0472,
+        "mean_adjacent_frame_tv": 0.303,
+        "visual_dominant_counts": {
+          "joy": 5
+        }
+      },
+      "rgb_tight": {
+        "visual_hit_human": "5/5",
+        "fused_hit_human": "2/5",
+        "av_consistent": "1/5",
+        "passed_clarity_criteria": "1/5",
+        "mean_entropy": 0.715,
+        "mean_margin": 0.2795,
+        "mean_conflict": 0.3674,
+        "mean_within_clip_ensemble_variance": 0.0471,
+        "mean_adjacent_frame_tv": 0.2949,
+        "visual_dominant_counts": {
+          "joy": 5
+        }
+      },
+      "rgb_pad15": {
+        "visual_hit_human": "4/5",
+        "fused_hit_human": "2/5",
+        "av_consistent": "2/5",
+        "passed_clarity_criteria": "1/5",
+        "mean_entropy": 0.7106,
+        "mean_margin": 0.2807,
+        "mean_conflict": 0.3489,
+        "mean_within_clip_ensemble_variance": 0.051,
+        "mean_adjacent_frame_tv": 0.3246,
+        "visual_dominant_counts": {
+          "disgust": 1,
+          "joy": 4
+        }
+      },
+      "rgb_pad20": {
+        "visual_hit_human": "4/5",
+        "fused_hit_human": "2/5",
+        "av_consistent": "2/5",
+        "passed_clarity_criteria": "0/5",
+        "mean_entropy": 0.7297,
+        "mean_margin": 0.2824,
+        "mean_conflict": 0.3415,
+        "mean_within_clip_ensemble_variance": 0.0476,
+        "mean_adjacent_frame_tv": 0.3255,
+        "visual_dominant_counts": {
+          "disgust": 1,
+          "joy": 4
+        }
+      }
+    },
+    "task2_neutral_2": {
+      "n": 2,
+      "bgr_tight": {
+        "visual_hit_human": "0/2",
+        "fused_hit_human": "1/2",
+        "av_consistent": "0/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.779,
+        "mean_margin": 0.2035,
+        "mean_conflict": 0.4791,
+        "mean_within_clip_ensemble_variance": 0.0451,
+        "mean_adjacent_frame_tv": 0.2962,
+        "visual_dominant_counts": {
+          "sadness": 1,
+          "surprise": 1
+        }
+      },
+      "rgb_tight": {
+        "visual_hit_human": "1/2",
+        "fused_hit_human": "1/2",
+        "av_consistent": "1/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.7713,
+        "mean_margin": 0.2268,
+        "mean_conflict": 0.4584,
+        "mean_within_clip_ensemble_variance": 0.0318,
+        "mean_adjacent_frame_tv": 0.2863,
+        "visual_dominant_counts": {
+          "neutral": 1,
+          "surprise": 1
+        }
+      },
+      "rgb_pad15": {
+        "visual_hit_human": "1/2",
+        "fused_hit_human": "1/2",
+        "av_consistent": "1/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.7769,
+        "mean_margin": 0.253,
+        "mean_conflict": 0.437,
+        "mean_within_clip_ensemble_variance": 0.0258,
+        "mean_adjacent_frame_tv": 0.2559,
+        "visual_dominant_counts": {
+          "neutral": 1,
+          "surprise": 1
+        }
+      },
+      "rgb_pad20": {
+        "visual_hit_human": "1/2",
+        "fused_hit_human": "1/2",
+        "av_consistent": "1/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.7832,
+        "mean_margin": 0.2574,
+        "mean_conflict": 0.437,
+        "mean_within_clip_ensemble_variance": 0.0325,
+        "mean_adjacent_frame_tv": 0.2944,
+        "visual_dominant_counts": {
+          "neutral": 1,
+          "surprise": 1
+        }
+      }
+    }
+  },
+  "controls": {
+    "rank_17_G00007_02_11_002": {
+      "bgr_tight": {
+        "visual_dominant": {
+          "emotion": "joy",
+          "probability": 0.8449
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0151,
+          "disgust": 0.0919,
+          "fear": 0.0047,
+          "joy": 0.8449,
+          "sadness": 0.0186,
+          "surprise": 0.0087,
+          "neutral": 0.0161
+        },
+        "visual_hit_human": true,
+        "av_consistent": true,
+        "passed_clarity_criteria": true,
+        "exclusion_reasons": [],
+        "fused_dominant": {
+          "emotion": "joy",
+          "probability": 0.8017
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.414,
+          "top_two_margin": 0.7241,
+          "cross_modal_disagreement": 0.147,
+          "signal_quality": 0.6534,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4644,
+          "audio_weight": 0.2551,
+          "text_weight": 0.2806
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "joy",
+            "probability": 0.7983
+          },
+          "predictive_entropy": 0.4173,
+          "top_two_margin": 0.7096,
+          "cross_modal_disagreement": 0.147
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "joy",
+            "joy",
+            "joy",
+            "joy",
+            "joy"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.005,
+          "adjacent_frame_tv_mean": 0.112,
+          "adjacent_frame_tv_max": 0.1826
+        }
+      },
+      "rgb_tight": {
+        "visual_dominant": {
+          "emotion": "joy",
+          "probability": 0.7193
+        },
+        "visual_mapped_scores": {
+          "anger": 0.009,
+          "disgust": 0.231,
+          "fear": 0.0016,
+          "joy": 0.7193,
+          "sadness": 0.0147,
+          "surprise": 0.0131,
+          "neutral": 0.0114
+        },
+        "visual_hit_human": true,
+        "av_consistent": true,
+        "passed_clarity_criteria": true,
+        "exclusion_reasons": [],
+        "fused_dominant": {
+          "emotion": "joy",
+          "probability": 0.7434
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.4769,
+          "top_two_margin": 0.6249,
+          "cross_modal_disagreement": 0.1877,
+          "signal_quality": 0.6534,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4644,
+          "audio_weight": 0.2551,
+          "text_weight": 0.2806
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "joy",
+            "probability": 0.7564
+          },
+          "predictive_entropy": 0.4686,
+          "top_two_margin": 0.6661,
+          "cross_modal_disagreement": 0.1877
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "joy",
+            "joy",
+            "joy",
+            "joy",
+            "joy"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0135,
+          "adjacent_frame_tv_mean": 0.1618,
+          "adjacent_frame_tv_max": 0.2661
+        }
+      },
+      "rgb_pad15": {
+        "visual_dominant": {
+          "emotion": "joy",
+          "probability": 0.7101
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0169,
+          "disgust": 0.1988,
+          "fear": 0.0057,
+          "joy": 0.7101,
+          "sadness": 0.0246,
+          "surprise": 0.0268,
+          "neutral": 0.0171
+        },
+        "visual_hit_human": true,
+        "av_consistent": true,
+        "passed_clarity_criteria": true,
+        "exclusion_reasons": [],
+        "fused_dominant": {
+          "emotion": "joy",
+          "probability": 0.7391
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.4967,
+          "top_two_margin": 0.6356,
+          "cross_modal_disagreement": 0.1729,
+          "signal_quality": 0.6534,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4644,
+          "audio_weight": 0.2551,
+          "text_weight": 0.2806
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "joy",
+            "probability": 0.7534
+          },
+          "predictive_entropy": 0.4813,
+          "top_two_margin": 0.6643,
+          "cross_modal_disagreement": 0.1729
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "joy",
+            "joy",
+            "joy",
+            "joy",
+            "joy"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0114,
+          "adjacent_frame_tv_mean": 0.1755,
+          "adjacent_frame_tv_max": 0.3319
+        }
+      },
+      "rgb_pad20": {
+        "visual_dominant": {
+          "emotion": "joy",
+          "probability": 0.6376
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0251,
+          "disgust": 0.2269,
+          "fear": 0.0126,
+          "joy": 0.6376,
+          "sadness": 0.0425,
+          "surprise": 0.0331,
+          "neutral": 0.0221
+        },
+        "visual_hit_human": true,
+        "av_consistent": true,
+        "passed_clarity_criteria": false,
+        "exclusion_reasons": [
+          "predictive_entropy=0.5444 >= 0.5"
+        ],
+        "fused_dominant": {
+          "emotion": "joy",
+          "probability": 0.7055
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.5444,
+          "top_two_margin": 0.5888,
+          "cross_modal_disagreement": 0.1815,
+          "signal_quality": 0.6534,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4644,
+          "audio_weight": 0.2551,
+          "text_weight": 0.2806
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "joy",
+            "probability": 0.7292
+          },
+          "predictive_entropy": 0.5173,
+          "top_two_margin": 0.6385,
+          "cross_modal_disagreement": 0.1815
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "joy",
+            "joy",
+            "joy",
+            "joy",
+            "joy"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0043,
+          "adjacent_frame_tv_mean": 0.1523,
+          "adjacent_frame_tv_max": 0.217
+        }
+      }
+    },
+    "task1_G00001_02_01_002": {
+      "bgr_tight": {
+        "visual_dominant": {
+          "emotion": "sadness",
+          "probability": 0.8212
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0054,
+          "disgust": 0.0203,
+          "fear": 0.1261,
+          "joy": 0.0012,
+          "sadness": 0.8212,
+          "surprise": 0.009,
+          "neutral": 0.0167
+        },
+        "visual_hit_human": false,
+        "av_consistent": false,
+        "passed_clarity_criteria": false,
+        "exclusion_reasons": [
+          "av_mismatch (visual=sadness, audio=neutral)",
+          "cross_modal_disagreement=0.48628154076341223 >= 0.35",
+          "top_two_margin=0.0244 <= 0.32",
+          "predictive_entropy=0.6843 >= 0.5"
+        ],
+        "fused_dominant": {
+          "emotion": "sadness",
+          "probability": 0.4154
+        },
+        "fused_hit_human": false,
+        "uncertainty_production": {
+          "predictive_entropy": 0.6843,
+          "top_two_margin": 0.0244,
+          "cross_modal_disagreement": 0.4863,
+          "signal_quality": 0.6451,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4833,
+          "audio_weight": 0.2584,
+          "text_weight": 0.2584
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "neutral",
+            "probability": 0.4996
+          },
+          "predictive_entropy": 0.6879,
+          "top_two_margin": 0.202,
+          "cross_modal_disagreement": 0.4863
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0102,
+          "adjacent_frame_tv_mean": 0.1286,
+          "adjacent_frame_tv_max": 0.2494
+        }
+      },
+      "rgb_tight": {
+        "visual_dominant": {
+          "emotion": "sadness",
+          "probability": 0.7955
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0093,
+          "disgust": 0.0364,
+          "fear": 0.1129,
+          "joy": 0.0014,
+          "sadness": 0.7955,
+          "surprise": 0.0226,
+          "neutral": 0.022
+        },
+        "visual_hit_human": false,
+        "av_consistent": false,
+        "passed_clarity_criteria": false,
+        "exclusion_reasons": [
+          "av_mismatch (visual=sadness, audio=neutral)",
+          "cross_modal_disagreement=0.4625166167811511 >= 0.35",
+          "top_two_margin=0.0094 <= 0.32",
+          "predictive_entropy=0.6990 >= 0.5"
+        ],
+        "fused_dominant": {
+          "emotion": "sadness",
+          "probability": 0.4029
+        },
+        "fused_hit_human": false,
+        "uncertainty_production": {
+          "predictive_entropy": 0.699,
+          "top_two_margin": 0.0094,
+          "cross_modal_disagreement": 0.4625,
+          "signal_quality": 0.6451,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4833,
+          "audio_weight": 0.2584,
+          "text_weight": 0.2584
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "neutral",
+            "probability": 0.5014
+          },
+          "predictive_entropy": 0.6953,
+          "top_two_margin": 0.2123,
+          "cross_modal_disagreement": 0.4625
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0075,
+          "adjacent_frame_tv_mean": 0.1234,
+          "adjacent_frame_tv_max": 0.2295
+        }
+      },
+      "rgb_pad15": {
+        "visual_dominant": {
+          "emotion": "sadness",
+          "probability": 0.7255
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0146,
+          "disgust": 0.1316,
+          "fear": 0.0935,
+          "joy": 0.0014,
+          "sadness": 0.7255,
+          "surprise": 0.0091,
+          "neutral": 0.0243
+        },
+        "visual_hit_human": false,
+        "av_consistent": false,
+        "passed_clarity_criteria": false,
+        "exclusion_reasons": [
+          "av_mismatch (visual=sadness, audio=neutral)",
+          "cross_modal_disagreement=0.4527011653602146 >= 0.35",
+          "top_two_margin=0.0256 <= 0.32",
+          "predictive_entropy=0.7327 >= 0.5"
+        ],
+        "fused_dominant": {
+          "emotion": "neutral",
+          "probability": 0.3947
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.7327,
+          "top_two_margin": 0.0256,
+          "cross_modal_disagreement": 0.4527,
+          "signal_quality": 0.6451,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4833,
+          "audio_weight": 0.2584,
+          "text_weight": 0.2584
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "neutral",
+            "probability": 0.5021
+          },
+          "predictive_entropy": 0.7162,
+          "top_two_margin": 0.2365,
+          "cross_modal_disagreement": 0.4527
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0041,
+          "adjacent_frame_tv_mean": 0.1066,
+          "adjacent_frame_tv_max": 0.1557
+        }
+      },
+      "rgb_pad20": {
+        "visual_dominant": {
+          "emotion": "sadness",
+          "probability": 0.6343
+        },
+        "visual_mapped_scores": {
+          "anger": 0.0179,
+          "disgust": 0.2061,
+          "fear": 0.1019,
+          "joy": 0.0023,
+          "sadness": 0.6343,
+          "surprise": 0.0112,
+          "neutral": 0.0263
+        },
+        "visual_hit_human": false,
+        "av_consistent": false,
+        "passed_clarity_criteria": false,
+        "exclusion_reasons": [
+          "av_mismatch (visual=sadness, audio=neutral)",
+          "cross_modal_disagreement=0.43921649408506075 >= 0.35",
+          "top_two_margin=0.0706 <= 0.32",
+          "predictive_entropy=0.7631 >= 0.5"
+        ],
+        "fused_dominant": {
+          "emotion": "neutral",
+          "probability": 0.3956
+        },
+        "fused_hit_human": true,
+        "uncertainty_production": {
+          "predictive_entropy": 0.7631,
+          "top_two_margin": 0.0706,
+          "cross_modal_disagreement": 0.4392,
+          "signal_quality": 0.6451,
+          "data_coverage": 1.0,
+          "ensemble_variance": 0.0,
+          "temporal_instability": 0.0
+        },
+        "fusion_weights_actual": {
+          "visual_weight": 0.4833,
+          "audio_weight": 0.2584,
+          "text_weight": 0.2584
+        },
+        "equal_weight_counterfactual": {
+          "fused_dominant": {
+            "emotion": "neutral",
+            "probability": 0.5028
+          },
+          "predictive_entropy": 0.7349,
+          "top_two_margin": 0.2675,
+          "cross_modal_disagreement": 0.4392
+        },
+        "within_clip_visual_dynamics": {
+          "valid_frames": 5,
+          "frame_dominants": [
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness",
+            "sadness"
+          ],
+          "dominant_agreement_ratio": 1.0,
+          "unique_dominants": 1,
+          "within_clip_ensemble_variance": 0.0056,
+          "adjacent_frame_tv_mean": 0.1381,
+          "adjacent_frame_tv_max": 0.1987
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "WARNING": "DO NOT OPEN BEFORE HUMAN BLIND REVIEW COMPLETES",
+  "schema_version": "task5_blind_review_35_v1",
+  "generated_at_utc": "2026-12-10T14:16:51.402340+00:00",
+  "blind_seed": 20260535,
+  "total_items": 35,
+  "mapping": [
+    {
+      "blind_id": "N01",
+      "sample_id": "G00014_34_18_018",
+      "tag": "new_13_anger_5of5",
+      "order_in_manifest": 13,
+      "dataset_raw_label": "angry",
+      "dataset_ekman": "anger",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "angry": 5
+      },
+      "dialogue_session_id": "G00014_34",
+      "speaker_key": "G00014_18"
+    },
+    {
+      "blind_id": "N02",
+      "sample_id": "G00009_30_14_011",
+      "tag": "new_24_surprise_maj",
+      "order_in_manifest": 24,
+      "dataset_raw_label": "surprised",
+      "dataset_ekman": "surprise",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "neutral": 1,
+        "surprised": 4
+      },
+      "dialogue_session_id": "G00009_30",
+      "speaker_key": "G00009_14"
+    },
+    {
+      "blind_id": "N03",
+      "sample_id": "G00007_16_14_027",
+      "tag": "new_35_neutral_maj",
+      "order_in_manifest": 35,
+      "dataset_raw_label": "neutral",
+      "dataset_ekman": "neutral",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "neutral": 4,
+        "surprised": 1
+      },
+      "dialogue_session_id": "G00007_16",
+      "speaker_key": "G00007_14"
+    },
+    {
+      "blind_id": "N04",
+      "sample_id": "G00008_60_07_033",
+      "tag": "new_25_surprise_maj",
+      "order_in_manifest": 25,
+      "dataset_raw_label": "surprised",
+      "dataset_ekman": "surprise",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "disgusted": 1,
+        "surprised": 4
+      },
+      "dialogue_session_id": "G00008_60",
+      "speaker_key": "G00008_07"
+    },
+    {
+      "blind_id": "N05",
+      "sample_id": "G00014_56_18_012",
+      "tag": "new_10_sadness_maj",
+      "order_in_manifest": 10,
+      "dataset_raw_label": "sad",
+      "dataset_ekman": "sadness",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "neutral": 1,
+        "sad": 4
+      },
+      "dialogue_session_id": "G00014_56",
+      "speaker_key": "G00014_18"
+    },
+    {
+      "blind_id": "N06",
+      "sample_id": "G00002_36_07_015",
+      "tag": "new_19_fear_maj",
+      "order_in_manifest": 19,
+      "dataset_raw_label": "fearful",
+      "dataset_ekman": "fear",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "disgusted": 1,
+        "fearful": 4
+      },
+      "dialogue_session_id": "G00002_36",
+      "speaker_key": "G00002_07"
+    },
+    {
+      "blind_id": "N07",
+      "sample_id": "G00001_11_02_019",
+      "tag": "new_09_sadness_maj",
+      "order_in_manifest": 9,
+      "dataset_raw_label": "sad",
+      "dataset_ekman": "sadness",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "neutral": 1,
+        "sad": 4
+      },
+      "dialogue_session_id": "G00001_11",
+      "speaker_key": "G00001_02"
+    },
+    {
+      "blind_id": "N08",
+      "sample_id": "G00010_03_08_005",
+      "tag": "new_05_joy_maj",
+      "order_in_manifest": 5,
+      "dataset_raw_label": "happy",
+      "dataset_ekman": "joy",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "happy": 4,
+        "neutral": 1
+      },
+      "dialogue_session_id": "G00010_03",
+      "speaker_key": "G00010_08"
+    },
+    {
+      "blind_id": "N09",
+      "sample_id": "G00008_47_07_003",
+      "tag": "new_32_neutral_5of5",
+      "order_in_manifest": 32,
+      "dataset_raw_label": "neutral",
+      "dataset_ekman": "neutral",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "neutral": 5
+      },
+      "dialogue_session_id": "G00008_47",
+      "speaker_key": "G00008_07"
+    },
+    {
+      "blind_id": "N10",
+      "sample_id": "G00014_26_19_024",
+      "tag": "new_31_neutral_5of5",
+      "order_in_manifest": 31,
+      "dataset_raw_label": "neutral",
+      "dataset_ekman": "neutral",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "neutral": 5
+      },
+      "dialogue_session_id": "G00014_26",
+      "speaker_key": "G00014_19"
+    },
+    {
+      "blind_id": "N11",
+      "sample_id": "G00005_27_10_003",
+      "tag": "new_27_disgust_5of5",
+      "order_in_manifest": 27,
+      "dataset_raw_label": "disgusted",
+      "dataset_ekman": "disgust",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "disgusted": 5
+      },
+      "dialogue_session_id": "G00005_27",
+      "speaker_key": "G00005_10"
+    },
+    {
+      "blind_id": "N12",
+      "sample_id": "G00010_35_05_024",
+      "tag": "new_03_joy_5of5",
+      "order_in_manifest": 3,
+      "dataset_raw_label": "happy",
+      "dataset_ekman": "joy",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "happy": 5
+      },
+      "dialogue_session_id": "G00010_35",
+      "speaker_key": "G00010_05"
+    },
+    {
+      "blind_id": "N13",
+      "sample_id": "G00003_50_13_004",
+      "tag": "new_34_neutral_maj",
+      "order_in_manifest": 34,
+      "dataset_raw_label": "neutral",
+      "dataset_ekman": "neutral",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "neutral": 4,
+        "surprised": 1
+      },
+      "dialogue_session_id": "G00003_50",
+      "speaker_key": "G00003_13"
+    },
+    {
+      "blind_id": "N14",
+      "sample_id": "G00014_04_19_004",
+      "tag": "new_21_surprise_5of5",
+      "order_in_manifest": 21,
+      "dataset_raw_label": "surprised",
+      "dataset_ekman": "surprise",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "surprised": 5
+      },
+      "dialogue_session_id": "G00014_04",
+      "speaker_key": "G00014_19"
+    },
+    {
+      "blind_id": "N15",
+      "sample_id": "G00015_11_20_001",
+      "tag": "new_04_joy_maj",
+      "order_in_manifest": 4,
+      "dataset_raw_label": "happy",
+      "dataset_ekman": "joy",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "happy": 4,
+        "neutral": 1
+      },
+      "dialogue_session_id": "G00015_11",
+      "speaker_key": "G00015_20"
+    },
+    {
+      "blind_id": "N16",
+      "sample_id": "G00004_18_09_011",
+      "tag": "new_26_disgust_5of5",
+      "order_in_manifest": 26,
+      "dataset_raw_label": "disgusted",
+      "dataset_ekman": "disgust",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "disgusted": 5
+      },
+      "dialogue_session_id": "G00004_18",
+      "speaker_key": "G00004_09"
+    },
+    {
+      "blind_id": "N17",
+      "sample_id": "G00009_28_12_020",
+      "tag": "new_30_disgust_maj",
+      "order_in_manifest": 30,
+      "dataset_raw_label": "disgusted",
+      "dataset_ekman": "disgust",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 3,
+      "annotator_vote_breakdown": {
+        "angry": 1,
+        "disgusted": 3,
+        "neutral": 1
+      },
+      "dialogue_session_id": "G00009_28",
+      "speaker_key": "G00009_12"
+    },
+    {
+      "blind_id": "N18",
+      "sample_id": "G00004_09_09_018",
+      "tag": "new_02_joy_5of5",
+      "order_in_manifest": 2,
+      "dataset_raw_label": "happy",
+      "dataset_ekman": "joy",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "happy": 5
+      },
+      "dialogue_session_id": "G00004_09",
+      "speaker_key": "G00004_09"
+    },
+    {
+      "blind_id": "N19",
+      "sample_id": "G00012_21_15_025",
+      "tag": "new_29_disgust_maj",
+      "order_in_manifest": 29,
+      "dataset_raw_label": "disgusted",
+      "dataset_ekman": "disgust",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 3,
+      "annotator_vote_breakdown": {
+        "disgusted": 3,
+        "fearful": 1,
+        "neutral": 1
+      },
+      "dialogue_session_id": "G00012_21",
+      "speaker_key": "G00012_15"
+    },
+    {
+      "blind_id": "N20",
+      "sample_id": "G00004_67_05_012",
+      "tag": "new_16_fear_5of5",
+      "order_in_manifest": 16,
+      "dataset_raw_label": "fearful",
+      "dataset_ekman": "fear",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "fearful": 5
+      },
+      "dialogue_session_id": "G00004_67",
+      "speaker_key": "G00004_05"
+    },
+    {
+      "blind_id": "N21",
+      "sample_id": "G00009_36_14_040",
+      "tag": "new_18_fear_5of5",
+      "order_in_manifest": 18,
+      "dataset_raw_label": "fearful",
+      "dataset_ekman": "fear",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "fearful": 5
+      },
+      "dialogue_session_id": "G00009_36",
+      "speaker_key": "G00009_14"
+    },
+    {
+      "blind_id": "N22",
+      "sample_id": "G00006_34_07_014",
+      "tag": "new_15_anger_maj",
+      "order_in_manifest": 15,
+      "dataset_raw_label": "angry",
+      "dataset_ekman": "anger",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "angry": 4,
+        "disgusted": 1
+      },
+      "dialogue_session_id": "G00006_34",
+      "speaker_key": "G00006_07"
+    },
+    {
+      "blind_id": "N23",
+      "sample_id": "G00013_04_16_029",
+      "tag": "new_01_joy_5of5",
+      "order_in_manifest": 1,
+      "dataset_raw_label": "happy",
+      "dataset_ekman": "joy",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "happy": 5
+      },
+      "dialogue_session_id": "G00013_04",
+      "speaker_key": "G00013_16"
+    },
+    {
+      "blind_id": "N24",
+      "sample_id": "G00011_28_09_014",
+      "tag": "new_14_anger_maj",
+      "order_in_manifest": 14,
+      "dataset_raw_label": "angry",
+      "dataset_ekman": "anger",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "angry": 4,
+        "disgusted": 1
+      },
+      "dialogue_session_id": "G00011_28",
+      "speaker_key": "G00011_09"
+    },
+    {
+      "blind_id": "N25",
+      "sample_id": "G00006_51_12_014",
+      "tag": "new_06_sadness_5of5",
+      "order_in_manifest": 6,
+      "dataset_raw_label": "sad",
+      "dataset_ekman": "sadness",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "sad": 5
+      },
+      "dialogue_session_id": "G00006_51",
+      "speaker_key": "G00006_12"
+    },
+    {
+      "blind_id": "N26",
+      "sample_id": "G00006_38_07_017",
+      "tag": "new_20_fear_maj",
+      "order_in_manifest": 20,
+      "dataset_raw_label": "fearful",
+      "dataset_ekman": "fear",
+      "agreement_tier": "non_unanimous_majority_3or4of5",
+      "annotator_vote_count": 4,
+      "annotator_vote_breakdown": {
+        "fearful": 4,
+        "sad": 1
+      },
+      "dialogue_session_id": "G00006_38",
+      "speaker_key": "G00006_07"
+    },
+    {
+      "blind_id": "N27",
+      "sample_id": "G00001_14_02_015",
+      "tag": "new_12_anger_5of5",
+      "order_in_manifest": 12,
+      "dataset_raw_label": "angry",
+      "dataset_ekman": "anger",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "angry": 5
+      },
+      "dialogue_session_id": "G00001_14",
+      "speaker_key": "G00001_02"
+    },
+    {
+      "blind_id": "N28",
+      "sample_id": "G00011_18_06_033",
+      "tag": "new_23_surprise_5of5",
+      "order_in_manifest": 23,
+      "dataset_raw_label": "surprised",
+      "dataset_ekman": "surprise",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "surprised": 5
+      },
+      "dialogue_session_id": "G00011_18",
+      "speaker_key": "G00011_06"
+    },
+    {
+      "blind_id": "N29",
+      "sample_id": "G00011_41_09_016",
+      "tag": "new_07_sadness_5of5",
+      "order_in_manifest": 7,
+      "dataset_raw_label": "sad",
+      "dataset_ekman": "sadness",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "sad": 5
+      },
+      "dialogue_session_id": "G00011_41",
+      "speaker_key": "G00011_09"
+    },
+    {
+      "blind_id": "N30",
+      "sample_id": "G00012_19_13_005",
+      "tag": "new_17_fear_5of5",
+      "order_in_manifest": 17,
+      "dataset_raw_label": "fearful",
+      "dataset_ekman": "fear",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "fearful": 5
+      },
+      "dialogue_session_id": "G00012_19",
+      "speaker_key": "G00012_13"
+    },
+    {
+      "blind_id": "N31",
+      "sample_id": "G00008_41_11_021",
+      "tag": "new_28_disgust_5of5",
+      "order_in_manifest": 28,
+      "dataset_raw_label": "disgusted",
+      "dataset_ekman": "disgust",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "disgusted": 5
+      },
+      "dialogue_session_id": "G00008_41",
+      "speaker_key": "G00008_11"
+    },
+    {
+      "blind_id": "N32",
+      "sample_id": "G00005_37_10_004",
+      "tag": "new_22_surprise_5of5",
+      "order_in_manifest": 22,
+      "dataset_raw_label": "surprised",
+      "dataset_ekman": "surprise",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "surprised": 5
+      },
+      "dialogue_session_id": "G00005_37",
+      "speaker_key": "G00005_10"
+    },
+    {
+      "blind_id": "N33",
+      "sample_id": "G00011_53_06_009",
+      "tag": "new_08_sadness_5of5",
+      "order_in_manifest": 8,
+      "dataset_raw_label": "sad",
+      "dataset_ekman": "sadness",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "sad": 5
+      },
+      "dialogue_session_id": "G00011_53",
+      "speaker_key": "G00011_06"
+    },
+    {
+      "blind_id": "N34",
+      "sample_id": "G00015_28_20_010",
+      "tag": "new_11_anger_5of5",
+      "order_in_manifest": 11,
+      "dataset_raw_label": "angry",
+      "dataset_ekman": "anger",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "angry": 5
+      },
+      "dialogue_session_id": "G00015_28",
+      "speaker_key": "G00015_20"
+    },
+    {
+      "blind_id": "N35",
+      "sample_id": "G00007_10_11_023",
+      "tag": "new_33_neutral_5of5",
+      "order_in_manifest": 33,
+      "dataset_raw_label": "neutral",
+      "dataset_ekman": "neutral",
+      "agreement_tier": "high_agreement_5of5",
+      "annotator_vote_count": 5,
+      "annotator_vote_breakdown": {
+        "neutral": 5
+      },
+      "dialogue_session_id": "G00007_10",
+      "speaker_key": "G00007_11"
+    }
+  ]
+}

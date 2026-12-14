@@ -1,0 +1,16 @@
+{
+  "policy_version": "0.3-task3-pilot",
+  "calibration_status": "TASK3_PILOT_PRESET_NOT_PRODUCTION_DEFAULT",
+  "evidence_note": "Locked Task 3 pretest preset from Task 5C (paired with MAE-DFER DFEW Fold 1 MPS fp32, T=1.5). Production config/policy_thresholds.json remains untouched until Task 3 pretest review completes.",
+  "thresholds": {
+    "minimum_signal_quality": 0.45,
+    "minimum_data_coverage": 0.5,
+    "high_entropy": 0.72,
+    "moderate_entropy": 0.62,
+    "low_margin": 0.18,
+    "moderate_margin": 0.32,
+    "high_ensemble_variance": 0.35,
+    "high_temporal_instability": 0.55,
+    "experimental_cross_modal_disagreement": 0.35
+  }
+}

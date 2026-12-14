@@ -1,0 +1,7 @@
+﻿reviewer_id,eval_section,question_order,question_id,source_sample_id,experimental_condition,interaction_context_code,displayed_label,anonymous_response_id,intervention_appropriateness,intrusiveness,helpfulness,certainty_calibration,factual_faithfulness,preferred_response,preferred_anonymous_response_id,is_preferred_response,comments,submission_timestamp
+Reviewer 1,main_3way_24,1,B005,G00008_50_11_007,normal,active_receptive,A,Reply_B,4,2,4,4,5,B,Reply_C,false,模拟测试备注Q1：回复自然克制,2026-12-10T18:30:12.000Z
+Reviewer 1,main_3way_24,1,B005,G00008_50_11_007,normal,active_receptive,B,Reply_C,5,1,5,5,5,B,Reply_C,true,模拟测试备注Q1：回复自然克制,2026-12-10T18:30:12.000Z
+Reviewer 1,main_3way_24,1,B005,G00008_50_11_007,normal,active_receptive,C,Reply_A,3,2,3,3,4,B,Reply_C,false,模拟测试备注Q1：回复自然克制,2026-12-10T18:30:12.000Z
+Reviewer 1,main_3way_24,2,B017,G00009_38_14_001,normal,active_receptive,A,Reply_C,4,2,4,cannot_judge,5,C,Reply_B,false,模拟测试备注Q2：验证无法判断选项,2026-12-10T18:30:41.000Z
+Reviewer 1,main_3way_24,2,B017,G00009_38_14_001,normal,active_receptive,B,Reply_A,3,2,3,4,cannot_judge,C,Reply_B,false,模拟测试备注Q2：验证无法判断选项,2026-12-10T18:30:41.000Z
+Reviewer 1,main_3way_24,2,B017,G00009_38_14_001,normal,active_receptive,C,Reply_B,5,1,5,5,5,C,Reply_B,true,模拟测试备注Q2：验证无法判断选项,2026-12-10T18:30:41.000Z

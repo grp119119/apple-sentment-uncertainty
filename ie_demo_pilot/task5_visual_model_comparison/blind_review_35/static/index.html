@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 5 静音视频表情盲审（35 条）</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>静音视频面部情绪盲审（共 35 条）</h1>
+        <p class="subtitle">仅根据面部表情与动态动作判断情绪，不包含音频或模型提示</p>
+      </div>
+      <div id="user-badge" class="badge hidden"></div>
+    </header>
+
+    <section id="login-view" class="card login-card">
+      <h2>输入评审访问码开始</h2>
+      <p class="hint">
+        本次评测共 35 条短视频（均已彻底剥离音轨），预计耗时 8–10 分钟。每条视频完整观看一遍后即可提交；支持随时刷新断点续评。
+      </p>
+      <div class="login-row">
+        <input id="code-input" type="text" placeholder="请粘贴访问码（如 t5r1-...）" autocomplete="off" />
+        <button id="login-btn" class="btn primary">进入评测</button>
+      </div>
+      <p id="login-error" class="error-text hidden"></p>
+    </section>
+
+    <main id="review-view" class="hidden">
+      <section class="card progress-card">
+        <div class="progress-header">
+          <span id="progress-label">已完成 0 / 35</span>
+          <span id="current-label">当前：第 1 / 35 题</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+      </section>
+
+      <section id="locked-banner" class="card success-card hidden">
+        <h2>35 条盲审已全部完成并锁定！</h2>
+        <p>感谢完成评测！所有结果已自动保存至本地 CSV 文件：<code id="saved-csv-path"></code></p>
+        <p class="hint">现在可以直接关闭此页面并通知整理分析结果。</p>
+      </section>
+
+      <section id="item-card" class="card review-grid">
+        <div class="video-panel">
+          <div class="clip-header">
+            <span id="clip-title" class="clip-title">样本 N01</span>
+            <span id="watch-status" class="pill pending">需完整观看 1 遍</span>
+          </div>
+          <div class="video-wrap">
+            <video id="clip-video" muted playsinline preload="auto"></video>
+          </div>
+          <div class="custom-progress">
+            <div id="video-bar" class="video-bar" style="width: 0%;"></div>
+          </div>
+          <div class="video-controls">
+            <button id="play-btn" class="btn primary">播放视频</button>
+            <button id="pause-btn" class="btn">暂停</button>
+            <button id="replay-btn" class="btn">从头重播</button>
+            <span id="video-time" class="time-text">0.0s / 0.0s</span>
+          </div>
+          <p class="hint small">为保证盲审质量，进度条不可快进拖拽；完整看完一遍后下方“提交”按钮将自动解锁，可随时重播。</p>
+        </div>
+
+        <div class="form-panel">
+          <div class="field-group">
+            <label class="field-label">1. 你认为视频中人物最主要的面部情绪是？（必选）</label>
+            <div id="emotion-grid" class="emotion-grid"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">2. 视觉清晰度 / 你的把握程度（必选，1=非常模糊/纯猜，5=非常明确）</label>
+            <div id="conf-row" class="conf-row"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">3. 视觉线索补充（可选，可多选）</label>
+            <div id="tags-row" class="tags-row"></div>
+            <textarea id="notes-input" rows="2" maxlength="400" placeholder="可选简短备注（如“嘴角有笑意但眼神紧张”等，不填亦可）"></textarea>
+          </div>
+
+          <p id="submit-error" class="error-text hidden"></p>
+
+          <div class="action-row">
+            <button id="prev-btn" class="btn">上一题</button>
+            <button id="submit-btn" class="btn primary" disabled>看完视频后可提交</button>
+            <button id="finalize-btn" class="btn success hidden">全部 35 题已完成：确认最终提交</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

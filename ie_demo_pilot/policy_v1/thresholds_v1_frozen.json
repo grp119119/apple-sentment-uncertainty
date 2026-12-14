@@ -1,0 +1,29 @@
+{
+  "policy_version": "policy-v1.0-frozen",
+  "freeze_status": "FROZEN_FOR_STUDY1_AND_STUDY2_CORE",
+  "calibration_source": "Task 3 frozen 31-clip multimodal distribution (normal / E2-V / E2-AT / E3); strictly disjoint from Study 1.",
+  "thresholds": {
+    "q_min": 0.45,
+    "h_moderate": 0.69,
+    "h_high": 0.75,
+    "c_moderate": 0.35,
+    "c_high": 0.50
+  },
+  "removed_v03_variables": [
+    "ensemble_variance",
+    "top_two_margin",
+    "interaction_stage",
+    "user_need",
+    "arousal_intensity_tiers",
+    "privacy_as_policy_variable",
+    "time_pressure_as_policy_variable",
+    "esconv_support_action_tree"
+  ],
+  "fixed_study_context_assumptions": {
+    "space": "private_or_personal_short_term_companionship",
+    "time_pressure": "low",
+    "study1_multiturn_guardrails_enabled": false
+  },
+  "passive_non_neutral_rule": "dominant_emotion != neutral",
+  "defer_generation_rule": "shared_minimal_controlled_llm_single_sentence_no_emotion"
+}

@@ -1,0 +1,23 @@
+{
+  "completed_at_utc": "2026-12-10T13:47:42.592498+00:00",
+  "total_runtime_sec": 76.44,
+  "peak_rss_mb": 5038.0,
+  "mps_current_allocated_mb": 323.79,
+  "mps_driver_allocated_mb": 392.69,
+  "mae_dfer_device": "mps",
+  "mae_dfer_load_time_ms": 554.44,
+  "diagnostic_group_a_p0_parity": {
+    "n": 18,
+    "visual_dominant_exact_match": "18/18",
+    "fused_dominant_exact_match": "18/18",
+    "ours_policy_exact_match": "18/18",
+    "emotion_only_policy_exact_match": "18/18",
+    "max_visual_prob_diff_vs_p0": 0.0,
+    "all_18_exact_parity_with_p0": true,
+    "mismatches": []
+  },
+  "diagnostic_18_jsonl": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task5_visual_model_comparison/outputs/task5_diagnostic_18_results.jsonl",
+  "new_stratified_35_jsonl": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task5_visual_model_comparison/outputs/task5_new_35_results.jsonl",
+  "all_53_bc_signal_quality_identical": true,
+  "all_53_ab_policy_input_identical": true
+}

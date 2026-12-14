@@ -69,6 +69,7 @@ class TurnEvent:
 def aggregate_visual_records(
     records: Sequence[PerceptionRecord],
     now: float | None = None,
+    source: PerceptionSource = PerceptionSource.CAMERA,
 ) -> PerceptionRecord:
     """Compute confidence-weighted Ekman distribution average across face frames."""
     current_time = now if now is not None else time.time()
@@ -77,7 +78,7 @@ def aggregate_visual_records(
     if not valid_records:
         return PerceptionRecord(
             modality=PerceptionModality.VISUAL,
-            source=PerceptionSource.CAMERA,
+            source=source,
             model_name="yunet+hsemotion_windowed",
             model_version="1.0",
             timestamp=current_time,
@@ -111,7 +112,7 @@ def aggregate_visual_records(
 
     return PerceptionRecord(
         modality=PerceptionModality.VISUAL,
-        source=PerceptionSource.CAMERA,
+        source=source,
         model_name="yunet+hsemotion_windowed",
         model_version="1.0",
         timestamp=current_time,

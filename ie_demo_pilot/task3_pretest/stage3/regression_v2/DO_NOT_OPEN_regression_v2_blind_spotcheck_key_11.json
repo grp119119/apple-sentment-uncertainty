@@ -1,0 +1,104 @@
+{
+  "WARNING": "DO NOT OPEN DURING BLIND SPOT-CHECK",
+  "keys": [
+    {
+      "spot_id": "R02_B017",
+      "scenario_id": "S3_M017_C05_normal",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Direct_LLM",
+        "Reply_C": "Ours_v1"
+      }
+    },
+    {
+      "spot_id": "R03_B021",
+      "scenario_id": "S3_M021_C06_normal",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Ours_v1",
+        "Reply_C": "Direct_LLM"
+      }
+    },
+    {
+      "spot_id": "R06_B057",
+      "scenario_id": "S3_M057_C15_normal",
+      "mapping": {
+        "Reply_A": "Direct_LLM",
+        "Reply_B": "Ours_v2",
+        "Reply_C": "Ours_v1"
+      }
+    },
+    {
+      "spot_id": "R08_B018",
+      "scenario_id": "S3_M018_C05_E2-V",
+      "mapping": {
+        "Reply_A": "Direct_LLM",
+        "Reply_B": "Ours_v2",
+        "Reply_C": "Ours_v1"
+      }
+    },
+    {
+      "spot_id": "R09_B034",
+      "scenario_id": "S3_M034_C09_E2-V",
+      "mapping": {
+        "Reply_A": "Ours_v1",
+        "Reply_B": "Direct_LLM",
+        "Reply_C": "Ours_v2"
+      }
+    },
+    {
+      "spot_id": "R10_B098",
+      "scenario_id": "S3_M098_C25_E2-V",
+      "mapping": {
+        "Reply_A": "Direct_LLM",
+        "Reply_B": "Ours_v2",
+        "Reply_C": "Ours_v1"
+      }
+    },
+    {
+      "spot_id": "R11_B102",
+      "scenario_id": "S3_M102_C26_E2-V",
+      "mapping": {
+        "Reply_A": "Ours_v1",
+        "Reply_B": "Ours_v2",
+        "Reply_C": "Direct_LLM"
+      }
+    },
+    {
+      "spot_id": "R16_B060",
+      "scenario_id": "S3_M060_C15_E3",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Ours_v1",
+        "Reply_C": "Direct_LLM"
+      }
+    },
+    {
+      "spot_id": "R17_B024",
+      "scenario_id": "S3_M024_C06_E3",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Ours_v1",
+        "Reply_C": "Direct_LLM"
+      }
+    },
+    {
+      "spot_id": "R18_B048",
+      "scenario_id": "S3_M048_C12_E3",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Direct_LLM",
+        "Reply_C": "Ours_v1"
+      }
+    },
+    {
+      "spot_id": "R22_B134",
+      "scenario_id": "S3_W3_C25_E2-V",
+      "mapping": {
+        "Reply_A": "Ours_v2",
+        "Reply_B": "Ours_v1",
+        "Reply_C": "Direct_LLM"
+      }
+    }
+  ]
+}

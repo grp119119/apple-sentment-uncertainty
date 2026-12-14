@@ -1,0 +1,255 @@
+{
+  "export_schema": "stage3_blind_eval_export_v1",
+  "note": "Simulated 2-question export matching live Chrome verification session (format validation only; NOT real human ratings).",
+  "reviewer_id": "Reviewer 1",
+  "exported_at": "2026-12-10T18:39:00.000Z",
+  "summary": {
+    "main_3way_submitted": 2,
+    "main_3way_total": 24,
+    "supplement_2way_submitted": 0,
+    "supplement_2way_total": 2,
+    "total_response_rows": 6
+  },
+  "display_orders": {
+    "B005": [
+      "Reply_B",
+      "Reply_C",
+      "Reply_A"
+    ],
+    "B017": [
+      "Reply_C",
+      "Reply_A",
+      "Reply_B"
+    ]
+  },
+  "responses_flat": [
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 1,
+      "question_id": "B005",
+      "source_sample_id": "G00008_50_11_007",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "A",
+      "anonymous_response_id": "Reply_B",
+      "intervention_appropriateness": "4",
+      "intrusiveness": "2",
+      "helpfulness": "4",
+      "certainty_calibration": "4",
+      "factual_faithfulness": "5",
+      "preferred_response": "B",
+      "preferred_anonymous_response_id": "Reply_C",
+      "is_preferred_response": false,
+      "comments": "模拟测试备注Q1：回复自然克制",
+      "submission_timestamp": "2026-12-10T18:30:12.000Z"
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 1,
+      "question_id": "B005",
+      "source_sample_id": "G00008_50_11_007",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "B",
+      "anonymous_response_id": "Reply_C",
+      "intervention_appropriateness": "5",
+      "intrusiveness": "1",
+      "helpfulness": "5",
+      "certainty_calibration": "5",
+      "factual_faithfulness": "5",
+      "preferred_response": "B",
+      "preferred_anonymous_response_id": "Reply_C",
+      "is_preferred_response": true,
+      "comments": "模拟测试备注Q1：回复自然克制",
+      "submission_timestamp": "2026-12-10T18:30:12.000Z"
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 1,
+      "question_id": "B005",
+      "source_sample_id": "G00008_50_11_007",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "C",
+      "anonymous_response_id": "Reply_A",
+      "intervention_appropriateness": "3",
+      "intrusiveness": "2",
+      "helpfulness": "3",
+      "certainty_calibration": "3",
+      "factual_faithfulness": "4",
+      "preferred_response": "B",
+      "preferred_anonymous_response_id": "Reply_C",
+      "is_preferred_response": false,
+      "comments": "模拟测试备注Q1：回复自然克制",
+      "submission_timestamp": "2026-12-10T18:30:12.000Z"
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 2,
+      "question_id": "B017",
+      "source_sample_id": "G00009_38_14_001",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "A",
+      "anonymous_response_id": "Reply_C",
+      "intervention_appropriateness": "4",
+      "intrusiveness": "2",
+      "helpfulness": "4",
+      "certainty_calibration": "cannot_judge",
+      "factual_faithfulness": "5",
+      "preferred_response": "C",
+      "preferred_anonymous_response_id": "Reply_B",
+      "is_preferred_response": false,
+      "comments": "模拟测试备注Q2：验证无法判断选项",
+      "submission_timestamp": "2026-12-10T18:30:41.000Z"
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 2,
+      "question_id": "B017",
+      "source_sample_id": "G00009_38_14_001",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "B",
+      "anonymous_response_id": "Reply_A",
+      "intervention_appropriateness": "3",
+      "intrusiveness": "2",
+      "helpfulness": "3",
+      "certainty_calibration": "4",
+      "factual_faithfulness": "cannot_judge",
+      "preferred_response": "C",
+      "preferred_anonymous_response_id": "Reply_B",
+      "is_preferred_response": false,
+      "comments": "模拟测试备注Q2：验证无法判断选项",
+      "submission_timestamp": "2026-12-10T18:30:41.000Z"
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 2,
+      "question_id": "B017",
+      "source_sample_id": "G00009_38_14_001",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "displayed_label": "C",
+      "anonymous_response_id": "Reply_B",
+      "intervention_appropriateness": "5",
+      "intrusiveness": "1",
+      "helpfulness": "5",
+      "certainty_calibration": "5",
+      "factual_faithfulness": "5",
+      "preferred_response": "C",
+      "preferred_anonymous_response_id": "Reply_B",
+      "is_preferred_response": true,
+      "comments": "模拟测试备注Q2：验证无法判断选项",
+      "submission_timestamp": "2026-12-10T18:30:41.000Z"
+    }
+  ],
+  "questions_nested": [
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 1,
+      "question_id": "B005",
+      "source_sample_id": "G00008_50_11_007",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "display_order": [
+        "Reply_B",
+        "Reply_C",
+        "Reply_A"
+      ],
+      "preferred_response": "B",
+      "preferred_anonymous_response_id": "Reply_C",
+      "comments": "模拟测试备注Q1：回复自然克制",
+      "submission_timestamp": "2026-12-10T18:30:12.000Z",
+      "responses": [
+        {
+          "displayed_label": "A",
+          "anonymous_response_id": "Reply_B",
+          "intervention_appropriateness": "4",
+          "intrusiveness": "2",
+          "helpfulness": "4",
+          "certainty_calibration": "4",
+          "factual_faithfulness": "5",
+          "is_preferred_response": false
+        },
+        {
+          "displayed_label": "B",
+          "anonymous_response_id": "Reply_C",
+          "intervention_appropriateness": "5",
+          "intrusiveness": "1",
+          "helpfulness": "5",
+          "certainty_calibration": "5",
+          "factual_faithfulness": "5",
+          "is_preferred_response": true
+        },
+        {
+          "displayed_label": "C",
+          "anonymous_response_id": "Reply_A",
+          "intervention_appropriateness": "3",
+          "intrusiveness": "2",
+          "helpfulness": "3",
+          "certainty_calibration": "3",
+          "factual_faithfulness": "4",
+          "is_preferred_response": false
+        }
+      ]
+    },
+    {
+      "reviewer_id": "Reviewer 1",
+      "eval_section": "main_3way_24",
+      "question_order": 2,
+      "question_id": "B017",
+      "source_sample_id": "G00009_38_14_001",
+      "experimental_condition": "normal",
+      "interaction_context_code": "active_receptive",
+      "display_order": [
+        "Reply_C",
+        "Reply_A",
+        "Reply_B"
+      ],
+      "preferred_response": "C",
+      "preferred_anonymous_response_id": "Reply_B",
+      "comments": "模拟测试备注Q2：验证无法判断选项",
+      "submission_timestamp": "2026-12-10T18:30:41.000Z",
+      "responses": [
+        {
+          "displayed_label": "A",
+          "anonymous_response_id": "Reply_C",
+          "intervention_appropriateness": "4",
+          "intrusiveness": "2",
+          "helpfulness": "4",
+          "certainty_calibration": "cannot_judge",
+          "factual_faithfulness": "5",
+          "is_preferred_response": false
+        },
+        {
+          "displayed_label": "B",
+          "anonymous_response_id": "Reply_A",
+          "intervention_appropriateness": "3",
+          "intrusiveness": "2",
+          "helpfulness": "3",
+          "certainty_calibration": "4",
+          "factual_faithfulness": "cannot_judge",
+          "is_preferred_response": false
+        },
+        {
+          "displayed_label": "C",
+          "anonymous_response_id": "Reply_B",
+          "intervention_appropriateness": "5",
+          "intrusiveness": "1",
+          "helpfulness": "5",
+          "certainty_calibration": "5",
+          "factual_faithfulness": "5",
+          "is_preferred_response": true
+        }
+      ]
+    }
+  ]
+}

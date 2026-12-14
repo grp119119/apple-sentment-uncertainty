@@ -1,0 +1,536 @@
+[
+  {
+    "scenario_id": "case_1_congruent",
+    "round_id": "round_1",
+    "round_type": "initial",
+    "input_source": "synthetic",
+    "fusion_call_count": 1,
+    "raw_perception_records": [
+      {
+        "modality": "visual",
+        "source": "dataset",
+        "model_name": "synthetic_visual_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774000.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.1,
+          "joy": 0.0,
+          "sadness": 0.8,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.1,
+          "joy": 0.0,
+          "sadness": 0.8,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "signal_quality": 0.9,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "audio",
+        "source": "dataset",
+        "model_name": "synthetic_audio_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774000.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.08,
+          "joy": 0.0,
+          "sadness": 0.84,
+          "surprise": 0.0,
+          "neutral": 0.08
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.08,
+          "joy": 0.0,
+          "sadness": 0.84,
+          "surprise": 0.0,
+          "neutral": 0.08
+        },
+        "signal_quality": 0.88,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "text",
+        "source": "dataset",
+        "model_name": "synthetic_text_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774000.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.12,
+          "joy": 0.0,
+          "sadness": 0.78,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.12,
+          "joy": 0.0,
+          "sadness": 0.78,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "signal_quality": 0.85,
+        "available": true,
+        "missing_reason": null,
+        "transcript": "最近论文进度一直卡壳，心里挺低落的，你觉得我第一步该做什么？",
+        "correlation_id": null,
+        "latency_ms": 0.0
+      }
+    ],
+    "fusion_notes": [
+      "turn-level label space: Ekman six emotions plus Neutral",
+      "full probability distribution retained; top-1 is not treated as ground truth",
+      "scenario-level ESConv self-report labels are stored separately"
+    ],
+    "shared_input_hash": "2d730ee817908a2fb6c6887afed0f7cd7d6f797dfa35dc9c0550092db324ae0e",
+    "shared_history_hash": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "condition_a_input_hash": "2d730ee817908a2fb6c6887afed0f7cd7d6f797dfa35dc9c0550092db324ae0e",
+    "condition_b_input_hash": "2d730ee817908a2fb6c6887afed0f7cd7d6f797dfa35dc9c0550092db324ae0e",
+    "ab_input_identical": true,
+    "feedback": null,
+    "state_snapshot": {
+      "affect": {
+        "dominant_emotion": "sadness",
+        "distribution": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0997718631178707,
+          "joy": 0.0,
+          "sadness": 0.8069201520912547,
+          "surprise": 0.0,
+          "neutral": 0.09330798479087452
+        },
+        "valence": -0.5539923954372623,
+        "arousal": 0.42623574144486703,
+        "dominance": null
+      },
+      "uncertainty": {
+        "predictive_entropy": 0.32086919280312604,
+        "top_two_margin": 0.7071482889733841,
+        "signal_quality": 0.8766666666666666,
+        "data_coverage": 1.0,
+        "missingness": 0.0,
+        "ensemble_variance": 0.0,
+        "temporal_instability": 0.0,
+        "cross_modal_disagreement": 0.002016594799614465,
+        "reasons": [
+          "predictive entropy=0.321",
+          "top-two margin=0.707",
+          "signal quality=0.877",
+          "data coverage=1.000",
+          "cross-modal disagreement is experimental pending affect-specific calibration"
+        ]
+      },
+      "context": {
+        "privacy": "private",
+        "time_pressure": "low",
+        "interaction_stage": "supporting",
+        "receptive": true,
+        "user_initiated": true,
+        "safety_allows_intervention": true,
+        "user_need": "GUIDANCE",
+        "history": {
+          "previous_mode": null,
+          "previous_action": null,
+          "previous_effect": "unknown",
+          "repeat_count": 0,
+          "rejected_actions": [],
+          "preferred_need": null,
+          "corrected_emotion": null,
+          "emotion_trend": "unknown"
+        }
+      }
+    }
+  },
+  {
+    "scenario_id": "case_2_conflict",
+    "round_id": "round_1",
+    "round_type": "initial",
+    "input_source": "synthetic",
+    "fusion_call_count": 1,
+    "raw_perception_records": [
+      {
+        "modality": "visual",
+        "source": "dataset",
+        "model_name": "synthetic_visual_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774100.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "joy": 0.74,
+          "sadness": 0.0,
+          "surprise": 0.1,
+          "neutral": 0.16
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "joy": 0.74,
+          "sadness": 0.0,
+          "surprise": 0.1,
+          "neutral": 0.16
+        },
+        "signal_quality": 0.88,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "audio",
+        "source": "dataset",
+        "model_name": "synthetic_audio_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774100.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.56,
+          "joy": 0.0,
+          "sadness": 0.34,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.56,
+          "joy": 0.0,
+          "sadness": 0.34,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "signal_quality": 0.86,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "text",
+        "source": "dataset",
+        "model_name": "synthetic_text_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774100.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.08,
+          "joy": 0.1,
+          "sadness": 0.2,
+          "surprise": 0.0,
+          "neutral": 0.62
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.08,
+          "joy": 0.1,
+          "sadness": 0.2,
+          "surprise": 0.0,
+          "neutral": 0.62
+        },
+        "signal_quality": 0.8,
+        "available": true,
+        "missing_reason": null,
+        "transcript": "其实也还好吧，就是最近事情有点多，不知道该先处理哪一件。",
+        "correlation_id": null,
+        "latency_ms": 0.0
+      }
+    ],
+    "fusion_notes": [
+      "turn-level label space: Ekman six emotions plus Neutral",
+      "full probability distribution retained; top-1 is not treated as ground truth",
+      "scenario-level ESConv self-report labels are stored separately"
+    ],
+    "shared_input_hash": "eca22260d6e2151b202948614b8967ae7525be79876c57f4c363b86eaed2e31f",
+    "shared_history_hash": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "condition_a_input_hash": "eca22260d6e2151b202948614b8967ae7525be79876c57f4c363b86eaed2e31f",
+    "condition_b_input_hash": "eca22260d6e2151b202948614b8967ae7525be79876c57f4c363b86eaed2e31f",
+    "ab_input_identical": true,
+    "feedback": null,
+    "state_snapshot": {
+      "affect": {
+        "dominant_emotion": "joy",
+        "distribution": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.21480314960629923,
+          "joy": 0.2878740157480315,
+          "sadness": 0.17811023622047245,
+          "surprise": 0.03464566929133858,
+          "neutral": 0.2845669291338583
+        },
+        "valence": -0.02692913385826772,
+        "arousal": 0.5111811023622048,
+        "dominance": null
+      },
+      "uncertainty": {
+        "predictive_entropy": 0.7555776752569748,
+        "top_two_margin": 0.003307086614173227,
+        "signal_quality": 0.8466666666666667,
+        "data_coverage": 1.0,
+        "missingness": 0.0,
+        "ensemble_variance": 0.0,
+        "temporal_instability": 0.0,
+        "cross_modal_disagreement": 0.5111848290189595,
+        "reasons": [
+          "predictive entropy=0.756",
+          "top-two margin=0.003",
+          "signal quality=0.847",
+          "data coverage=1.000",
+          "cross-modal disagreement is experimental pending affect-specific calibration"
+        ]
+      },
+      "context": {
+        "privacy": "private",
+        "time_pressure": "low",
+        "interaction_stage": "supporting",
+        "receptive": true,
+        "user_initiated": true,
+        "safety_allows_intervention": true,
+        "user_need": "GUIDANCE",
+        "history": {
+          "previous_mode": null,
+          "previous_action": null,
+          "previous_effect": "unknown",
+          "repeat_count": 0,
+          "rejected_actions": [],
+          "preferred_need": null,
+          "corrected_emotion": null,
+          "emotion_trend": "unknown"
+        }
+      }
+    }
+  },
+  {
+    "scenario_id": "case_2_conflict",
+    "round_id": "round_2_controlled_feedback",
+    "round_type": "controlled_feedback",
+    "input_source": "synthetic",
+    "fusion_call_count": 1,
+    "raw_perception_records": [
+      {
+        "modality": "visual",
+        "source": "dataset",
+        "model_name": "synthetic_visual_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774120.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "joy": 0.22,
+          "sadness": 0.13,
+          "surprise": 0.0,
+          "neutral": 0.65
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "joy": 0.22,
+          "sadness": 0.13,
+          "surprise": 0.0,
+          "neutral": 0.65
+        },
+        "signal_quality": 0.85,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "audio",
+        "source": "dataset",
+        "model_name": "synthetic_audio_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774120.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.28,
+          "joy": 0.0,
+          "sadness": 0.62,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.28,
+          "joy": 0.0,
+          "sadness": 0.62,
+          "surprise": 0.0,
+          "neutral": 0.1
+        },
+        "signal_quality": 0.86,
+        "available": true,
+        "missing_reason": null,
+        "transcript": null,
+        "correlation_id": null,
+        "latency_ms": 0.0
+      },
+      {
+        "modality": "text",
+        "source": "dataset",
+        "model_name": "synthetic_text_record",
+        "model_version": "pilot-v0.1",
+        "timestamp": 1764774120.0,
+        "raw_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.12,
+          "joy": 0.0,
+          "sadness": 0.76,
+          "surprise": 0.0,
+          "neutral": 0.12
+        },
+        "mapped_scores": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.12,
+          "joy": 0.0,
+          "sadness": 0.76,
+          "surprise": 0.0,
+          "neutral": 0.12
+        },
+        "signal_quality": 0.85,
+        "available": true,
+        "missing_reason": null,
+        "transcript": "我现在先不想听具体建议，就是心里有点憋闷，你听我说说就好。",
+        "correlation_id": null,
+        "latency_ms": 0.0
+      }
+    ],
+    "fusion_notes": [
+      "turn-level label space: Ekman six emotions plus Neutral",
+      "full probability distribution retained; top-1 is not treated as ground truth",
+      "scenario-level ESConv self-report labels are stored separately"
+    ],
+    "shared_input_hash": "e9a5673bf8fc2b3194fa8ed4b62d1c9f728b46045b6f12195a66992b2d4f4a24",
+    "shared_history_hash": "f48178c2164814dc4a9e9863e27e9c7495f6eb81d55e47e4f2f31d04fdd2e437",
+    "condition_a_input_hash": "e9a5673bf8fc2b3194fa8ed4b62d1c9f728b46045b6f12195a66992b2d4f4a24",
+    "condition_b_input_hash": "e9a5673bf8fc2b3194fa8ed4b62d1c9f728b46045b6f12195a66992b2d4f4a24",
+    "ab_input_identical": true,
+    "feedback": {
+      "type": "controlled_feedback",
+      "description": "用户明确拒绝直接建议，补充当前更希望被倾听（LISTEN）。A、B 两组共享完全相同的预设上一轮动作与反馈输入，经由 update_history 生成共享的反馈后历史快照。",
+      "preset_previous_decision": {
+        "mode": "DIRECT",
+        "intensity": "medium",
+        "support_action": "Providing Suggestions",
+        "epistemic_style": "certain",
+        "reasons": [
+          "shared_preset_previous_action_for_controlled_feedback"
+        ],
+        "policy_name": "shared_preset",
+        "policy_version": "pilot-v0.1",
+        "calibration_status": "CONTROLLED_FEEDBACK_PRESET"
+      },
+      "user_feedback_utterance": "我现在先不想听具体建议，就是心里有点憋闷，你听我说说就好。",
+      "feedback_need": "LISTEN",
+      "feedback_effect": "unchanged",
+      "feedback_accepted": false,
+      "corrected_emotion": null,
+      "history_before_hash": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+      "history_after": {
+        "previous_mode": "DIRECT",
+        "previous_action": "Providing Suggestions",
+        "previous_effect": "unchanged",
+        "repeat_count": 1,
+        "rejected_actions": [
+          "Providing Suggestions"
+        ],
+        "preferred_need": "LISTEN",
+        "corrected_emotion": null,
+        "emotion_trend": "stable"
+      },
+      "history_after_hash": "f48178c2164814dc4a9e9863e27e9c7495f6eb81d55e47e4f2f31d04fdd2e437"
+    },
+    "state_snapshot": {
+      "affect": {
+        "dominant_emotion": "sadness",
+        "distribution": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.13390625,
+          "joy": 0.073046875,
+          "sadness": 0.5037890625,
+          "surprise": 0.0,
+          "neutral": 0.2892578125
+        },
+        "valence": -0.33757031249999997,
+        "arousal": 0.417015625,
+        "dominance": null
+      },
+      "uncertainty": {
+        "predictive_entropy": 0.5984731640696588,
+        "top_two_margin": 0.21453125,
+        "signal_quality": 0.8533333333333334,
+        "data_coverage": 1.0,
+        "missingness": 0.0,
+        "ensemble_variance": 0.0,
+        "temporal_instability": 0.33036970964566925,
+        "cross_modal_disagreement": 0.30811040599686995,
+        "reasons": [
+          "predictive entropy=0.598",
+          "top-two margin=0.215",
+          "signal quality=0.853",
+          "data coverage=1.000",
+          "cross-modal disagreement is experimental pending affect-specific calibration"
+        ]
+      },
+      "context": {
+        "privacy": "private",
+        "time_pressure": "low",
+        "interaction_stage": "supporting",
+        "receptive": true,
+        "user_initiated": true,
+        "safety_allows_intervention": true,
+        "user_need": "LISTEN",
+        "history": {
+          "previous_mode": "DIRECT",
+          "previous_action": "Providing Suggestions",
+          "previous_effect": "unchanged",
+          "repeat_count": 1,
+          "rejected_actions": [
+            "Providing Suggestions"
+          ],
+          "preferred_need": "LISTEN",
+          "corrected_emotion": null,
+          "emotion_trend": "stable"
+        }
+      }
+    }
+  }
+]

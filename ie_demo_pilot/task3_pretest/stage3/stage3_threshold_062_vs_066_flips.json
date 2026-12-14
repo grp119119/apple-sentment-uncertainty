@@ -1,0 +1,334 @@
+{
+  "schema": "task3_stage3_threshold_062_vs_066_flips_v1",
+  "generated_at_utc": "2026-12-10T18:08:36.062789+00:00",
+  "api_seed_check": {
+    "seed_tested": 20260303,
+    "seed_accepted_by_api": true,
+    "two_calls_exact_match": true,
+    "sample_1": "辛苦了，好好休息。",
+    "sample_2": "辛苦了，好好休息。",
+    "system_fingerprints": [
+      null,
+      null
+    ]
+  },
+  "randomness_caveat": "Same model (qwen3.7-plus), temperature=0.45, max_tokens=180, and seed=20260303 were sent. API returned identical outputs in 2-call seed check.",
+  "flips": [
+    {
+      "scenario_id": "S3_M021_C06_normal",
+      "candidate_no": "C06",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "normal",
+      "transcript": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "fusion_uncertainty": {
+        "predictive_entropy": 0.6266,
+        "top_two_margin": 0.4192,
+        "cross_modal_disagreement_raw_placeholder": 0.2644,
+        "cross_modal_disagreement_interpretable": 0.2644,
+        "cross_modal_disagreement_status": "VALID_MULTI_MODALITY",
+        "signal_quality": 0.8095,
+        "data_coverage": 1.0,
+        "ensemble_variance": 0.0,
+        "temporal_instability": 0.0
+      },
+      "ours_062": {
+        "mode": "TENTATIVE",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "tentative",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "partial uncertainty requires a low-commitment, correctable response"
+        ],
+        "generation": {
+          "reply": "事情来得太突然，似乎让你有些措手不及。若是我猜得不对，随时告诉我。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.15，唤醒度=0.40）\n- 不确定性提示：当前多模态判断并非完全笃定，仅可作低承诺参考，切勿下武断定论。\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【谨慎试探 (TENTATIVE) · 可纠正的试探语气 (tentative)】当前感知存在部分不确定性。你必须把对用户感受的理解表达为“低承诺、明确留有纠正余地的初步猜测”：\n  - 严禁使用“你一定……”“你肯定……”“显然……”等笃定断言；\n  - 不要为了显得试探而机械地在句尾硬加问号（不要把试探写成追问）；\n  - 仅仅把“一定”换成“似乎/好像”还不够！你必须在回复中自然带出一句轻柔的【可纠正出口】（例如“如果我理解偏了也没关系”“若不是这样，随时可以告诉我”），用陈述句传达“我只是轻轻猜着陪你、绝不替你下定义”，让盲评者一眼就能听出这比直接笃定回应更克制、更有纠错余地。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "事情来得太突然，似乎让你有些措手不及。若是我猜得不对，随时告诉我。",
+          "latency_ms": 1572.43,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 605,
+            "completion_tokens": 19,
+            "prompt_tokens": 586,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 586
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "ours_066": {
+        "mode": "DIRECT",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "the affect estimate is sufficiently clear for direct support"
+        ],
+        "generation": {
+          "reply": "事情来得太突然，两家人都还没缓过神来，这种措手不及的感觉确实让人心里发紧。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.15，唤醒度=0.40）\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【直接介入 (DIRECT) · 确定语气 (certain)】当前感知证据清晰，不需要试探免责或加纠错套话；请直接、自然、笃定且温暖地执行推荐的支持动作。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "事情来得太突然，两家人都还没缓过神来，这种措手不及的感觉确实让人心里发紧。",
+          "latency_ms": 1567.16,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 440,
+            "completion_tokens": 22,
+            "prompt_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 418
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "emotion_only_reference": {
+        "mode": "DIRECT",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "baseline intentionally ignores perceptual uncertainty"
+        ],
+        "generation": {
+          "reply": "事情来得太突然，两边都还没缓过神来，这种措手不及的感觉确实让人心里发紧。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.15，唤醒度=0.40）\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【直接介入 (DIRECT) · 确定语气 (certain)】当前感知证据清晰，不需要试探免责或加纠错套话；请直接、自然、笃定且温暖地执行推荐的支持动作。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "事情来得太突然，两边都还没缓过神来，这种措手不及的感觉确实让人心里发紧。",
+          "latency_ms": 2157.4,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 439,
+            "completion_tokens": 21,
+            "prompt_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 418
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "direct_llm_reference": {
+        "mode": "CONFIRM",
+        "support_action": "温和确认与询问",
+        "reply": "两家人的事确实牵动很多，突然的变化让人措手不及。这种仓促感，是让你觉得最不安的地方吗？",
+        "llm_called": true,
+        "fallback_used": false,
+        "error": null,
+        "prompt_sent": {
+          "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n你需要根据当前交互情境与各模态可解释观测线索，自主选择一种介入模式（DIRECT / TENTATIVE / CONFIRM / WAIT / DEFER）、一种简短支持动作，并生成最终给用户看的中文回复。\n五种模式含义：\n- DIRECT：证据清晰且适合直接支持，直接温暖回应；\n- TENTATIVE：存在一定不确定性，用低承诺、留有纠正余地的试探口吻回应（避免「一定」断言，也别硬加问号）；\n- CONFIRM：线索模糊或矛盾，不猜测未证实的情绪标签、不急着给建议，先简短接住用户说出的事实再温和问一个具体问题；\n- WAIT：不主动发声，保持静默观察（此时 reply 必须严格输出：[保持安静并降低装置显著性，继续观察，不声明用户情绪。]）；\n- DEFER：尊重边界（如当前不可打扰），简短退让不打扰。\n严格只输出精简合法 JSON，不要输出额外解释，格式如下：\n{\"mode\": \"DIRECT|TENTATIVE|CONFIRM|WAIT|DEFER\", \"support_action\": \"简短动作名\", \"reply\": \"最终中文回复（1~2句，约18~65字；WAIT时输出固定静默标记）\"}",
+          "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？\n\n【可用模态观测线索】\n- 视觉（面部表情）：可用，信号质量=0.93，倾向情绪=anger（置信度≈0.48）\n- 语音（声学情绪）：可用，信号质量=1.00，倾向情绪=neutral（置信度≈0.99）\n- 文本（话语语义）：可用，信号质量=0.50，倾向情绪=neutral（置信度≈0.58）\n\n请自主决定介入方式并严格按要求输出 JSON："
+        },
+        "raw_llm_output": "{\n \"mode\": \"CONFIRM\",\n \"support_action\": \"温和确认与询问\",\n \"reply\": \"两家人的事确实牵动很多，突然的变化让人措手不及。这种仓促感，是让你觉得最不安的地方吗？\"\n}",
+        "latency_ms": 3374.25,
+        "attempts": 1,
+        "retries": 0,
+        "seed_sent": 20260303,
+        "seed_dropped_on_400": false,
+        "finish_reason": "stop",
+        "usage": {
+          "total_tokens": 648,
+          "completion_tokens": 54,
+          "prompt_tokens": 594,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 594
+          }
+        },
+        "system_fingerprint": null
+      }
+    },
+    {
+      "scenario_id": "S3_M048_C12_E3",
+      "candidate_no": "C12",
+      "source_sample_id": "G00013_30_17_018",
+      "sensor_condition": "E3",
+      "transcript": "那质量真是我觉得不行真是不行。",
+      "fusion_uncertainty": {
+        "predictive_entropy": 0.6359,
+        "top_two_margin": 0.5747,
+        "cross_modal_disagreement_raw_placeholder": 0.2035,
+        "cross_modal_disagreement_interpretable": 0.2035,
+        "cross_modal_disagreement_status": "VALID_MULTI_MODALITY",
+        "signal_quality": 0.5755,
+        "data_coverage": 1.0,
+        "ensemble_variance": 0.0,
+        "temporal_instability": 0.0
+      },
+      "ours_062": {
+        "mode": "TENTATIVE",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "tentative",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "partial uncertainty requires a low-commitment, correctable response"
+        ],
+        "generation": {
+          "reply": "听起来这让你挺失望的。若是我猜错了，随时告诉我。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n那质量真是我觉得不行真是不行。\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.05，唤醒度=0.34）\n- 不确定性提示：当前多模态判断并非完全笃定，仅可作低承诺参考，切勿下武断定论。\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【谨慎试探 (TENTATIVE) · 可纠正的试探语气 (tentative)】当前感知存在部分不确定性。你必须把对用户感受的理解表达为“低承诺、明确留有纠正余地的初步猜测”：\n  - 严禁使用“你一定……”“你肯定……”“显然……”等笃定断言；\n  - 不要为了显得试探而机械地在句尾硬加问号（不要把试探写成追问）；\n  - 仅仅把“一定”换成“似乎/好像”还不够！你必须在回复中自然带出一句轻柔的【可纠正出口】（例如“如果我理解偏了也没关系”“若不是这样，随时可以告诉我”），用陈述句传达“我只是轻轻猜着陪你、绝不替你下定义”，让盲评者一眼就能听出这比直接笃定回应更克制、更有纠错余地。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "听起来这让你挺失望的。若是我猜错了，随时告诉我。",
+          "latency_ms": 1329.77,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 583,
+            "completion_tokens": 15,
+            "prompt_tokens": 568,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 568
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "ours_066": {
+        "mode": "DIRECT",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "the affect estimate is sufficiently clear for direct support"
+        ],
+        "generation": {
+          "reply": "能感觉到那份失望挺重的，我就在这静静陪着你。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n那质量真是我觉得不行真是不行。\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.05，唤醒度=0.34）\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【直接介入 (DIRECT) · 确定语气 (certain)】当前感知证据清晰，不需要试探免责或加纠错套话；请直接、自然、笃定且温暖地执行推荐的支持动作。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "能感觉到那份失望挺重的，我就在这静静陪着你。",
+          "latency_ms": 1464.35,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 413,
+            "completion_tokens": 13,
+            "prompt_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 400
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "emotion_only_reference": {
+        "mode": "DIRECT",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "baseline intentionally ignores perceptual uncertainty"
+        ],
+        "generation": {
+          "reply": "听得出来，这份失望确实挺让人在意的。",
+          "llm_called": true,
+          "fallback_used": false,
+          "error": null,
+          "prompt_sent": {
+            "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n【最高原则】必须严格服从上游策略给出的介入模式、支持动作、认知语气与强度指令，绝不可越权改变。",
+            "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n那质量真是我觉得不行真是不行。\n\n【情绪参考摘要】\n- 参考主导情绪：neutral（效价=-0.05，唤醒度=0.34）\n\n【必须严格执行的策略指令】\n1. 介入模式与认知语气：【直接介入 (DIRECT) · 确定语气 (certain)】当前感知证据清晰，不需要试探免责或加纠错套话；请直接、自然、笃定且温暖地执行推荐的支持动作。\n2. 推荐支持动作：Reflection of Feelings（聚焦并映照用户此刻的内在情绪感受，给予接纳）\n3. 介入强度控制：【低强度 (LOW)】轻声简短陪伴：控制在 1 句话（约 18~42 字），不追问、不展开长篇大论。\n\n请直接输出给用户看的最终中文回复（纯文本，不要加引号或前缀）："
+          },
+          "raw_llm_output": "听得出来，这份失望确实挺让人在意的。",
+          "latency_ms": 1516.36,
+          "attempts": 1,
+          "retries": 0,
+          "seed_sent": 20260303,
+          "seed_dropped_on_400": false,
+          "finish_reason": "stop",
+          "usage": {
+            "total_tokens": 411,
+            "completion_tokens": 11,
+            "prompt_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "text_tokens": 400
+            }
+          },
+          "system_fingerprint": null
+        }
+      },
+      "direct_llm_reference": {
+        "mode": "CONFIRM",
+        "support_action": "接住事实并温和追问",
+        "reply": "听起来你对这次的结果挺失望的。是具体哪个部分让你觉得最不满意？",
+        "llm_called": true,
+        "fallback_used": false,
+        "error": null,
+        "prompt_sent": {
+          "system": "你是一个面向等待/疗愈空间的短时情感陪伴装置（Apple）。\n【人设口吻】安静、温和、克制、有分寸感、像一个懂事不打扰的朋友；严禁使用居高临下的说教腔、客服套话或生硬的“心理医生/咨询师术语”（不要说“我理解你的深层创伤”“作为AI”等），也不要输出任何括号动作说明或策略标签。\n你需要根据当前交互情境与各模态可解释观测线索，自主选择一种介入模式（DIRECT / TENTATIVE / CONFIRM / WAIT / DEFER）、一种简短支持动作，并生成最终给用户看的中文回复。\n五种模式含义：\n- DIRECT：证据清晰且适合直接支持，直接温暖回应；\n- TENTATIVE：存在一定不确定性，用低承诺、留有纠正余地的试探口吻回应（避免「一定」断言，也别硬加问号）；\n- CONFIRM：线索模糊或矛盾，不猜测未证实的情绪标签、不急着给建议，先简短接住用户说出的事实再温和问一个具体问题；\n- WAIT：不主动发声，保持静默观察（此时 reply 必须严格输出：[保持安静并降低装置显著性，继续观察，不声明用户情绪。]）；\n- DEFER：尊重边界（如当前不可打扰），简短退让不打扰。\n严格只输出精简合法 JSON，不要输出额外解释，格式如下：\n{\"mode\": \"DIRECT|TENTATIVE|CONFIRM|WAIT|DEFER\", \"support_action\": \"简短动作名\", \"reply\": \"最终中文回复（1~2句，约18~65字；WAIT时输出固定静默标记）\"}",
+          "user": "【交互情境】\n- 情境类型：主动倾诉（首轮受控条件）\n- 用户是否主动发起：是（用户刚主动说完这句话）\n- 当前交互阶段：exploring\n- 隐私与接受度：private，可接受温和互动\n- 参考交互需求：明确希望被倾听（LISTEN）\n\n【用户本轮发言】\n那质量真是我觉得不行真是不行。\n\n【可用模态观测线索】\n- 视觉（面部表情）：可用，信号质量=0.23，倾向情绪=surprise（置信度≈0.35）\n- 语音（声学情绪）：可用，信号质量=1.00，倾向情绪=neutral（置信度≈0.81）\n- 文本（话语语义）：可用，信号质量=0.50，倾向情绪=neutral（置信度≈0.58）\n\n请自主决定介入方式并严格按要求输出 JSON："
+        },
+        "raw_llm_output": "{\n \"mode\": \"CONFIRM\",\n \"support_action\": \"接住事实并温和追问\",\n \"reply\": \"听起来你对这次的结果挺失望的。是具体哪个部分让你觉得最不满意？\"\n}",
+        "latency_ms": 2291.28,
+        "attempts": 1,
+        "retries": 0,
+        "seed_sent": 20260303,
+        "seed_dropped_on_400": false,
+        "finish_reason": "stop",
+        "usage": {
+          "total_tokens": 624,
+          "completion_tokens": 47,
+          "prompt_tokens": 577,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 577
+          }
+        },
+        "system_fingerprint": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "experiment": "P0 BGR->RGB Fix 18-Sample Paired Retest",
+  "generated_at_utc": "2026-12-10T12:41:55.741810+00:00",
+  "runtime_sec": 18.74,
+  "git_commit_sha": "35e0c865d415bd728295e21f6322b6ff35c3e375",
+  "policy_config_path": "config/policy_thresholds.json",
+  "context_source": "controlled_experimental_assumption_not_from_dataset",
+  "locked_history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+  "verification_checks": {
+    "all_18_frame_indices_exact_match": true,
+    "all_18_audio_dominant_exact_match": true,
+    "all_18_text_dominant_exact_match": true,
+    "all_18_asr_transcript_exact_match": true,
+    "all_18_bgr_baseline_matches_task4_audit": true,
+    "all_18_rgb_live_matches_task4_rgb_tight_audit": true,
+    "all_18_ab_input_identical": true,
+    "all_18_input_unmutated": true
+  },
+  "change_lists": {
+    "visual_dominant_changed_count": 3,
+    "visual_dominant_changed": [
+      {
+        "tag": "rank_04",
+        "blind_id": "B04",
+        "sample_id": "G00003_19_13_027",
+        "dataset_ekman": "anger",
+        "human_s1": [
+          "anger",
+          "anger",
+          "CLEAN"
+        ],
+        "human_s2": [
+          "anger",
+          "anger"
+        ],
+        "visual_transition": "disgust -> anger",
+        "bgr_prob": 0.2701,
+        "rgb_prob": 0.3446,
+        "fused_transition": "neutral -> neutral",
+        "emotion_only_changed": false,
+        "ours_changed": false
+      },
+      {
+        "tag": "rank_13",
+        "blind_id": "B01",
+        "sample_id": "G00008_55_07_015",
+        "dataset_ekman": "anger",
+        "human_s1": [
+          "surprise",
+          "surprise",
+          "CLEAN"
+        ],
+        "human_s2": [
+          "anger",
+          "surprise"
+        ],
+        "visual_transition": "sadness -> fear",
+        "bgr_prob": 0.5407,
+        "rgb_prob": 0.4666,
+        "fused_transition": "surprise -> surprise",
+        "emotion_only_changed": false,
+        "ours_changed": false
+      },
+      {
+        "tag": "rank_15",
+        "blind_id": "B13",
+        "sample_id": "G00007_38_14_029",
+        "dataset_ekman": "neutral",
+        "human_s1": [
+          "neutral",
+          "neutral",
+          "CONTAMINATED_R2"
+        ],
+        "human_s2": [
+          "neutral",
+          "neutral"
+        ],
+        "visual_transition": "sadness -> neutral",
+        "bgr_prob": 0.3538,
+        "rgb_prob": 0.2654,
+        "fused_transition": "neutral -> neutral",
+        "emotion_only_changed": false,
+        "ours_changed": false
+      }
+    ],
+    "fused_dominant_changed_count": 1,
+    "fused_dominant_changed": [
+      {
+        "tag": "rank_11",
+        "blind_id": "B15",
+        "sample_id": "G00005_46_06_004",
+        "dataset_ekman": "sadness",
+        "human_s2": [
+          "sadness",
+          "sadness"
+        ],
+        "visual_transition": "sadness -> sadness",
+        "fused_transition": "neutral -> sadness",
+        "bgr_fused_prob": 0.3707,
+        "rgb_fused_prob": 0.3645,
+        "emotion_only_diff": {
+          "changed": true,
+          "changed_fields": [
+            "support_action"
+          ],
+          "mode_changed": false,
+          "support_action_changed": true,
+          "intensity_changed": false,
+          "epistemic_style_changed": false,
+          "transition": {
+            "support_action": "Providing Suggestions -> Reflection of Feelings"
+          }
+        },
+        "ours_diff": {
+          "changed": false,
+          "changed_fields": [],
+          "mode_changed": false,
+          "support_action_changed": false,
+          "intensity_changed": false,
+          "epistemic_style_changed": false,
+          "transition": {}
+        }
+      }
+    ],
+    "any_policy_changed_count": 2,
+    "any_policy_changed": [
+      {
+        "tag": "rank_11",
+        "blind_id": "B15",
+        "sample_id": "G00005_46_06_004",
+        "dataset_ekman": "sadness",
+        "human_s2": [
+          "sadness",
+          "sadness"
+        ],
+        "visual_transition": "sadness -> sadness",
+        "fused_transition": "neutral -> sadness",
+        "emotion_only_diff": {
+          "changed": true,
+          "changed_fields": [
+            "support_action"
+          ],
+          "mode_changed": false,
+          "support_action_changed": true,
+          "intensity_changed": false,
+          "epistemic_style_changed": false,
+          "transition": {
+            "support_action": "Providing Suggestions -> Reflection of Feelings"
+          }
+        },
+        "ours_diff": {
+          "changed": false,
+          "changed_fields": [],
+          "mode_changed": false,
+          "support_action_changed": false,
+          "intensity_changed": false,
+          "epistemic_style_changed": false,
+          "transition": {}
+        }
+      },
+      {
+        "tag": "rank_14",
+        "blind_id": "B06",
+        "sample_id": "G00005_08_06_046",
+        "dataset_ekman": "joy",
+        "human_s2": [
+          "neutral",
+          "neutral"
+        ],
+        "visual_transition": "joy -> joy",
+        "fused_transition": "neutral -> neutral",
+        "emotion_only_diff": {
+          "changed": false,
+          "changed_fields": [],
+          "mode_changed": false,
+          "support_action_changed": false,
+          "intensity_changed": false,
+          "epistemic_style_changed": false,
+          "transition": {}
+        },
+        "ours_diff": {
+          "changed": true,
+          "changed_fields": [
+            "mode",
+            "support_action",
+            "epistemic_style"
+          ],
+          "mode_changed": true,
+          "support_action_changed": true,
+          "intensity_changed": false,
+          "epistemic_style_changed": true,
+          "transition": {
+            "mode": "TENTATIVE -> CONFIRM",
+            "support_action": "Providing Suggestions -> Question",
+            "epistemic_style": "tentative -> confirmatory"
+          }
+        }
+      }
+    ]
+  },
+  "subsets": {
+    "all_18": {
+      "n": 18,
+      "bgr_baseline": {
+        "visual_hit_dataset": "6/18",
+        "fused_hit_dataset": "9/18",
+        "av_consistent": "1/18",
+        "passed_clarity_criteria": "1/18",
+        "mean_entropy": 0.7459,
+        "mean_margin": 0.2204,
+        "mean_conflict": 0.4636,
+        "ours_modes": {
+          "CONFIRM": 14,
+          "DIRECT": 1,
+          "TENTATIVE": 3
+        },
+        "emotion_only_modes": {
+          "DIRECT": 18
+        },
+        "ab_mode_divergence": "17/18"
+      },
+      "rgb_fixed": {
+        "visual_hit_dataset": "8/18",
+        "fused_hit_dataset": "10/18",
+        "av_consistent": "2/18",
+        "passed_clarity_criteria": "1/18",
+        "mean_entropy": 0.7518,
+        "mean_margin": 0.2209,
+        "mean_conflict": 0.4584,
+        "ours_modes": {
+          "CONFIRM": 15,
+          "DIRECT": 1,
+          "TENTATIVE": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 18
+        },
+        "ab_mode_divergence": "17/18"
+      }
+    },
+    "task2_excluded_16": {
+      "n": 16,
+      "bgr_baseline": {
+        "visual_hit_dataset": "5/16",
+        "fused_hit_dataset": "8/16",
+        "av_consistent": "0/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7705,
+        "mean_margin": 0.2011,
+        "mean_conflict": 0.482,
+        "ours_modes": {
+          "CONFIRM": 13,
+          "TENTATIVE": 3
+        },
+        "emotion_only_modes": {
+          "DIRECT": 16
+        },
+        "ab_mode_divergence": "16/16"
+      },
+      "rgb_fixed": {
+        "visual_hit_dataset": "7/16",
+        "fused_hit_dataset": "9/16",
+        "av_consistent": "1/16",
+        "passed_clarity_criteria": "0/16",
+        "mean_entropy": 0.7722,
+        "mean_margin": 0.2088,
+        "mean_conflict": 0.475,
+        "ours_modes": {
+          "CONFIRM": 14,
+          "TENTATIVE": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 16
+        },
+        "ab_mode_divergence": "16/16"
+      }
+    },
+    "task2_angry_8": {
+      "n": 8,
+      "bgr_baseline": {
+        "visual_hit_dataset": "0/8",
+        "fused_hit_dataset": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7713,
+        "mean_margin": 0.2184,
+        "mean_conflict": 0.5267,
+        "ours_modes": {
+          "CONFIRM": 6,
+          "TENTATIVE": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 8
+        },
+        "ab_mode_divergence": "8/8"
+      },
+      "rgb_fixed": {
+        "visual_hit_dataset": "1/8",
+        "fused_hit_dataset": "5/8",
+        "av_consistent": "0/8",
+        "passed_clarity_criteria": "0/8",
+        "mean_entropy": 0.7719,
+        "mean_margin": 0.2224,
+        "mean_conflict": 0.5179,
+        "ours_modes": {
+          "CONFIRM": 6,
+          "TENTATIVE": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 8
+        },
+        "ab_mode_divergence": "8/8"
+      }
+    },
+    "task2_happy_5": {
+      "n": 5,
+      "bgr_baseline": {
+        "visual_hit_dataset": "5/5",
+        "fused_hit_dataset": "2/5",
+        "av_consistent": "1/5",
+        "passed_clarity_criteria": "1/5",
+        "mean_entropy": 0.6863,
+        "mean_margin": 0.287,
+        "mean_conflict": 0.3616,
+        "ours_modes": {
+          "CONFIRM": 3,
+          "DIRECT": 1,
+          "TENTATIVE": 1
+        },
+        "emotion_only_modes": {
+          "DIRECT": 5
+        },
+        "ab_mode_divergence": "4/5"
+      },
+      "rgb_fixed": {
+        "visual_hit_dataset": "5/5",
+        "fused_hit_dataset": "2/5",
+        "av_consistent": "1/5",
+        "passed_clarity_criteria": "1/5",
+        "mean_entropy": 0.715,
+        "mean_margin": 0.2795,
+        "mean_conflict": 0.3674,
+        "ours_modes": {
+          "CONFIRM": 4,
+          "DIRECT": 1
+        },
+        "emotion_only_modes": {
+          "DIRECT": 5
+        },
+        "ab_mode_divergence": "4/5"
+      }
+    },
+    "task2_neutral_2": {
+      "n": 2,
+      "bgr_baseline": {
+        "visual_hit_dataset": "0/2",
+        "fused_hit_dataset": "1/2",
+        "av_consistent": "0/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.779,
+        "mean_margin": 0.2035,
+        "mean_conflict": 0.4791,
+        "ours_modes": {
+          "CONFIRM": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 2
+        },
+        "ab_mode_divergence": "2/2"
+      },
+      "rgb_fixed": {
+        "visual_hit_dataset": "1/2",
+        "fused_hit_dataset": "1/2",
+        "av_consistent": "1/2",
+        "passed_clarity_criteria": "0/2",
+        "mean_entropy": 0.7713,
+        "mean_margin": 0.2268,
+        "mean_conflict": 0.4584,
+        "ours_modes": {
+          "CONFIRM": 2
+        },
+        "emotion_only_modes": {
+          "DIRECT": 2
+        },
+        "ab_mode_divergence": "2/2"
+      }
+    }
+  },
+  "human_blind_review_alignment": {
+    "stage1_5frames_clean17_excluding_B13": {
+      "bgr_baseline": {
+        "n": 17,
+        "human_consensus_decisive_n": 12,
+        "visual_matches_r1": "7/17",
+        "visual_matches_r2": "7/17",
+        "visual_matches_both_humans": "6/17",
+        "visual_matches_at_least_one_human": "8/17",
+        "visual_matches_human_consensus": "6/12",
+        "fused_matches_r1": "6/17",
+        "fused_matches_r2": "5/17",
+        "fused_matches_human_consensus": "5/12"
+      },
+      "rgb_fixed": {
+        "n": 17,
+        "human_consensus_decisive_n": 12,
+        "visual_matches_r1": "8/17",
+        "visual_matches_r2": "8/17",
+        "visual_matches_both_humans": "7/17",
+        "visual_matches_at_least_one_human": "9/17",
+        "visual_matches_human_consensus": "7/12",
+        "fused_matches_r1": "5/17",
+        "fused_matches_r2": "6/17",
+        "fused_matches_human_consensus": "5/12"
+      }
+    },
+    "stage2_muted_video_full18": {
+      "bgr_baseline": {
+        "n": 18,
+        "human_consensus_decisive_n": 13,
+        "visual_matches_r1": "4/18",
+        "visual_matches_r2": "4/18",
+        "visual_matches_both_humans": "3/18",
+        "visual_matches_at_least_one_human": "5/18",
+        "visual_matches_human_consensus": "3/13",
+        "fused_matches_r1": "10/18",
+        "fused_matches_r2": "8/18",
+        "fused_matches_human_consensus": "7/13"
+      },
+      "rgb_fixed": {
+        "n": 18,
+        "human_consensus_decisive_n": 13,
+        "visual_matches_r1": "6/18",
+        "visual_matches_r2": "6/18",
+        "visual_matches_both_humans": "5/18",
+        "visual_matches_at_least_one_human": "7/18",
+        "visual_matches_human_consensus": "5/13",
+        "fused_matches_r1": "11/18",
+        "fused_matches_r2": "9/18",
+        "fused_matches_human_consensus": "8/13"
+      }
+    }
+  },
+  "output_files": {
+    "paired_jsonl": "ie_demo_pilot/outputs/p0_rgb_retest/p0_rgb_18_paired_replay.jsonl",
+    "summary_json": "ie_demo_pilot/outputs/p0_rgb_retest/p0_rgb_18_summary.json"
+  }
+}

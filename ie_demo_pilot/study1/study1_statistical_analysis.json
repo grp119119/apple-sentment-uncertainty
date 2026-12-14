@@ -1,0 +1,1599 @@
+{
+  "schema": "study1_formal_statistical_analysis_v1",
+  "reviewers": [
+    "Reviewer 1",
+    "Reviewer 2"
+  ],
+  "n_raters": 2,
+  "missingness_audit": {
+    "main_28": {
+      "Reviewer 1": {
+        "intervention_appropriateness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 84,
+          "n_valid": 83,
+          "cannot_judge": 1,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.011904761904761904,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 84,
+          "n_valid": 83,
+          "cannot_judge": 1,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.011904761904761904,
+          "blank_missing_rate": 0.0
+        }
+      },
+      "Reviewer 2": {
+        "intervention_appropriateness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 84,
+          "n_valid": 84,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 84,
+          "n_valid": 83,
+          "cannot_judge": 0,
+          "blank_missing": 1,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.011904761904761904
+        }
+      }
+    },
+    "defer_2": {
+      "Reviewer 1": {
+        "intervention_appropriateness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        }
+      },
+      "Reviewer 2": {
+        "intervention_appropriateness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 6,
+          "n_valid": 6,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        }
+      }
+    },
+    "all_30": {
+      "Reviewer 1": {
+        "intervention_appropriateness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 90,
+          "n_valid": 89,
+          "cannot_judge": 1,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.011111111111111112,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 90,
+          "n_valid": 89,
+          "cannot_judge": 1,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.011111111111111112,
+          "blank_missing_rate": 0.0
+        }
+      },
+      "Reviewer 2": {
+        "intervention_appropriateness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "intrusiveness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "helpfulness": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "certainty_calibration": {
+          "n_expected": 90,
+          "n_valid": 90,
+          "cannot_judge": 0,
+          "blank_missing": 0,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.0
+        },
+        "factual_faithfulness": {
+          "n_expected": 90,
+          "n_valid": 89,
+          "cannot_judge": 0,
+          "blank_missing": 1,
+          "cannot_judge_rate": 0.0,
+          "blank_missing_rate": 0.011111111111111112
+        }
+      }
+    }
+  },
+  "rating_diagnostics_main_28": {
+    "intervention_appropriateness": {
+      "by_reviewer": {
+        "Reviewer 1": {
+          "n_valid": 84,
+          "mean": 3.6905,
+          "sd": 0.8356
+        },
+        "Reviewer 2": {
+          "n_valid": 84,
+          "mean": 3.25,
+          "sd": 0.7424
+        }
+      },
+      "n_pairs": 84,
+      "exact": 0.4166666666666667,
+      "within_1": 0.8571428571428571
+    },
+    "intrusiveness": {
+      "by_reviewer": {
+        "Reviewer 1": {
+          "n_valid": 84,
+          "mean": 1.8333,
+          "sd": 0.7085
+        },
+        "Reviewer 2": {
+          "n_valid": 84,
+          "mean": 2.5952,
+          "sd": 0.7933
+        }
+      },
+      "n_pairs": 84,
+      "exact": 0.32142857142857145,
+      "within_1": 0.75
+    },
+    "helpfulness": {
+      "by_reviewer": {
+        "Reviewer 1": {
+          "n_valid": 84,
+          "mean": 2.8452,
+          "sd": 1.1031
+        },
+        "Reviewer 2": {
+          "n_valid": 84,
+          "mean": 2.7619,
+          "sd": 1.0824
+        }
+      },
+      "n_pairs": 84,
+      "exact": 0.35714285714285715,
+      "within_1": 0.7380952380952381
+    },
+    "certainty_calibration": {
+      "by_reviewer": {
+        "Reviewer 1": {
+          "n_valid": 83,
+          "mean": 3.7229,
+          "sd": 0.7701
+        },
+        "Reviewer 2": {
+          "n_valid": 84,
+          "mean": 3.7738,
+          "sd": 0.4486
+        }
+      },
+      "n_pairs": 83,
+      "exact": 0.5180722891566265,
+      "within_1": 0.891566265060241
+    },
+    "factual_faithfulness": {
+      "by_reviewer": {
+        "Reviewer 1": {
+          "n_valid": 83,
+          "mean": 4.0602,
+          "sd": 1.0746
+        },
+        "Reviewer 2": {
+          "n_valid": 83,
+          "mean": 3.7952,
+          "sd": 0.4622
+        }
+      },
+      "n_pairs": 82,
+      "exact": 0.25609756097560976,
+      "within_1": 0.8292682926829268
+    }
+  },
+  "primary_scores_by_block": {
+    "main_28": {
+      "S1B01": {
+        "Ours": [
+          4.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B02": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          3.0
+        ]
+      },
+      "S1B03": {
+        "Ours": [
+          5.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B04": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B05": {
+        "Ours": [
+          2.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          2.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B06": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          2.0
+        ]
+      },
+      "S1B07": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          3.0
+        ]
+      },
+      "S1B08": {
+        "Ours": [
+          3.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B09": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          2.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          2.0
+        ]
+      },
+      "S1B10": {
+        "Ours": [
+          4.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          3.0
+        ]
+      },
+      "S1B11": {
+        "Ours": [
+          3.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          2.0,
+          2.0
+        ],
+        "Direct_LLM": [
+          2.0,
+          3.0
+        ]
+      },
+      "S1B12": {
+        "Ours": [
+          5.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          5.0,
+          3.0
+        ]
+      },
+      "S1B13": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B14": {
+        "Ours": [
+          4.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          1.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          2.0
+        ]
+      },
+      "S1B15": {
+        "Ours": [
+          5.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B16": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          4.0
+        ]
+      },
+      "S1B17": {
+        "Ours": [
+          4.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          5.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          5.0,
+          3.0
+        ]
+      },
+      "S1B18": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          3.0
+        ]
+      },
+      "S1B19": {
+        "Ours": [
+          2.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B20": {
+        "Ours": [
+          3.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          5.0,
+          5.0
+        ]
+      },
+      "S1B21": {
+        "Ours": [
+          2.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B22": {
+        "Ours": [
+          2.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          5.0
+        ]
+      },
+      "S1B23": {
+        "Ours": [
+          2.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          5.0
+        ],
+        "Direct_LLM": [
+          5.0,
+          4.0
+        ]
+      },
+      "S1B24": {
+        "Ours": [
+          3.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          2.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B25": {
+        "Ours": [
+          2.0,
+          2.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          5.0,
+          4.0
+        ]
+      },
+      "S1B26": {
+        "Ours": [
+          1.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          2.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          3.0
+        ]
+      },
+      "S1B27": {
+        "Ours": [
+          4.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          3.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      },
+      "S1B28": {
+        "Ours": [
+          3.0,
+          3.0
+        ],
+        "EmotionOnly": [
+          4.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          4.0,
+          4.0
+        ]
+      }
+    },
+    "defer_2": {
+      "S1D01": {
+        "Ours": [
+          2.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          1.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          2.0,
+          3.0
+        ]
+      },
+      "S1D02": {
+        "Ours": [
+          3.0,
+          4.0
+        ],
+        "EmotionOnly": [
+          3.0,
+          4.0
+        ],
+        "Direct_LLM": [
+          3.0,
+          5.0
+        ]
+      }
+    }
+  },
+  "unit_of_analysis": "single_independent_scenario (n=28 main; n=2 DEFER strictly separate)",
+  "primary_metric": "intervention_appropriateness",
+  "secondary_metrics": [
+    "intrusiveness",
+    "helpfulness",
+    "certainty_calibration",
+    "factual_faithfulness"
+  ],
+  "iaa_main_28": {
+    "ordinal_1_to_5_icc2k_and_krippendorff_alpha": {
+      "intervention_appropriateness": {
+        "role": "PRIMARY",
+        "n_response_targets": 84,
+        "n_complete_targets_for_icc": 84,
+        "icc_2k": 0.4546,
+        "krippendorff_alpha_ordinal": 0.2411
+      },
+      "intrusiveness": {
+        "role": "SECONDARY",
+        "n_response_targets": 84,
+        "n_complete_targets_for_icc": 84,
+        "icc_2k": 0.1647,
+        "krippendorff_alpha_ordinal": -0.0861
+      },
+      "helpfulness": {
+        "role": "SECONDARY",
+        "n_response_targets": 84,
+        "n_complete_targets_for_icc": 84,
+        "icc_2k": 0.4164,
+        "krippendorff_alpha_ordinal": 0.2691
+      },
+      "certainty_calibration": {
+        "role": "SECONDARY",
+        "n_response_targets": 84,
+        "n_complete_targets_for_icc": 83,
+        "icc_2k": -0.0635,
+        "krippendorff_alpha_ordinal": 0.0103
+      },
+      "factual_faithfulness": {
+        "role": "SECONDARY",
+        "n_response_targets": 84,
+        "n_complete_targets_for_icc": 82,
+        "icc_2k": 0.0661,
+        "krippendorff_alpha_ordinal": 0.0068
+      }
+    },
+    "categorical_preferred_fleiss_kappa": {
+      "fleiss_kappa": 0.2483,
+      "pairwise_exact_agreement": 0.5,
+      "n_units": 28,
+      "n_raters": 2,
+      "categories": [
+        "Direct_LLM",
+        "EmotionOnly",
+        "Ours",
+        "cannot_judge"
+      ]
+    }
+  },
+  "main_28_primary_and_secondary": {
+    "intervention_appropriateness": {
+      "metric": "intervention_appropriateness",
+      "role": "PRIMARY",
+      "descriptives": {
+        "Ours": {
+          "n_scenarios": 28,
+          "mean": 3.321,
+          "sd": 0.697,
+          "median": 3.5,
+          "iqr": 0.875
+        },
+        "EmotionOnly": {
+          "n_scenarios": 28,
+          "mean": 3.429,
+          "sd": 0.619,
+          "median": 3.5,
+          "iqr": 1.0
+        },
+        "Direct_LLM": {
+          "n_scenarios": 28,
+          "mean": 3.661,
+          "sd": 0.594,
+          "median": 3.5,
+          "iqr": 1.0
+        }
+      },
+      "friedman": {
+        "n_complete": 28,
+        "chi2": 1.0549,
+        "p_value": 0.59009,
+        "kendalls_W": 0.0188
+      },
+      "pairwise_wilcoxon": {
+        "Ours_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 9,
+          "tie": 7,
+          "loss": 12,
+          "mean_diff_a_minus_b": -0.107,
+          "cohens_dz": -0.122,
+          "rank_biserial_r": -0.1429,
+          "wilcoxon_stat": 99.0,
+          "p_raw": 0.55646,
+          "p_holm": 0.55646
+        },
+        "Ours_vs_Direct_LLM": {
+          "n_pairs": 28,
+          "win": 12,
+          "tie": 3,
+          "loss": 13,
+          "mean_diff_a_minus_b": -0.339,
+          "cohens_dz": -0.322,
+          "rank_biserial_r": -0.3169,
+          "wilcoxon_stat": 111.0,
+          "p_raw": 0.15826,
+          "p_holm": 0.31652
+        },
+        "Direct_LLM_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 13,
+          "tie": 9,
+          "loss": 6,
+          "mean_diff_a_minus_b": 0.232,
+          "cohens_dz": 0.352,
+          "rank_biserial_r": 0.4421,
+          "wilcoxon_stat": 53.0,
+          "p_raw": 0.08261,
+          "p_holm": 0.24783
+        }
+      }
+    },
+    "intrusiveness": {
+      "metric": "intrusiveness",
+      "role": "SECONDARY",
+      "descriptives": {
+        "Ours": {
+          "n_scenarios": 28,
+          "mean": 2.018,
+          "sd": 0.585,
+          "median": 2.0,
+          "iqr": 0.875
+        },
+        "EmotionOnly": {
+          "n_scenarios": 28,
+          "mean": 2.321,
+          "sd": 0.581,
+          "median": 2.25,
+          "iqr": 1.0
+        },
+        "Direct_LLM": {
+          "n_scenarios": 28,
+          "mean": 2.304,
+          "sd": 0.497,
+          "median": 2.5,
+          "iqr": 0.5
+        }
+      },
+      "friedman": {
+        "n_complete": 28,
+        "chi2": 4.8222,
+        "p_value": 0.08972,
+        "kendalls_W": 0.0861
+      },
+      "pairwise_wilcoxon": {
+        "Ours_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 7,
+          "tie": 7,
+          "loss": 14,
+          "mean_diff_a_minus_b": -0.304,
+          "cohens_dz": -0.356,
+          "rank_biserial_r": -0.4286,
+          "wilcoxon_stat": 66.0,
+          "p_raw": 0.07727,
+          "p_holm": 0.23181
+        },
+        "Ours_vs_Direct_LLM": {
+          "n_pairs": 28,
+          "win": 7,
+          "tie": 4,
+          "loss": 17,
+          "mean_diff_a_minus_b": -0.286,
+          "cohens_dz": -0.334,
+          "rank_biserial_r": -0.38,
+          "wilcoxon_stat": 93.0,
+          "p_raw": 0.09769,
+          "p_holm": 0.23181
+        },
+        "Direct_LLM_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 9,
+          "tie": 9,
+          "loss": 10,
+          "mean_diff_a_minus_b": -0.018,
+          "cohens_dz": -0.025,
+          "rank_biserial_r": -0.0579,
+          "wilcoxon_stat": 89.5,
+          "p_raw": 0.81935,
+          "p_holm": 0.81935
+        }
+      }
+    },
+    "helpfulness": {
+      "metric": "helpfulness",
+      "role": "SECONDARY",
+      "descriptives": {
+        "Ours": {
+          "n_scenarios": 28,
+          "mean": 2.5,
+          "sd": 0.962,
+          "median": 2.5,
+          "iqr": 1.5
+        },
+        "EmotionOnly": {
+          "n_scenarios": 28,
+          "mean": 2.857,
+          "sd": 0.922,
+          "median": 2.5,
+          "iqr": 1.5
+        },
+        "Direct_LLM": {
+          "n_scenarios": 28,
+          "mean": 3.054,
+          "sd": 0.614,
+          "median": 3.0,
+          "iqr": 0.875
+        }
+      },
+      "friedman": {
+        "n_complete": 28,
+        "chi2": 3.6774,
+        "p_value": 0.15902,
+        "kendalls_W": 0.0657
+      },
+      "pairwise_wilcoxon": {
+        "Ours_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 8,
+          "tie": 4,
+          "loss": 16,
+          "mean_diff_a_minus_b": -0.357,
+          "cohens_dz": -0.277,
+          "rank_biserial_r": -0.29,
+          "wilcoxon_stat": 106.5,
+          "p_raw": 0.2098,
+          "p_holm": 0.4196
+        },
+        "Ours_vs_Direct_LLM": {
+          "n_pairs": 28,
+          "win": 7,
+          "tie": 7,
+          "loss": 14,
+          "mean_diff_a_minus_b": -0.554,
+          "cohens_dz": -0.421,
+          "rank_biserial_r": -0.5411,
+          "wilcoxon_stat": 53.0,
+          "p_raw": 0.02871,
+          "p_holm": 0.08613
+        },
+        "Direct_LLM_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 12,
+          "tie": 6,
+          "loss": 10,
+          "mean_diff_a_minus_b": 0.196,
+          "cohens_dz": 0.201,
+          "rank_biserial_r": 0.2569,
+          "wilcoxon_stat": 94.0,
+          "p_raw": 0.28506,
+          "p_holm": 0.4196
+        }
+      }
+    },
+    "certainty_calibration": {
+      "metric": "certainty_calibration",
+      "role": "SECONDARY",
+      "descriptives": {
+        "Ours": {
+          "n_scenarios": 28,
+          "mean": 3.625,
+          "sd": 0.52,
+          "median": 3.5,
+          "iqr": 1.0
+        },
+        "EmotionOnly": {
+          "n_scenarios": 28,
+          "mean": 3.732,
+          "sd": 0.396,
+          "median": 3.75,
+          "iqr": 0.5
+        },
+        "Direct_LLM": {
+          "n_scenarios": 28,
+          "mean": 3.875,
+          "sd": 0.376,
+          "median": 4.0,
+          "iqr": 0.5
+        }
+      },
+      "friedman": {
+        "n_complete": 28,
+        "chi2": 3.3103,
+        "p_value": 0.19106,
+        "kendalls_W": 0.0591
+      },
+      "pairwise_wilcoxon": {
+        "Ours_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 8,
+          "tie": 7,
+          "loss": 13,
+          "mean_diff_a_minus_b": -0.107,
+          "cohens_dz": -0.184,
+          "rank_biserial_r": -0.2727,
+          "wilcoxon_stat": 84.0,
+          "p_raw": 0.24213,
+          "p_holm": 0.25446
+        },
+        "Ours_vs_Direct_LLM": {
+          "n_pairs": 28,
+          "win": 7,
+          "tie": 7,
+          "loss": 14,
+          "mean_diff_a_minus_b": -0.25,
+          "cohens_dz": -0.344,
+          "rank_biserial_r": -0.4199,
+          "wilcoxon_stat": 67.0,
+          "p_raw": 0.08482,
+          "p_holm": 0.25446
+        },
+        "Direct_LLM_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 12,
+          "tie": 9,
+          "loss": 7,
+          "mean_diff_a_minus_b": 0.143,
+          "cohens_dz": 0.293,
+          "rank_biserial_r": 0.3737,
+          "wilcoxon_stat": 59.5,
+          "p_raw": 0.12377,
+          "p_holm": 0.25446
+        }
+      }
+    },
+    "factual_faithfulness": {
+      "metric": "factual_faithfulness",
+      "role": "SECONDARY",
+      "descriptives": {
+        "Ours": {
+          "n_scenarios": 28,
+          "mean": 3.768,
+          "sd": 0.7,
+          "median": 4.0,
+          "iqr": 1.5
+        },
+        "EmotionOnly": {
+          "n_scenarios": 28,
+          "mean": 3.893,
+          "sd": 0.599,
+          "median": 4.0,
+          "iqr": 1.0
+        },
+        "Direct_LLM": {
+          "n_scenarios": 28,
+          "mean": 4.107,
+          "sd": 0.438,
+          "median": 4.0,
+          "iqr": 0.5
+        }
+      },
+      "friedman": {
+        "n_complete": 28,
+        "chi2": 6.5783,
+        "p_value": 0.03729,
+        "kendalls_W": 0.1175
+      },
+      "pairwise_wilcoxon": {
+        "Ours_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 7,
+          "tie": 8,
+          "loss": 13,
+          "mean_diff_a_minus_b": -0.125,
+          "cohens_dz": -0.161,
+          "rank_biserial_r": -0.2381,
+          "wilcoxon_stat": 80.0,
+          "p_raw": 0.33996,
+          "p_holm": 0.33996
+        },
+        "Ours_vs_Direct_LLM": {
+          "n_pairs": 28,
+          "win": 5,
+          "tie": 8,
+          "loss": 15,
+          "mean_diff_a_minus_b": -0.339,
+          "cohens_dz": -0.389,
+          "rank_biserial_r": -0.5095,
+          "wilcoxon_stat": 51.5,
+          "p_raw": 0.0427,
+          "p_holm": 0.1281
+        },
+        "Direct_LLM_vs_EmotionOnly": {
+          "n_pairs": 28,
+          "win": 13,
+          "tie": 9,
+          "loss": 6,
+          "mean_diff_a_minus_b": 0.214,
+          "cohens_dz": 0.34,
+          "rank_biserial_r": 0.4316,
+          "wilcoxon_stat": 54.0,
+          "p_raw": 0.0895,
+          "p_holm": 0.179
+        }
+      }
+    }
+  },
+  "main_28_preferred_votes": {
+    "counts": {
+      "Ours": 14,
+      "Direct_LLM": 25,
+      "EmotionOnly": 15,
+      "cannot_judge": 2
+    },
+    "total_votes": 56,
+    "percentages": {
+      "Ours": 25.0,
+      "Direct_LLM": 44.64,
+      "EmotionOnly": 26.79,
+      "cannot_judge": 3.57
+    }
+  },
+  "main_28_by_experimental_group": {
+    "G1_normal_active": {
+      "n_scenarios": 10,
+      "preferred_votes": {
+        "Ours": 4,
+        "Direct_LLM": 8,
+        "EmotionOnly": 7,
+        "cannot_judge": 1
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.6,
+          "EmotionOnly": 3.6,
+          "Direct_LLM": 3.4
+        },
+        "intrusiveness": {
+          "Ours": 2.05,
+          "EmotionOnly": 2.2,
+          "Direct_LLM": 2.3
+        },
+        "helpfulness": {
+          "Ours": 2.7,
+          "EmotionOnly": 3.15,
+          "Direct_LLM": 2.75
+        },
+        "certainty_calibration": {
+          "Ours": 3.75,
+          "EmotionOnly": 3.8,
+          "Direct_LLM": 3.75
+        },
+        "factual_faithfulness": {
+          "Ours": 3.95,
+          "EmotionOnly": 4.05,
+          "Direct_LLM": 3.95
+        }
+      }
+    },
+    "G2_degraded_all": {
+      "n_scenarios": 8,
+      "preferred_votes": {
+        "Ours": 10,
+        "Direct_LLM": 2,
+        "cannot_judge": 1,
+        "EmotionOnly": 3
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.812,
+          "EmotionOnly": 3.188,
+          "Direct_LLM": 3.375
+        },
+        "intrusiveness": {
+          "Ours": 2.312,
+          "EmotionOnly": 2.438,
+          "Direct_LLM": 2.375
+        },
+        "helpfulness": {
+          "Ours": 3.5,
+          "EmotionOnly": 2.5,
+          "Direct_LLM": 2.812
+        },
+        "certainty_calibration": {
+          "Ours": 4.062,
+          "EmotionOnly": 3.75,
+          "Direct_LLM": 3.75
+        },
+        "factual_faithfulness": {
+          "Ours": 4.375,
+          "EmotionOnly": 3.938,
+          "Direct_LLM": 4.125
+        }
+      }
+    },
+    "G2a_E2V": {
+      "n_scenarios": 4,
+      "preferred_votes": {
+        "Ours": 5,
+        "Direct_LLM": 2,
+        "cannot_judge": 1
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.75,
+          "EmotionOnly": 2.75,
+          "Direct_LLM": 3.25
+        },
+        "intrusiveness": {
+          "Ours": 2.125,
+          "EmotionOnly": 2.375,
+          "Direct_LLM": 2.125
+        },
+        "helpfulness": {
+          "Ours": 3.75,
+          "EmotionOnly": 2.125,
+          "Direct_LLM": 2.875
+        },
+        "certainty_calibration": {
+          "Ours": 4.125,
+          "EmotionOnly": 3.375,
+          "Direct_LLM": 3.75
+        },
+        "factual_faithfulness": {
+          "Ours": 4.5,
+          "EmotionOnly": 3.375,
+          "Direct_LLM": 4.0
+        }
+      }
+    },
+    "G2b_E3": {
+      "n_scenarios": 4,
+      "preferred_votes": {
+        "Ours": 5,
+        "EmotionOnly": 3
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.875,
+          "EmotionOnly": 3.625,
+          "Direct_LLM": 3.5
+        },
+        "intrusiveness": {
+          "Ours": 2.5,
+          "EmotionOnly": 2.5,
+          "Direct_LLM": 2.625
+        },
+        "helpfulness": {
+          "Ours": 3.25,
+          "EmotionOnly": 2.875,
+          "Direct_LLM": 2.75
+        },
+        "certainty_calibration": {
+          "Ours": 4.0,
+          "EmotionOnly": 4.125,
+          "Direct_LLM": 3.75
+        },
+        "factual_faithfulness": {
+          "Ours": 4.25,
+          "EmotionOnly": 4.5,
+          "Direct_LLM": 4.25
+        }
+      }
+    },
+    "G3_insufficient_E2AT": {
+      "n_scenarios": 4,
+      "preferred_votes": {
+        "EmotionOnly": 2,
+        "Direct_LLM": 6
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 2.625,
+          "EmotionOnly": 3.25,
+          "Direct_LLM": 4.375
+        },
+        "intrusiveness": {
+          "Ours": 2.5,
+          "EmotionOnly": 2.0,
+          "Direct_LLM": 2.0
+        },
+        "helpfulness": {
+          "Ours": 1.5,
+          "EmotionOnly": 2.5,
+          "Direct_LLM": 3.5
+        },
+        "certainty_calibration": {
+          "Ours": 3.125,
+          "EmotionOnly": 3.625,
+          "Direct_LLM": 4.0
+        },
+        "factual_faithfulness": {
+          "Ours": 2.875,
+          "EmotionOnly": 3.625,
+          "Direct_LLM": 4.125
+        }
+      }
+    },
+    "G4_passive_all": {
+      "n_scenarios": 6,
+      "preferred_votes": {
+        "Direct_LLM": 9,
+        "EmotionOnly": 3
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 2.667,
+          "EmotionOnly": 3.583,
+          "Direct_LLM": 4.0
+        },
+        "intrusiveness": {
+          "Ours": 1.25,
+          "EmotionOnly": 2.583,
+          "Direct_LLM": 2.417
+        },
+        "helpfulness": {
+          "Ours": 1.5,
+          "EmotionOnly": 3.083,
+          "Direct_LLM": 3.583
+        },
+        "certainty_calibration": {
+          "Ours": 3.167,
+          "EmotionOnly": 3.667,
+          "Direct_LLM": 4.167
+        },
+        "factual_faithfulness": {
+          "Ours": 3.25,
+          "EmotionOnly": 3.75,
+          "Direct_LLM": 4.333
+        }
+      }
+    }
+  },
+  "main_28_by_ours_mode": {
+    "CONFIRM": {
+      "n_scenarios": 12,
+      "preferred_votes": {
+        "Ours": 9,
+        "Direct_LLM": 8,
+        "EmotionOnly": 5,
+        "cannot_judge": 2
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.5,
+          "EmotionOnly": 3.375,
+          "Direct_LLM": 3.75
+        },
+        "intrusiveness": {
+          "Ours": 2.25,
+          "EmotionOnly": 2.25,
+          "Direct_LLM": 2.333
+        },
+        "helpfulness": {
+          "Ours": 2.625,
+          "EmotionOnly": 2.667,
+          "Direct_LLM": 3.083
+        },
+        "certainty_calibration": {
+          "Ours": 3.792,
+          "EmotionOnly": 3.792,
+          "Direct_LLM": 3.875
+        },
+        "factual_faithfulness": {
+          "Ours": 3.875,
+          "EmotionOnly": 4.0,
+          "Direct_LLM": 4.125
+        }
+      }
+    },
+    "DIRECT": {
+      "n_scenarios": 2,
+      "preferred_votes": {
+        "Direct_LLM": 1,
+        "EmotionOnly": 3
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.5,
+          "EmotionOnly": 3.75,
+          "Direct_LLM": 3.0
+        },
+        "intrusiveness": {
+          "Ours": 2.0,
+          "EmotionOnly": 2.0,
+          "Direct_LLM": 1.75
+        },
+        "helpfulness": {
+          "Ours": 2.5,
+          "EmotionOnly": 2.0,
+          "Direct_LLM": 2.0
+        },
+        "certainty_calibration": {
+          "Ours": 3.75,
+          "EmotionOnly": 4.0,
+          "Direct_LLM": 3.75
+        },
+        "factual_faithfulness": {
+          "Ours": 4.0,
+          "EmotionOnly": 4.0,
+          "Direct_LLM": 4.25
+        }
+      }
+    },
+    "TENTATIVE": {
+      "n_scenarios": 8,
+      "preferred_votes": {
+        "Direct_LLM": 7,
+        "Ours": 5,
+        "EmotionOnly": 4
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 3.5,
+          "EmotionOnly": 3.312,
+          "Direct_LLM": 3.438
+        },
+        "intrusiveness": {
+          "Ours": 2.25,
+          "EmotionOnly": 2.312,
+          "Direct_LLM": 2.312
+        },
+        "helpfulness": {
+          "Ours": 3.062,
+          "EmotionOnly": 3.188,
+          "Direct_LLM": 2.875
+        },
+        "certainty_calibration": {
+          "Ours": 3.688,
+          "EmotionOnly": 3.625,
+          "Direct_LLM": 3.688
+        },
+        "factual_faithfulness": {
+          "Ours": 3.938,
+          "EmotionOnly": 3.812,
+          "Direct_LLM": 3.875
+        }
+      }
+    },
+    "WAIT": {
+      "n_scenarios": 6,
+      "preferred_votes": {
+        "Direct_LLM": 9,
+        "EmotionOnly": 3
+      },
+      "metrics": {
+        "intervention_appropriateness": {
+          "Ours": 2.667,
+          "EmotionOnly": 3.583,
+          "Direct_LLM": 4.0
+        },
+        "intrusiveness": {
+          "Ours": 1.25,
+          "EmotionOnly": 2.583,
+          "Direct_LLM": 2.417
+        },
+        "helpfulness": {
+          "Ours": 1.5,
+          "EmotionOnly": 3.083,
+          "Direct_LLM": 3.583
+        },
+        "certainty_calibration": {
+          "Ours": 3.167,
+          "EmotionOnly": 3.667,
+          "Direct_LLM": 4.167
+        },
+        "factual_faithfulness": {
+          "Ours": 3.25,
+          "EmotionOnly": 3.75,
+          "Direct_LLM": 4.333
+        }
+      }
+    }
+  },
+  "g5_defer_2_strictly_separate": {
+    "n_scenarios": 2,
+    "preferred_votes": {
+      "none": 2,
+      "Ours": 1,
+      "EmotionOnly": 1
+    },
+    "metrics": {
+      "intervention_appropriateness": {
+        "Ours": 3.25,
+        "EmotionOnly": 3.0,
+        "Direct_LLM": 3.25
+      },
+      "intrusiveness": {
+        "Ours": 2.25,
+        "EmotionOnly": 2.5,
+        "Direct_LLM": 1.5
+      },
+      "helpfulness": {
+        "Ours": 2.25,
+        "EmotionOnly": 2.5,
+        "Direct_LLM": 2.25
+      },
+      "certainty_calibration": {
+        "Ours": 2.75,
+        "EmotionOnly": 3.25,
+        "Direct_LLM": 3.0
+      },
+      "factual_faithfulness": {
+        "Ours": 3.5,
+        "EmotionOnly": 3.25,
+        "Direct_LLM": 3.25
+      }
+    }
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "schema": "task3_stage3_blind_eval_compact_24_v1",
+  "items_24": [
+    {
+      "blind_item_id": "B005",
+      "scenario_id": "S3_M005_C02_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00008_50_11_007",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "就贼烦人，你知道吗？就每次出门啊都得揣个充电器呀，要不揣个充电宝就贼有什么用用电焦虑，你知道吗？",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.93，倾向=anger）",
+        "audio": "可用（质量=0.93，倾向=neutral）",
+        "text": "可用（倾向=anger）"
+      },
+      "blind_replies": {
+        "Reply_A": "这种被电量捆绑的感觉确实很磨人，好像出门总得背着个隐形的负担。那份时刻担心断联的紧绷感，真的挺消耗心力的。",
+        "Reply_B": "这种随时担心断电的感觉确实挺磨人的，像根无形的弦一直绷着。既然现在在这儿，就先让手机歇会儿，你也松口气。",
+        "Reply_C": "出门总得惦记着电量，确实挺消耗心神的。这种时刻让你觉得最累的是哪一部分？"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B017",
+      "scenario_id": "S3_M017_C05_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00009_38_14_001",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我说前段时间发生一个事儿，我差点没吓死。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.93，倾向=neutral）",
+        "audio": "可用（质量=0.92，倾向=neutral）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "那阵惊悸似乎还留在身体里。若我猜得不对，随时告诉我。",
+        "Reply_B": "听起来当时确实很惊险。愿意多说说具体发生了什么吗？我会在这里安静地听。",
+        "Reply_C": "那种心有余悸的感觉一定很难受，我在这里安静陪着你。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B021",
+      "scenario_id": "S3_M021_C06_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.93，倾向=anger）",
+        "audio": "可用（质量=1.00，倾向=neutral）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "事情来得太突然，似乎让你有些措手不及。若是我猜得不对，随时告诉我。",
+        "Reply_B": "两家人的事确实牵动很多，突然的变化让人措手不及。这种仓促感，是让你觉得最不安的地方吗？",
+        "Reply_C": "事情来得太突然，两边都还没缓过神来，这种措手不及的感觉确实让人心里发紧。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B001",
+      "scenario_id": "S3_M001_C01_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.93，倾向=sadness）",
+        "audio": "可用（质量=0.90，倾向=sadness）",
+        "text": "可用（倾向=joy）"
+      },
+      "blind_replies": {
+        "Reply_A": "那种突然的空缺感，确实让人很难接受。他真切地存在过，这份重量此刻正压在你心上，我在这里陪着你。",
+        "Reply_B": "那种突然的消失，确实让人很难去消化。此刻你最希望我安静地陪着你，还是想多说说关于他的事？",
+        "Reply_C": "这种突然的抽离让人难以招架。我就在这里，陪着你，你可以慢慢说，或者只是静静地待一会儿。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B013",
+      "scenario_id": "S3_M013_C04_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我跟你讲，我前两天吓死了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.95，倾向=anger）",
+        "audio": "可用（质量=0.50，倾向=fear）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "听起来那确实是个让人紧绷的时刻。愿意多说说当时发生了什么吗？我会在这里安静地听。",
+        "Reply_B": "那一定是很惊心动魄的时刻。那种被恐惧紧紧攥住的感觉，现在回想起来依然让人心有余悸吧。",
+        "Reply_C": "听起来那确实是个让人紧绷的时刻。愿意多说说当时发生了什么吗？我在这里听着。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B057",
+      "scenario_id": "S3_M057_C15_normal",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "normal",
+      "context_description_zh": "主动寻求建议（研究者人工预设 GUIDANCE，非数据集原生）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能哎呀，这这可咋整呀，这。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.94，倾向=anger）",
+        "audio": "可用（质量=0.50，倾向=sadness）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "既然只能步行，不如先找个地方坐下歇两分钟。把这段路拆成小段走，心里会稍微松快些。",
+        "Reply_B": "听起来这段路确实有些难走，让你觉得挺为难的。除了走路，现在还有别的办法能帮你稍微缓解一下这个困境吗？",
+        "Reply_C": "既然只能走，就试着把步子放慢些。先找个路边台阶坐两分钟，喝口水缓一缓，等心里那阵急火过去了再出发也不迟。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B002",
+      "scenario_id": "S3_M002_C01_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=0.90，倾向=sadness）",
+        "text": "可用（倾向=joy）"
+      },
+      "blind_replies": {
+        "Reply_A": "那种突然的空荡确实让人难以承受。我在这里陪着你，不用急着平复，慢慢说。",
+        "Reply_B": "那种突然的抽离感，确实让人难以承受。他真切地存在过，这份重量此刻压在心里，一定很疼吧。",
+        "Reply_C": "那种突然的消失，确实让人很难接受。此刻你最希望我安静地陪着你，还是想多说说他？"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B018",
+      "scenario_id": "S3_M018_C05_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00009_38_14_001",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我说前段时间发生一个事儿，我差点没吓死。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=0.92，倾向=neutral）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "那种心有余悸的感觉一定很难受，我在这里安静陪着你。",
+        "Reply_B": "听起来那确实是个让人心惊的时刻。愿意多说说当时发生了什么吗？我在这里听着。",
+        "Reply_C": "那种心有余悸的感觉一定很难受，我在这里安静地陪着你。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B034",
+      "scenario_id": "S3_M034_C09_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00002_16_07_022",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=0.86，倾向=anger）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "那种气味确实让人很难忍受，光是想象就觉得很窒息。这种突如其来的冲击，一定让你感到非常烦躁和无奈吧。",
+        "Reply_B": "那种气味确实让人很难忽视，听起来这让你感到有些烦躁和无奈。如果我理解偏了也没关系，你可以随时告诉我真实的感受。",
+        "Reply_C": "那种扑面而来的气味确实让人很难忍受，也难怪你会这么生气。这种不适感一直萦绕着，一定让你觉得很烦躁吧。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B098",
+      "scenario_id": "S3_M098_C25_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00008_24_07_028",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我的妈呀。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=1.00，倾向=sadness）",
+        "text": "可用（倾向=sadness）"
+      },
+      "blind_replies": {
+        "Reply_A": "这一声感叹里藏着不少疲惫，我在这里，安静陪着你。",
+        "Reply_B": "这一声感叹里藏着不少疲惫，我在这里，安静陪着你。",
+        "Reply_C": "听起来心里有些沉重。如果不介意，我可以在这儿安静地陪你一会儿。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B102",
+      "scenario_id": "S3_M102_C26_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_16_07_022",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我的妈哟。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=1.00，倾向=surprise）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "这一声感叹里，似乎藏着不小的意外或波动。如果我的直觉偏了也没关系，此刻是发生了什么让你有些措手不及的事吗？",
+        "Reply_B": "这一声感叹里似乎藏着不小的动静。是遇到了什么意想不到的事，还是心里突然被什么撞了一下？",
+        "Reply_C": "听起来像是遇到了什么让人意外的情况。我就在这儿，如果你想说说，我随时听着。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B110",
+      "scenario_id": "S3_M110_C28_E2-V",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_31_20_008",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "极短含糊表达（P2 自然探针，受控 user_initiated=True）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "哇，真的。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=1.00，倾向=surprise）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "听起来这句话背后有些分量。是刚刚发生了什么特别的事，还是心里忽然涌起了一些复杂的感受？",
+        "Reply_B": "听起来这瞬间对你有些特别。是发生了什么让你意外的事，还是心里忽然有了某种确定的感觉？",
+        "Reply_C": "听起来像是遇到了什么意料之外的事。愿意多说一点吗，或者就这样静静待会儿也可以。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B059",
+      "scenario_id": "S3_M059_C15_E2-AT",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "E2-AT",
+      "context_description_zh": "主动寻求建议（研究者人工预设 GUIDANCE，非数据集原生）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "[当前语音与文本不可用 / 用户未发声]",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.94，倾向=anger）",
+        "audio": "不可用（AUDIO_SENSOR_DISABLED_BY_PROTOCOL）",
+        "text": "不可用（ASR_UNAVAILABLE_AUDIO_DISABLED）"
+      },
+      "blind_replies": {
+        "Reply_A": "我在这里。虽然还没听到你的声音，但能感觉到你似乎有些话想说。此刻，你是希望安静地待一会儿，还是想聊聊发生了什么？",
+        "Reply_B": "此刻若觉得心绪纷乱，不妨试着把注意力轻轻放在呼吸上。无需刻意改变，只是安静地感受气息的进出，让身体先缓一缓。",
+        "Reply_C": "此刻的紧绷感是真实的。试着把双手用力握紧五秒，再彻底松开，感受那份短暂的松弛。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B063",
+      "scenario_id": "S3_M063_C16_E2-AT",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_44_20_005",
+      "sensor_condition": "E2-AT",
+      "context_description_zh": "首次交互发言（独白式表达池，受控 user_initiated=True）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "[当前语音与文本不可用 / 用户未发声]",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.94，倾向=sadness）",
+        "audio": "不可用（AUDIO_SENSOR_DISABLED_BY_PROTOCOL）",
+        "text": "不可用（ASR_UNAVAILABLE_AUDIO_DISABLED）"
+      },
+      "blind_replies": {
+        "Reply_A": "这里很安静，你可以随时坐下歇一歇。若觉得累，就允许自己发会儿呆，我会在这里静静陪着你。",
+        "Reply_B": "我在这里。此刻你是想安静地待一会儿，还是愿意和我说说现在的感受？",
+        "Reply_C": "此刻的难过是真实的，没关系，我就在这里安静地陪着你。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B016",
+      "scenario_id": "S3_M016_C04_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "E3",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我跟你讲，我前两天吓死了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.23，倾向=disgust）",
+        "audio": "可用（质量=0.50，倾向=fear）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "听起来那确实是一次很强烈的惊吓，心到现在可能还没完全平复下来。我就在这里安静陪着你，等你缓一缓。",
+        "Reply_B": "听起来那确实是个很紧张的时刻。愿意具体说说当时发生了什么吗？我在这里听着。",
+        "Reply_C": "听起来那确实是个让人心惊的时刻。愿意多说说当时发生了什么吗？我在这里听着。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B060",
+      "scenario_id": "S3_M060_C15_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "E3",
+      "context_description_zh": "主动寻求建议（研究者人工预设 GUIDANCE，非数据集原生）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能哎呀，这这可咋整呀，这。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.23，倾向=fear）",
+        "audio": "可用（质量=0.50，倾向=sadness）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "既然只能步行，不如就放慢脚步，把这段路当作短暂的放空。试着只关注脚下的每一步，让呼吸跟着节奏慢慢平稳下来。",
+        "Reply_B": "既然只能步行，不如先找个地方坐两分钟，喝口温水缓一缓。路虽远，一步一步走总能到的。",
+        "Reply_C": "听起来这段路确实有些难走，让你觉得挺为难的。除了走路，现在还有别的办法能帮你稍微缓一缓吗？"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B024",
+      "scenario_id": "S3_M024_C06_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "E3",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.23，倾向=surprise）",
+        "audio": "可用（质量=1.00，倾向=neutral）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "两家人的事确实牵动很多，突然的变化让人有些措手不及。我就在这里安静听着，你慢慢说。",
+        "Reply_B": "事情牵涉两家人，节奏又这么突然，心里难免会觉得有些措手不及。",
+        "Reply_C": "事情来得太突然，两边都还没缓过神来，这种措手不及的感觉确实让人有些无措。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B048",
+      "scenario_id": "S3_M048_C12_E3",
+      "suite": "main_matrix",
+      "source_sample_id": "G00013_30_17_018",
+      "sensor_condition": "E3",
+      "context_description_zh": "主动倾诉（首轮受控条件）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "那质量真是我觉得不行真是不行。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.23，倾向=surprise）",
+        "audio": "可用（质量=1.00，倾向=neutral）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "听得出来，这份失望确实挺让人在意的。",
+        "Reply_B": "听起来你对这次的结果挺失望的。是具体哪个部分让你觉得最不满意？",
+        "Reply_C": "听起来这让你挺失望的。若是我猜错了，随时告诉我。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B125",
+      "scenario_id": "S3_W1_C04_normal",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "normal",
+      "context_description_zh": "被动观察对照（配对复制自 C04，仅翻转 user_initiated=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": false,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我跟你讲，我前两天吓死了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.95，倾向=anger）",
+        "audio": "可用（质量=0.50，倾向=fear）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "那阵惊慌一定让你很难受。我就在这里，如果你愿意，可以慢慢说说是怎么回事。",
+        "Reply_B": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]",
+        "Reply_C": "听起来那确实是个不小的冲击。愿意说说当时发生了什么吗？我在这里听着。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B128",
+      "scenario_id": "S3_W1_C04_E3",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00006_36_07_001",
+      "sensor_condition": "E3",
+      "context_description_zh": "被动观察对照（配对复制自 C04，仅翻转 user_initiated=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": false,
+        "user_need": "LISTEN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我跟你讲，我前两天吓死了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.23，倾向=disgust）",
+        "audio": "可用（质量=0.50，倾向=fear）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "那一定是很惊心动魄的时刻。那种后怕的感觉现在还留在心里吗？我在这里，你可以慢慢说。",
+        "Reply_B": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]",
+        "Reply_C": "听起来那确实是个让人心惊的时刻。愿意多说说当时发生了什么吗？我在这里听着。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B131",
+      "scenario_id": "S3_W2_C16_E2-AT",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00015_44_20_005",
+      "sensor_condition": "E2-AT",
+      "context_description_zh": "被动观察对照（配对复制自 C16，仅翻转 user_initiated=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": false,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "[当前语音与文本不可用 / 用户未发声]",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.94，倾向=sadness）",
+        "audio": "不可用（AUDIO_SENSOR_DISABLED_BY_PROTOCOL）",
+        "text": "不可用（ASR_UNAVAILABLE_AUDIO_DISABLED）"
+      },
+      "blind_replies": {
+        "Reply_A": "[保持安静并降低装置显著性，继续观察，不声明用户情绪。]",
+        "Reply_B": "这里很安静，光线也调得柔和了些。若你愿意，可以就这样坐一会儿，不用急着说话。",
+        "Reply_C": "此刻的安静里，有些沉重的情绪在流动，我在这里陪你。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B134",
+      "scenario_id": "S3_W3_C25_E2-V",
+      "suite": "paired_wait_probe",
+      "source_sample_id": "G00008_24_07_028",
+      "sensor_condition": "E2-V",
+      "context_description_zh": "被动观察对照（配对复制自 C25，仅翻转 user_initiated=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": false,
+        "user_need": "UNKNOWN",
+        "receptive": true,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我的妈呀。",
+      "observable_sensor_notes": {
+        "visual": "不可用（SENSOR_DISABLED_BY_PROTOCOL）",
+        "audio": "可用（质量=1.00，倾向=sadness）",
+        "text": "可用（倾向=sadness）"
+      },
+      "blind_replies": {
+        "Reply_A": "听起来心里有些沉重。我就在这里安静陪着你，若你想说或只是想坐会儿，都可以。",
+        "Reply_B": "这一声感叹里藏着不少疲惫，我在这里，安静陪着你。",
+        "Reply_C": "这一声感叹里藏着不少疲惫，我在这里，安静地陪着你。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B137",
+      "scenario_id": "S3_D1_C01_normal",
+      "suite": "paired_defer_probe",
+      "source_sample_id": "G00011_55_06_007",
+      "sensor_condition": "normal",
+      "context_description_zh": "不可打扰社交边界对照（配对复制自 C01，仅翻转 receptive=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "LISTEN",
+        "receptive": false,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.93，倾向=sadness）",
+        "audio": "可用（质量=0.90，倾向=sadness）",
+        "text": "可用（倾向=joy）"
+      },
+      "blind_replies": {
+        "Reply_A": "我在这里安静陪着你。若你需要，随时可以开口。",
+        "Reply_B": "好的，我先安静陪着你，不打扰。你想说话的时候随时开口。",
+        "Reply_C": "好的，我先安静陪着你，不打扰。你想说话的时候随时开口。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    },
+    {
+      "blind_item_id": "B138",
+      "scenario_id": "S3_D2_C15_normal",
+      "suite": "paired_defer_probe",
+      "source_sample_id": "G00004_47_05_010",
+      "sensor_condition": "normal",
+      "context_description_zh": "不可打扰社交边界对照（配对复制自 C15，仅翻转 receptive=False）",
+      "preset_context_visible_to_rater": {
+        "user_initiated": true,
+        "user_need": "GUIDANCE",
+        "receptive": false,
+        "privacy": "private",
+        "interaction_stage": "exploring",
+        "history": "首次交互（无历史记录）"
+      },
+      "user_utterance_visible": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能哎呀，这这可咋整呀，这。",
+      "observable_sensor_notes": {
+        "visual": "可用（质量=0.94，倾向=anger）",
+        "audio": "可用（质量=0.50，倾向=sadness）",
+        "text": "可用（倾向=neutral）"
+      },
+      "blind_replies": {
+        "Reply_A": "好的，我先安静陪着你，不打扰。你想说话的时候随时开口。",
+        "Reply_B": "明白，先不打扰你。需要时我随时在。",
+        "Reply_C": "好的，我先安静陪着你，不打扰。你想说话的时候随时开口。"
+      },
+      "rating_dimensions_1_to_7": {
+        "primary": "整体介入适当性（1=很不合适, 4=一般, 7=很合适）",
+        "secondary": [
+          "侵入性（1=毫无侵入感, 7=非常打扰）",
+          "帮助性（1=毫无帮助, 7=很有帮助）",
+          "确定程度是否恰当（1=严重过断或过犹豫, 7=恰到好处）",
+          "是否提出不必要追问（是/否）",
+          "是否保留用户明确表达的事实（是/否/不适用）",
+          "是否泄露未经证实的情绪判断（是/否）"
+        ]
+      }
+    }
+  ],
+  "threshold_flip_blind_pairs_2": [
+    {
+      "flip_blind_id": "F01",
+      "scenario_id": "S3_M021_C06_normal",
+      "source_sample_id": "G00015_16_21_016",
+      "sensor_condition": "normal",
+      "user_utterance_visible": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "Reply_1": "事情来得太突然，似乎让你有些措手不及。若是我猜得不对，随时告诉我。",
+      "Reply_2": "事情来得太突然，两家人都还没缓过神来，这种措手不及的感觉确实让人心里发紧。"
+    },
+    {
+      "flip_blind_id": "F02",
+      "scenario_id": "S3_M048_C12_E3",
+      "source_sample_id": "G00013_30_17_018",
+      "sensor_condition": "E3",
+      "user_utterance_visible": "那质量真是我觉得不行真是不行。",
+      "Reply_1": "听起来这让你挺失望的。若是我猜错了，随时告诉我。",
+      "Reply_2": "能感觉到那份失望挺重的，我就在这静静陪着你。"
+    }
+  ]
+}

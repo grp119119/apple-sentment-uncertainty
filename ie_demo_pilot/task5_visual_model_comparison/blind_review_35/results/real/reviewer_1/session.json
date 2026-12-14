@@ -1,0 +1,633 @@
+{
+  "schema_version": "task5_blind_review_35_v1",
+  "app_version": "1.0.0",
+  "session_id": "t5sess_43d4a0ffc56464a1",
+  "reviewer_id": "reviewer_1",
+  "pool": "real",
+  "display_name": "独立评审 1",
+  "started_at_utc": "2026-12-10T14:22:01.176009+00:00",
+  "completed_at_utc": "2026-12-10T14:30:33.214920+00:00",
+  "locked": true,
+  "presentation_order": [
+    "N16",
+    "N05",
+    "N29",
+    "N03",
+    "N18",
+    "N31",
+    "N33",
+    "N09",
+    "N27",
+    "N02",
+    "N22",
+    "N07",
+    "N34",
+    "N25",
+    "N21",
+    "N11",
+    "N10",
+    "N35",
+    "N13",
+    "N14",
+    "N15",
+    "N28",
+    "N32",
+    "N26",
+    "N20",
+    "N24",
+    "N04",
+    "N06",
+    "N23",
+    "N01",
+    "N08",
+    "N17",
+    "N30",
+    "N19",
+    "N12"
+  ],
+  "responses": {
+    "N16": {
+      "blind_id": "N16",
+      "emotion": "disgust",
+      "clarity_confidence": 3,
+      "visual_tags": [
+        "表情偏平淡/接近中性",
+        "情绪混合或有变化"
+      ],
+      "notes": "",
+      "response_time_ms": 23967,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:22:25.153606+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N05": {
+      "blind_id": "N05",
+      "emotion": "neutral",
+      "clarity_confidence": 3,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 12149,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:22:37.313560+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N29": {
+      "blind_id": "N29",
+      "emotion": "sadness",
+      "clarity_confidence": 2,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 15695,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:22:53.019336+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N03": {
+      "blind_id": "N03",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 8427,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:23:01.457992+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N18": {
+      "blind_id": "N18",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "有笑意",
+      "response_time_ms": 22060,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:23:23.529091+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N31": {
+      "blind_id": "N31",
+      "emotion": "disgust",
+      "clarity_confidence": 4,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 11026,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:23:34.566034+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N33": {
+      "blind_id": "N33",
+      "emotion": "sadness",
+      "clarity_confidence": 4,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 12084,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:23:46.659865+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N09": {
+      "blind_id": "N09",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 10690,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:23:57.360256+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N27": {
+      "blind_id": "N27",
+      "emotion": "anger",
+      "clarity_confidence": 3,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 25985,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:24:23.357257+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 3,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N02": {
+      "blind_id": "N02",
+      "emotion": "surprise",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 11069,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:24:34.438221+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 3,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N22": {
+      "blind_id": "N22",
+      "emotion": "disgust",
+      "clarity_confidence": 3,
+      "visual_tags": [
+        "情绪混合或有变化"
+      ],
+      "notes": "",
+      "response_time_ms": 19428,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:24:53.878503+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N07": {
+      "blind_id": "N07",
+      "emotion": "sadness",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 16044,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:25:09.932997+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N34": {
+      "blind_id": "N34",
+      "emotion": "anger",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 8149,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:25:18.094977+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N25": {
+      "blind_id": "N25",
+      "emotion": "sadness",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 35196,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:25:53.300589+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N21": {
+      "blind_id": "N21",
+      "emotion": "sadness",
+      "clarity_confidence": 3,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 1294,
+      "revision_count": 1,
+      "submitted_at_utc": "2026-12-10T14:26:04.010991+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N11": {
+      "blind_id": "N11",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 9495,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:26:13.517551+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N10": {
+      "blind_id": "N10",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 9968,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:26:23.496853+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N35": {
+      "blind_id": "N35",
+      "emotion": "surprise",
+      "clarity_confidence": 2,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 30845,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:26:54.355396+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 5,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N13": {
+      "blind_id": "N13",
+      "emotion": "surprise",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 10292,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:27:04.657578+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N14": {
+      "blind_id": "N14",
+      "emotion": "surprise",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "有点高兴",
+      "response_time_ms": 9379,
+      "revision_count": 1,
+      "submitted_at_utc": "2026-12-10T14:27:23.111309+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N15": {
+      "blind_id": "N15",
+      "emotion": "joy",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 10247,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:27:33.369346+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N28": {
+      "blind_id": "N28",
+      "emotion": "joy",
+      "clarity_confidence": 5,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 5527,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:27:38.907380+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N32": {
+      "blind_id": "N32",
+      "emotion": "surprise",
+      "clarity_confidence": 5,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 7648,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:27:46.566706+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N26": {
+      "blind_id": "N26",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 11513,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:27:58.098221+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N20": {
+      "blind_id": "N20",
+      "emotion": "fear",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 16976,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:28:15.086129+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N24": {
+      "blind_id": "N24",
+      "emotion": "disgust",
+      "clarity_confidence": 3,
+      "visual_tags": [
+        "情绪混合或有变化"
+      ],
+      "notes": "悲伤加厌恶",
+      "response_time_ms": 25004,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:28:40.105127+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N04": {
+      "blind_id": "N04",
+      "emotion": "disgust",
+      "clarity_confidence": 2,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "",
+      "response_time_ms": 14287,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:28:54.404471+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N06": {
+      "blind_id": "N06",
+      "emotion": "fear",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 20384,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:29:14.800123+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N23": {
+      "blind_id": "N23",
+      "emotion": "joy",
+      "clarity_confidence": 5,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 6136,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:29:20.954675+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N01": {
+      "blind_id": "N01",
+      "emotion": "anger",
+      "clarity_confidence": 3,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 16085,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:29:37.052558+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N08": {
+      "blind_id": "N08",
+      "emotion": "neutral",
+      "clarity_confidence": 4,
+      "visual_tags": [
+        "表情偏平淡/接近中性"
+      ],
+      "notes": "看出来心情挺好",
+      "response_time_ms": 15413,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:29:52.477851+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N17": {
+      "blind_id": "N17",
+      "emotion": "anger",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 11769,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:30:04.258298+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 2,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N30": {
+      "blind_id": "N30",
+      "emotion": "sadness",
+      "clarity_confidence": 3,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 11593,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:30:15.865323+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N19": {
+      "blind_id": "N19",
+      "emotion": "disgust",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 8302,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:30:24.179982+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    },
+    "N12": {
+      "blind_id": "N12",
+      "emotion": "joy",
+      "clarity_confidence": 4,
+      "visual_tags": [],
+      "notes": "",
+      "response_time_ms": 5117,
+      "revision_count": 0,
+      "submitted_at_utc": "2026-12-10T14:30:29.309929+00:00",
+      "playback": {
+        "watched_coverage_ratio": 1.0,
+        "play_count": 1,
+        "seek_blocked_count": 0,
+        "ended_once": true
+      }
+    }
+  }
+}

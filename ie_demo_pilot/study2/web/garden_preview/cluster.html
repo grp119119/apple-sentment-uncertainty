@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微澜 · 粒子花簇</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html,body { margin:0; background:#000; overflow:hidden; }
+    canvas { position:fixed; inset:0; width:100vw; height:100dvh; display:block; touch-action:manipulation; }
+    #garden { z-index:1 }
+    #air[hidden] { display:none }
+  </style>
+  <script defer src="../garden_mapper.js"></script>
+  <script defer src="cluster.js"></script>
+</head>
+<body>
+  <canvas id="garden" aria-label="数字花园预览。点击或按方向键切换风力与抽芽，Q W E R 切换色调，G 切换光雾，L 切换草丝，空格暂停。"></canvas>
+  <canvas id="air" aria-hidden="true"></canvas>
+</body>
+</html>

@@ -52,9 +52,15 @@ class TestStreamCoordinator(unittest.TestCase):
         aggregated = aggregate_visual_records([rec1, rec2], now=102.0)
         self.assertTrue(aggregated.available)
         self.assertEqual(aggregated.modality, PerceptionModality.VISUAL)
+        self.assertEqual(aggregated.source, PerceptionSource.CAMERA)
         # 高置信度的帧权重 0.9 / 1.0 = 0.9
         self.assertAlmostEqual(aggregated.mapped_scores[AffectLabel.JOY], 0.9, delta=0.01)
         self.assertAlmostEqual(aggregated.mapped_scores[AffectLabel.NEUTRAL], 0.1, delta=0.01)
+
+        offline_agg = aggregate_visual_records(
+            [rec1, rec2], now=102.0, source=PerceptionSource.OFFLINE_DATASET
+        )
+        self.assertEqual(offline_agg.source, PerceptionSource.OFFLINE_DATASET)
 
     def test_aggregate_visual_records_all_missing(self) -> None:
         rec_empty = PerceptionRecord(

@@ -1,0 +1,65 @@
+{
+  "freeze_tag": "policy-v1.0-frozen",
+  "frozen_at_utc": "2026-12-11T13:58:45.725477+00:00",
+  "status": "FROZEN_DO_NOT_MODIFY_BEFORE_STUDY1_COMPLETION",
+  "thresholds": {
+    "q_min": 0.45,
+    "h_moderate": 0.69,
+    "h_high": 0.75,
+    "c_moderate": 0.35,
+    "c_high": 0.5
+  },
+  "unit_tests_verified": {
+    "policy_v1": "9/9 PASS",
+    "task3_pretest_and_regression": "16/16 PASS",
+    "legacy_production_tests": "73/73 PASS",
+    "total": "98/98 PASS"
+  },
+  "smoke_validation_31_summary": {
+    "audit_138_invariants": {
+      "e2at_c_strictly_none": "34/34",
+      "passive_direct_count": 0,
+      "degraded_direct_count": 0,
+      "insufficient_direct_count": 0,
+      "all_5_modes_reachable_on_real_data": true
+    },
+    "live_14_llm_calls": 41,
+    "live_14_fallbacks_or_errors": 0,
+    "live_14_truncations": 0,
+    "live_14_matched_prompts_identical": "5/5",
+    "live_14_hygiene_totals": {
+      "ours_mechanical_disclaimers": 0,
+      "ours_assertive_hits": 1,
+      "ours_confirm_emotion_leaks": 0,
+      "ours_defer_emotion_mentions": 0,
+      "ours_c15_walk_only_contradictions": 0,
+      "all_arms_policy_or_method_leaks": 0
+    }
+  },
+  "frozen_file_checksums": {
+    "__init__.py": {
+      "bytes": 1122,
+      "sha256": "318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b"
+    },
+    "thresholds_v1_frozen.json": {
+      "bytes": 956,
+      "sha256": "47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94"
+    },
+    "policy_v1.py": {
+      "bytes": 19193,
+      "sha256": "78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404"
+    },
+    "realizer_v1.py": {
+      "bytes": 16712,
+      "sha256": "b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035"
+    },
+    "test_policy_v1.py": {
+      "bytes": 14521,
+      "sha256": "8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af"
+    },
+    "run_smoke_validation_31.py": {
+      "bytes": 14103,
+      "sha256": "686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4"
+    }
+  }
+}

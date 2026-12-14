@@ -1,0 +1,134 @@
+{
+  "experiment_name": "Real-sample Paired Policy Comparison",
+  "sample_id": "G00001_02_01_002",
+  "run_timestamp_utc": "2026-12-07T14:41:35.157898+00:00",
+  "source_perception_log": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/outputs/emotiontalk_G00001_02_01_002_log.json",
+  "perception_input_source": "real_emotiontalk_frozen_log",
+  "context_source": "controlled_experimental_assumption_not_from_dataset",
+  "re_inferred": false,
+  "llm_called": false,
+  "policy_config_path": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/config/policy_thresholds.json",
+  "policy_version": "0.3-pilot-draft",
+  "calibration_status": "PILOT_DRAFT_NOT_VALIDATED",
+  "thresholds": {
+    "minimum_signal_quality": 0.45,
+    "minimum_data_coverage": 0.5,
+    "high_entropy": 0.72,
+    "moderate_entropy": 0.5,
+    "low_margin": 0.18,
+    "moderate_margin": 0.32,
+    "high_ensemble_variance": 0.35,
+    "high_temporal_instability": 0.55,
+    "experimental_cross_modal_disagreement": 0.35
+  },
+  "input_integrity": {
+    "shared_input_sha256": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "shared_history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "condition_a_input_sha256": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "condition_b_input_sha256": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "ab_input_identical": true,
+    "uncertainty_passed_unmodified_to_b": true
+  },
+  "shared_state_snapshot": {
+    "affect": {
+      "dominant_emotion": "sadness",
+      "distribution": {
+        "anger": 0.02072141633899378,
+        "disgust": 0.027934198337711477,
+        "fear": 0.07904001462445703,
+        "joy": 0.018701499712625424,
+        "sadness": 0.4153808102108314,
+        "surprise": 0.04722937804234836,
+        "neutral": 0.3909926827330326
+      },
+      "valence": -0.31878866539954154,
+      "arousal": 0.3791885500282759,
+      "dominance": null
+    },
+    "uncertainty": {
+      "predictive_entropy": 0.6842875278375488,
+      "top_two_margin": 0.024388127477798782,
+      "signal_quality": 0.6450819929440816,
+      "data_coverage": 1.0,
+      "missingness": 0.0,
+      "ensemble_variance": 0.0,
+      "temporal_instability": 0.0,
+      "cross_modal_disagreement": 0.48617773362127287,
+      "reasons": [
+        "predictive entropy=0.684",
+        "top-two margin=0.024",
+        "signal quality=0.645",
+        "data coverage=1.000",
+        "cross-modal disagreement is experimental pending affect-specific calibration"
+      ]
+    },
+    "context": {
+      "privacy": "private",
+      "time_pressure": "low",
+      "interaction_stage": "supporting",
+      "receptive": true,
+      "user_initiated": true,
+      "safety_allows_intervention": true,
+      "user_need": "UNKNOWN",
+      "history": {
+        "previous_mode": null,
+        "previous_action": null,
+        "previous_effect": "unknown",
+        "repeat_count": 0,
+        "rejected_actions": [],
+        "preferred_need": null,
+        "corrected_emotion": null,
+        "emotion_trend": "unknown"
+      }
+    }
+  },
+  "asr_transcript_reference": "能接啊当然能接，为什么不接啊？",
+  "condition_a": {
+    "condition": "A",
+    "policy_name": "uncertainty_aware",
+    "policy_version": "0.3-pilot-draft",
+    "calibration_status": "PILOT_DRAFT_NOT_VALIDATED",
+    "input_sha256_pre": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "input_sha256_post": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "input_mutated": false,
+    "decision_timestamp_utc": "2026-12-07T14:41:35.157570+00:00",
+    "decision_duration_ms": 0.0068,
+    "mode": "CONFIRM",
+    "intensity": "low",
+    "support_action": "Question",
+    "epistemic_style": "confirmatory",
+    "reasons": [
+      "fear or sadness favors reflection of feelings",
+      "emotion probabilities are highly ambiguous or unstable",
+      "CONFIRM temporarily replaces the affect-led content action with a clarification question"
+    ]
+  },
+  "condition_b": {
+    "condition": "B",
+    "policy_name": "emotion_only",
+    "policy_version": "0.3-baseline",
+    "calibration_status": "BASELINE_FIXED",
+    "input_sha256_pre": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "input_sha256_post": "ebdc064f2ac3ca15dca0c5f28cbfc846de5e98c0419c17a3de276893b0d3db30",
+    "history_sha256": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+    "input_mutated": false,
+    "decision_timestamp_utc": "2026-12-07T14:41:35.157878+00:00",
+    "decision_duration_ms": 0.0043,
+    "mode": "DIRECT",
+    "intensity": "low",
+    "support_action": "Reflection of Feelings",
+    "epistemic_style": "certain",
+    "reasons": [
+      "fear or sadness favors reflection of feelings",
+      "baseline intentionally ignores perceptual uncertainty"
+    ]
+  },
+  "differences": {
+    "decision_changed": true,
+    "mode_diff": true,
+    "support_action_diff": true,
+    "intensity_diff": false,
+    "epistemic_style_diff": true
+  }
+}

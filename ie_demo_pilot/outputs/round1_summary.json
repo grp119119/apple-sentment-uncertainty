@@ -1,0 +1,152 @@
+{
+  "experiment_id": "ie2027_vd_round1_pilot",
+  "run_timestamp_utc": "2026-12-03T15:06:03.696241+00:00",
+  "scenarios_file": "ie_demo_pilot/scenarios_round1.json",
+  "policy_config_file": "config/policy_thresholds.json",
+  "policy_version": "0.3-pilot-draft",
+  "calibration_status": "PILOT_DRAFT_NOT_VALIDATED",
+  "thresholds": {
+    "minimum_signal_quality": 0.45,
+    "minimum_data_coverage": 0.5,
+    "high_entropy": 0.72,
+    "moderate_entropy": 0.5,
+    "low_margin": 0.18,
+    "moderate_margin": 0.32,
+    "high_ensemble_variance": 0.35,
+    "high_temporal_instability": 0.55,
+    "experimental_cross_modal_disagreement": 0.35
+  },
+  "llm_called": false,
+  "comparison_rows": [
+    {
+      "scenario_id": "case_1_congruent",
+      "round_id": "round_1",
+      "input_source": "synthetic",
+      "ab_input_identical": true,
+      "shared_input_hash": "2d730ee817908a2fb6c6887afed0f7cd7d6f797dfa35dc9c0550092db324ae0e",
+      "shared_history_hash": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+      "uncertainty_summary": {
+        "predictive_entropy": 0.3209,
+        "top_two_margin": 0.7071,
+        "signal_quality": 0.8767,
+        "data_coverage": 1.0,
+        "cross_modal_disagreement": 0.002,
+        "temporal_instability": 0.0
+      },
+      "condition_a": {
+        "mode": "DIRECT",
+        "support_action": "Providing Suggestions",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit guidance need favors a small suggestion",
+          "the affect estimate is sufficiently clear for direct support"
+        ]
+      },
+      "condition_b": {
+        "mode": "DIRECT",
+        "support_action": "Providing Suggestions",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit guidance need favors a small suggestion",
+          "baseline intentionally ignores perceptual uncertainty"
+        ]
+      },
+      "differences": {
+        "decision_changed": false,
+        "mode_diff": false,
+        "support_action_diff": false,
+        "intensity_diff": false,
+        "epistemic_style_diff": false
+      }
+    },
+    {
+      "scenario_id": "case_2_conflict",
+      "round_id": "round_1",
+      "input_source": "synthetic",
+      "ab_input_identical": true,
+      "shared_input_hash": "eca22260d6e2151b202948614b8967ae7525be79876c57f4c363b86eaed2e31f",
+      "shared_history_hash": "849efc86d8c45296ed996c76d8561d0f4ded687a722a5e3b1bdf02a9e1e5467c",
+      "uncertainty_summary": {
+        "predictive_entropy": 0.7556,
+        "top_two_margin": 0.0033,
+        "signal_quality": 0.8467,
+        "data_coverage": 1.0,
+        "cross_modal_disagreement": 0.5112,
+        "temporal_instability": 0.0
+      },
+      "condition_a": {
+        "mode": "CONFIRM",
+        "support_action": "Question",
+        "intensity": "medium",
+        "epistemic_style": "confirmatory",
+        "reasons": [
+          "explicit guidance need favors a small suggestion",
+          "emotion probabilities are highly ambiguous or unstable",
+          "CONFIRM temporarily replaces the affect-led content action with a clarification question"
+        ]
+      },
+      "condition_b": {
+        "mode": "DIRECT",
+        "support_action": "Providing Suggestions",
+        "intensity": "medium",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit guidance need favors a small suggestion",
+          "baseline intentionally ignores perceptual uncertainty"
+        ]
+      },
+      "differences": {
+        "decision_changed": true,
+        "mode_diff": true,
+        "support_action_diff": true,
+        "intensity_diff": false,
+        "epistemic_style_diff": true
+      }
+    },
+    {
+      "scenario_id": "case_2_conflict",
+      "round_id": "round_2_controlled_feedback",
+      "input_source": "synthetic",
+      "ab_input_identical": true,
+      "shared_input_hash": "e9a5673bf8fc2b3194fa8ed4b62d1c9f728b46045b6f12195a66992b2d4f4a24",
+      "shared_history_hash": "f48178c2164814dc4a9e9863e27e9c7495f6eb81d55e47e4f2f31d04fdd2e437",
+      "uncertainty_summary": {
+        "predictive_entropy": 0.5985,
+        "top_two_margin": 0.2145,
+        "signal_quality": 0.8533,
+        "data_coverage": 1.0,
+        "cross_modal_disagreement": 0.3081,
+        "temporal_instability": 0.3304
+      },
+      "condition_a": {
+        "mode": "TENTATIVE",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "tentative",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "partial uncertainty requires a low-commitment, correctable response"
+        ]
+      },
+      "condition_b": {
+        "mode": "DIRECT",
+        "support_action": "Reflection of Feelings",
+        "intensity": "low",
+        "epistemic_style": "certain",
+        "reasons": [
+          "explicit listening need favors reflection of feelings",
+          "baseline intentionally ignores perceptual uncertainty"
+        ]
+      },
+      "differences": {
+        "decision_changed": true,
+        "mode_diff": true,
+        "support_action_diff": false,
+        "intensity_diff": false,
+        "epistemic_style_diff": true
+      }
+    }
+  ]
+}

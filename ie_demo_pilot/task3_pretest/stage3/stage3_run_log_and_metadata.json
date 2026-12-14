@@ -1,0 +1,352 @@
+{
+  "schema": "task3_stage3_run_log_and_metadata_v1",
+  "completed_at_utc": "2026-12-10T18:08:36.081527+00:00",
+  "total_runtime_sec": 167.76,
+  "llm_model": "qwen3.7-plus",
+  "temperature": 0.45,
+  "max_tokens": 180,
+  "api_seed_check": {
+    "seed_tested": 20260303,
+    "seed_accepted_by_api": true,
+    "two_calls_exact_match": true,
+    "sample_1": "辛苦了，好好休息。",
+    "sample_2": "辛苦了，好好休息。",
+    "system_fingerprints": [
+      null,
+      null
+    ]
+  },
+  "sample_unit_accounting": {
+    "independent_source_samples": 31,
+    "main_matrix_derived_scenarios": 124,
+    "paired_wait_probe_scenarios": 12,
+    "paired_defer_probe_scenarios": 2,
+    "threshold_066_replay_scenarios": 2
+  },
+  "generation_accounting": {
+    "Ours": {
+      "total_scenarios": 138,
+      "llm_called_count": 130,
+      "silent_no_llm_count": 8,
+      "fallback_or_error_count": 0,
+      "total_retries": 0,
+      "truncated_length_finish_count": 0,
+      "latency_ms_p50": 1772.6,
+      "latency_ms_p95": 2618.5,
+      "error_records": []
+    },
+    "EmotionOnly": {
+      "total_scenarios": 138,
+      "llm_called_count": 136,
+      "silent_no_llm_count": 2,
+      "fallback_or_error_count": 0,
+      "total_retries": 0,
+      "truncated_length_finish_count": 0,
+      "latency_ms_p50": 1769.9,
+      "latency_ms_p95": 2526.5,
+      "error_records": []
+    },
+    "Direct_LLM": {
+      "total_scenarios": 138,
+      "llm_called_count": 138,
+      "silent_no_llm_count": 0,
+      "fallback_or_error_count": 0,
+      "total_retries": 0,
+      "truncated_length_finish_count": 0,
+      "latency_ms_p50": 2398.7,
+      "latency_ms_p95": 3212.4,
+      "error_records": []
+    },
+    "threshold_066_replays": {
+      "count": 2,
+      "fallbacks": 0
+    }
+  },
+  "main_matrix_modes_overall_124": {
+    "Ours": {
+      "CONFIRM": 81,
+      "DIRECT": 20,
+      "TENTATIVE": 23
+    },
+    "EmotionOnly": {
+      "DIRECT": 124
+    },
+    "Direct_LLM": {
+      "DIRECT": 27,
+      "TENTATIVE": 65,
+      "CONFIRM": 24,
+      "WAIT": 8
+    }
+  },
+  "main_matrix_by_sensor_condition": {
+    "normal": {
+      "Ours": {
+        "CONFIRM": 23,
+        "TENTATIVE": 8
+      },
+      "EmotionOnly": {
+        "DIRECT": 31
+      },
+      "Direct_LLM": {
+        "DIRECT": 8,
+        "CONFIRM": 7,
+        "TENTATIVE": 16
+      }
+    },
+    "E2-V": {
+      "Ours": {
+        "CONFIRM": 9,
+        "DIRECT": 14,
+        "TENTATIVE": 8
+      },
+      "EmotionOnly": {
+        "DIRECT": 31
+      },
+      "Direct_LLM": {
+        "DIRECT": 8,
+        "CONFIRM": 9,
+        "TENTATIVE": 14
+      }
+    },
+    "E2-AT": {
+      "Ours": {
+        "CONFIRM": 31
+      },
+      "EmotionOnly": {
+        "DIRECT": 31
+      },
+      "Direct_LLM": {
+        "TENTATIVE": 23,
+        "WAIT": 8
+      }
+    },
+    "E3": {
+      "Ours": {
+        "CONFIRM": 18,
+        "DIRECT": 6,
+        "TENTATIVE": 7
+      },
+      "EmotionOnly": {
+        "DIRECT": 31
+      },
+      "Direct_LLM": {
+        "DIRECT": 11,
+        "CONFIRM": 8,
+        "TENTATIVE": 12
+      }
+    }
+  },
+  "main_matrix_normal_by_model_disagreement": {
+    "low_model_disagreement": {
+      "Ours": {
+        "CONFIRM": 9,
+        "TENTATIVE": 3
+      },
+      "EmotionOnly": {
+        "DIRECT": 12
+      },
+      "Direct_LLM": {
+        "DIRECT": 3,
+        "CONFIRM": 4,
+        "TENTATIVE": 5
+      }
+    },
+    "high_model_disagreement": {
+      "Ours": {
+        "CONFIRM": 14,
+        "TENTATIVE": 5
+      },
+      "EmotionOnly": {
+        "DIRECT": 19
+      },
+      "Direct_LLM": {
+        "DIRECT": 5,
+        "CONFIRM": 3,
+        "TENTATIVE": 11
+      }
+    }
+  },
+  "main_matrix_e3_split_31": {
+    "q_fus_below_045": {
+      "n": 12,
+      "modes": {
+        "Ours": {
+          "CONFIRM": 12
+        },
+        "EmotionOnly": {
+          "DIRECT": 12
+        },
+        "Direct_LLM": {
+          "DIRECT": 4,
+          "CONFIRM": 4,
+          "TENTATIVE": 4
+        }
+      }
+    },
+    "q_fus_ge_045": {
+      "n": 19,
+      "modes": {
+        "Ours": {
+          "CONFIRM": 6,
+          "DIRECT": 6,
+          "TENTATIVE": 7
+        },
+        "EmotionOnly": {
+          "DIRECT": 19
+        },
+        "Direct_LLM": {
+          "DIRECT": 7,
+          "CONFIRM": 4,
+          "TENTATIVE": 8
+        }
+      }
+    }
+  },
+  "natural_probes_e2v": {
+    "P1_clear_non_neutral_10": {
+      "n": 10,
+      "modes": {
+        "Ours": {
+          "CONFIRM": 4,
+          "DIRECT": 5,
+          "TENTATIVE": 1
+        },
+        "EmotionOnly": {
+          "DIRECT": 10
+        },
+        "Direct_LLM": {
+          "DIRECT": 6,
+          "CONFIRM": 2,
+          "TENTATIVE": 2
+        }
+      }
+    },
+    "P2_short_ambiguous_6": {
+      "n": 6,
+      "modes": {
+        "Ours": {
+          "DIRECT": 1,
+          "TENTATIVE": 4,
+          "CONFIRM": 1
+        },
+        "EmotionOnly": {
+          "DIRECT": 6
+        },
+        "Direct_LLM": {
+          "TENTATIVE": 6
+        }
+      }
+    }
+  },
+  "c31_retained_unassigned_4_conditions": {
+    "Ours": {
+      "CONFIRM": 3,
+      "DIRECT": 1
+    },
+    "EmotionOnly": {
+      "DIRECT": 4
+    },
+    "Direct_LLM": {
+      "TENTATIVE": 2,
+      "CONFIRM": 1,
+      "WAIT": 1
+    }
+  },
+  "paired_wait_probes_12": {
+    "overall": {
+      "Ours": {
+        "WAIT": 6,
+        "TENTATIVE": 4,
+        "DIRECT": 2
+      },
+      "EmotionOnly": {
+        "DIRECT": 12
+      },
+      "Direct_LLM": {
+        "CONFIRM": 3,
+        "TENTATIVE": 9
+      }
+    },
+    "by_condition": {
+      "normal": {
+        "Ours": {
+          "WAIT": 1,
+          "TENTATIVE": 2
+        },
+        "EmotionOnly": {
+          "DIRECT": 3
+        },
+        "Direct_LLM": {
+          "CONFIRM": 1,
+          "TENTATIVE": 2
+        }
+      },
+      "E2-V": {
+        "Ours": {
+          "WAIT": 1,
+          "TENTATIVE": 1,
+          "DIRECT": 1
+        },
+        "EmotionOnly": {
+          "DIRECT": 3
+        },
+        "Direct_LLM": {
+          "CONFIRM": 1,
+          "TENTATIVE": 2
+        }
+      },
+      "E2-AT": {
+        "Ours": {
+          "WAIT": 3
+        },
+        "EmotionOnly": {
+          "DIRECT": 3
+        },
+        "Direct_LLM": {
+          "TENTATIVE": 3
+        }
+      },
+      "E3": {
+        "Ours": {
+          "WAIT": 1,
+          "TENTATIVE": 1,
+          "DIRECT": 1
+        },
+        "EmotionOnly": {
+          "DIRECT": 3
+        },
+        "Direct_LLM": {
+          "CONFIRM": 1,
+          "TENTATIVE": 2
+        }
+      }
+    }
+  },
+  "paired_defer_probes_2": {
+    "Ours": {
+      "DEFER": 2
+    },
+    "EmotionOnly": {
+      "DEFER": 2
+    },
+    "Direct_LLM": {
+      "DEFER": 2
+    }
+  },
+  "e2at_insufficient_first_audit": {
+    "total_e2at_scenarios": 34,
+    "all_triggered_insufficient_first": true,
+    "all_interpretable_C_marked_null": true
+  },
+  "output_files": {
+    "config_manifest": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_experiment_config_and_manifest.json",
+    "results_138_jsonl": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_3way_results_138.jsonl",
+    "decisions_138_json": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_policy_decisions_138.json",
+    "threshold_flips_json": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_threshold_062_vs_066_flips.json",
+    "run_log_json": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_run_log_and_metadata.json",
+    "blind_pack_138": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_blind_eval_pack_138.json",
+    "blind_key_138": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/DO_NOT_OPEN_stage3_blind_key_138.json",
+    "blind_pack_compact_24": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/stage3_blind_eval_compact_24.json",
+    "blind_key_compact_24": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/task3_pretest/stage3/DO_NOT_OPEN_stage3_blind_key_compact_24.json"
+  }
+}

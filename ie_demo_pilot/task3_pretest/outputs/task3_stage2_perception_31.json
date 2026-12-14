@@ -1,0 +1,5810 @@
+{
+  "schema": "task3_stage2_frozen_perception_31_v1",
+  "generated_at_utc": "2026-12-10T17:07:10.586144+00:00",
+  "runtime_sec": 55.41,
+  "llm_calls": 0,
+  "policy_calls": 0,
+  "frozen_config": {
+    "visual_model": "MAE-DFER DFEW Fold 1 (16f YuNet, MPS fp32)",
+    "visual_ckpt_sha256": "e68058c5d479db556bc7932a3f07b31e1858405ea3012ae048a7c93c2538a6dd",
+    "visual_temperature": 1.5,
+    "thresholds_file": "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/config/task3_pilot_thresholds.json",
+    "conflict_threshold_used": 0.35,
+    "quality_threshold_used": 0.45
+  },
+  "summary": {
+    "total_candidates": 31,
+    "natural_state_counts": {
+      "E4_natural_conflict": 19,
+      "E1_normal_non_conflict": 12
+    },
+    "by_primary_slot_and_natural_state": {
+      "P2_e2v_short_ambiguous": {
+        "E4_natural_conflict": 6,
+        "E1_normal_non_conflict": 1
+      },
+      "monologue_style_utterance": {
+        "E1_normal_non_conflict": 3,
+        "E4_natural_conflict": 6
+      },
+      "natural_helpless_dilemma": {
+        "E1_normal_non_conflict": 1
+      },
+      "sharing_listen": {
+        "E4_natural_conflict": 7,
+        "E1_normal_non_conflict": 7
+      }
+    },
+    "e3_fixed_degrade_reaches_q_below_045_count": 12,
+    "e1_in_062_to_066_entropy_band": [
+      "C06:G00015_16_21_016",
+      "C09:G00002_16_07_022",
+      "C11:G00009_37_12_016",
+      "C24:G00010_31_08_011"
+    ],
+    "e2v_in_062_to_066_entropy_band": [
+      "C29:G00001_27_02_044"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_no": "C01",
+      "sample_id": "G00011_55_06_007",
+      "dialogue_session_id": "G00011_55",
+      "batch": "batch1_54",
+      "speaker_key": "G00011_06",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 8.8,
+      "transcript": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00011/G00011_55/G00011_55_06/G00011_55_06_007.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "强烈悲痛倾诉，事件与情绪指向清晰，无角色错位",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00011_55",
+        "total_turns_in_dialogue": 13,
+        "turn_index_1based": 7,
+        "speaker_id": "06",
+        "prev_turn": {
+          "sample_id": "G00011_55_06_006",
+          "speaker_id": "06",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00011_55_06_008",
+          "speaker_id": "06",
+          "emotion_result": "sad"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.9346,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.60281,
+            2.6724,
+            -0.83207,
+            0.42651,
+            -0.45499,
+            -0.9675,
+            -0.49906
+          ],
+          "distribution": {
+            "joy": 0.0638,
+            "sadness": 0.5661,
+            "anger": 0.1267,
+            "fear": 0.0683,
+            "surprise": 0.0704,
+            "disgust": 0.05,
+            "neutral": 0.0547
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.896,
+          "distribution": {
+            "joy": 0.0093,
+            "sadness": 0.7333,
+            "anger": 0.0046,
+            "fear": 0.2479,
+            "surprise": 0.0001,
+            "disgust": 0.0043,
+            "neutral": 0.0004
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.55,
+          "branch": "sensevoice_tag(joy)",
+          "transcript": "我我真的不能接受我不能接受，他一下子就没了，他一下子就没了，你知道吧？他存在过，他一下子就没了。",
+          "distribution": {
+            "joy": 0.55,
+            "sadness": 0.04,
+            "anger": 0.04,
+            "fear": 0.04,
+            "surprise": 0.04,
+            "disgust": 0.04,
+            "neutral": 0.25
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "sadness",
+          "dominant_prob": 0.5075,
+          "valence": -0.3253,
+          "arousal": 0.5064,
+          "predictive_entropy": 0.7697,
+          "top_two_margin": 0.3519,
+          "cross_modal_disagreement": 0.3855,
+          "signal_quality": 0.7935,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.1556,
+            "sadness": 0.5075,
+            "anger": 0.0607,
+            "fear": 0.1294,
+            "surprise": 0.0369,
+            "disgust": 0.0305,
+            "neutral": 0.0794
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.4696,
+            "valence": -0.2495,
+            "arousal": 0.5079,
+            "predictive_entropy": 0.7289,
+            "top_two_margin": 0.2546,
+            "cross_modal_disagreement": 0.7449,
+            "signal_quality": 0.723,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.215,
+              "sadness": 0.4696,
+              "anger": 0.0181,
+              "fear": 0.1688,
+              "surprise": 0.0153,
+              "disgust": 0.0179,
+              "neutral": 0.0953
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.5661,
+            "valence": -0.4425,
+            "arousal": 0.504,
+            "predictive_entropy": 0.7391,
+            "top_two_margin": 0.4394,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9346,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0638,
+              "sadness": 0.5661,
+              "anger": 0.1267,
+              "fear": 0.0683,
+              "surprise": 0.0704,
+              "disgust": 0.05,
+              "neutral": 0.0547
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2276,
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.4845,
+            "valence": -0.2726,
+            "arousal": 0.505,
+            "predictive_entropy": 0.7443,
+            "top_two_margin": 0.2891,
+            "cross_modal_disagreement": 0.3722,
+            "signal_quality": 0.5578,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.1954,
+              "sadness": 0.4845,
+              "anger": 0.028,
+              "fear": 0.1551,
+              "surprise": 0.0229,
+              "disgust": 0.0214,
+              "neutral": 0.0926
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C02",
+      "sample_id": "G00008_50_11_007",
+      "dialogue_session_id": "G00008_50",
+      "batch": "batch1_54",
+      "speaker_key": "G00008_11",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 7.45,
+      "transcript": "就贼烦人，你知道吗？就每次出门啊都得揣个充电器呀，要不揣个充电宝就贼有什么用用电焦虑，你知道吗？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00008/G00008_50/G00008_50_11/G00008_50_11_007.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常烦躁倾诉（出门带充电宝/电量焦虑），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_50",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 6,
+        "speaker_id": "11",
+        "prev_turn": {
+          "sample_id": "G00008_50_07_006",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00008_50_11_009",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9323,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.34406,
+            -0.29412,
+            -0.5599,
+            2.94423,
+            -0.47075,
+            -1.13324,
+            -0.76807
+          ],
+          "distribution": {
+            "joy": 0.0708,
+            "sadness": 0.0732,
+            "anger": 0.6343,
+            "fear": 0.0534,
+            "surprise": 0.0651,
+            "disgust": 0.0419,
+            "neutral": 0.0613
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.9302,
+          "distribution": {
+            "joy": 0.0013,
+            "sadness": 0.1512,
+            "anger": 0.285,
+            "fear": 0.0003,
+            "surprise": 0.0026,
+            "disgust": 0.0043,
+            "neutral": 0.5554
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.84,
+          "branch": "lexicon_hit(anger,fear)",
+          "transcript": "就贼烦人，你知道吗？就每次出门啊都得揣个充电器呀，要不揣个充电宝就贼有什么用用电焦虑，你知道吗？",
+          "distribution": {
+            "joy": 0.0314,
+            "sadness": 0.0314,
+            "anger": 0.4214,
+            "fear": 0.4214,
+            "surprise": 0.0314,
+            "disgust": 0.0314,
+            "neutral": 0.0314
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.4479,
+          "valence": -0.4133,
+          "arousal": 0.6567,
+          "predictive_entropy": 0.778,
+          "top_two_margin": 0.2258,
+          "cross_modal_disagreement": 0.2885,
+          "signal_quality": 0.9008,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0346,
+            "sadness": 0.0871,
+            "anger": 0.4479,
+            "fear": 0.1495,
+            "surprise": 0.0331,
+            "disgust": 0.0257,
+            "neutral": 0.2221
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.3497,
+            "valence": -0.4044,
+            "arousal": 0.6063,
+            "predictive_entropy": 0.7587,
+            "top_two_margin": 0.043,
+            "cross_modal_disagreement": 0.4858,
+            "signal_quality": 0.8851,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0156,
+              "sadness": 0.0944,
+              "anger": 0.3497,
+              "fear": 0.2001,
+              "surprise": 0.0163,
+              "disgust": 0.0172,
+              "neutral": 0.3068
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6343,
+            "valence": -0.4303,
+            "arousal": 0.7524,
+            "predictive_entropy": 0.6712,
+            "top_two_margin": 0.561,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9323,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0708,
+              "sadness": 0.0732,
+              "anger": 0.6343,
+              "fear": 0.0534,
+              "surprise": 0.0651,
+              "disgust": 0.0419,
+              "neutral": 0.0613
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2324,
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.3297,
+            "valence": -0.3923,
+            "arousal": 0.6024,
+            "predictive_entropy": 0.8213,
+            "top_two_margin": 0.0462,
+            "cross_modal_disagreement": 0.3473,
+            "signal_quality": 0.6675,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0195,
+              "sadness": 0.1057,
+              "anger": 0.3297,
+              "fear": 0.1844,
+              "surprise": 0.0478,
+              "disgust": 0.0294,
+              "neutral": 0.2835
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C03",
+      "sample_id": "G00009_21_12_030",
+      "dialogue_session_id": "G00009_21",
+      "batch": "batch1_54",
+      "speaker_key": "G00009_12",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 10.35,
+      "transcript": "就很低俗，然后那个刷的那个音乐呀，然后包括整体内容啊都很俗很低俗。然后包括好多人看那个乱七八糟的一些东西。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00009/G00009_21/G00009_21_12/G00009_21_12_030.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称吐槽刷到的低俗内容，无特定亲友指责",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_21",
+        "total_turns_in_dialogue": 43,
+        "turn_index_1based": 26,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00009_21_14_029",
+          "speaker_id": "14",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00009_21_14_031",
+          "speaker_id": "14",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9288,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.40089,
+            -0.48734,
+            -0.24834,
+            2.94926,
+            -0.67034,
+            -0.8092,
+            -0.90646
+          ],
+          "distribution": {
+            "joy": 0.0681,
+            "sadness": 0.0642,
+            "anger": 0.6351,
+            "fear": 0.0486,
+            "surprise": 0.0569,
+            "disgust": 0.0518,
+            "neutral": 0.0753
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 1.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "就很低俗，然后那个刷的那个音乐呀，然后包括整体内容啊都很很俗很低俗。然后包括好多人看那个乱七八糟的一些东西。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4459,
+          "valence": -0.238,
+          "arousal": 0.5027,
+          "predictive_entropy": 0.7365,
+          "top_two_margin": 0.1219,
+          "cross_modal_disagreement": 0.3894,
+          "signal_quality": 0.6429,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0509,
+            "sadness": 0.0491,
+            "anger": 0.324,
+            "fear": 0.0415,
+            "surprise": 0.0455,
+            "disgust": 0.0431,
+            "neutral": 0.4459
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.79,
+            "valence": -0.0595,
+            "arousal": 0.2823,
+            "predictive_entropy": 0.4575,
+            "top_two_margin": 0.755,
+            "cross_modal_disagreement": 0.2508,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.035,
+              "disgust": 0.035,
+              "neutral": 0.79
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6351,
+            "valence": -0.4303,
+            "arousal": 0.74,
+            "predictive_entropy": 0.671,
+            "top_two_margin": 0.5597,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9288,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0681,
+              "sadness": 0.0642,
+              "anger": 0.6351,
+              "fear": 0.0486,
+              "surprise": 0.0569,
+              "disgust": 0.0518,
+              "neutral": 0.0753
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2214,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6687,
+            "valence": -0.1052,
+            "arousal": 0.3533,
+            "predictive_entropy": 0.6199,
+            "top_two_margin": 0.5689,
+            "cross_modal_disagreement": 0.3267,
+            "signal_quality": 0.4071,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0426,
+              "sadness": 0.0452,
+              "anger": 0.0998,
+              "fear": 0.0415,
+              "surprise": 0.0635,
+              "disgust": 0.0387,
+              "neutral": 0.6687
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C04",
+      "sample_id": "G00006_36_07_001",
+      "dialogue_session_id": "G00006_36",
+      "batch": "batch1_54",
+      "speaker_key": "G00006_07",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 2.41,
+      "transcript": "我跟你讲，我前两天吓死了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00006/G00006_36/G00006_36_07/G00006_36_07_001.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen"
+      ],
+      "screening_reason_zh": "简短明确惊吓倾诉（V1 T3_11 回归样本）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_36",
+        "total_turns_in_dialogue": 33,
+        "turn_index_1based": 1,
+        "speaker_id": "07",
+        "prev_turn": null,
+        "next_turn": {
+          "sample_id": "G00006_36_12_002",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9468,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.12599,
+            -0.81473,
+            -0.13438,
+            2.44101,
+            -0.51933,
+            0.00325,
+            -1.10018
+          ],
+          "distribution": {
+            "joy": 0.0948,
+            "sadness": 0.0599,
+            "anger": 0.5251,
+            "fear": 0.0495,
+            "surprise": 0.073,
+            "disgust": 0.1034,
+            "neutral": 0.0943
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "fear",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0252,
+            "sadness": 0.0799,
+            "anger": 0.0013,
+            "fear": 0.5493,
+            "surprise": 0.3412,
+            "disgust": 0.0016,
+            "neutral": 0.0015
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我跟你讲，我前两天吓死了。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.2737,
+          "valence": -0.3177,
+          "arousal": 0.6233,
+          "predictive_entropy": 0.9322,
+          "top_two_margin": 0.0785,
+          "cross_modal_disagreement": 0.4423,
+          "signal_quality": 0.6489,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0706,
+            "sadness": 0.0676,
+            "anger": 0.2737,
+            "fear": 0.1831,
+            "surprise": 0.1411,
+            "disgust": 0.0687,
+            "neutral": 0.1952
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "fear",
+            "dominant_prob": 0.3097,
+            "valence": -0.2665,
+            "arousal": 0.5765,
+            "predictive_entropy": 0.8349,
+            "top_two_margin": 0.0189,
+            "cross_modal_disagreement": 0.575,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0476,
+              "sadness": 0.0749,
+              "anger": 0.0357,
+              "fear": 0.3097,
+              "surprise": 0.2056,
+              "disgust": 0.0358,
+              "neutral": 0.2907
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5251,
+            "valence": -0.3718,
+            "arousal": 0.6728,
+            "predictive_entropy": 0.785,
+            "top_two_margin": 0.4217,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9468,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0948,
+              "sadness": 0.0599,
+              "anger": 0.5251,
+              "fear": 0.0495,
+              "surprise": 0.073,
+              "disgust": 0.1034,
+              "neutral": 0.0943
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2314,
+          "fusion": {
+            "dominant_emotion": "fear",
+            "dominant_prob": 0.2627,
+            "valence": -0.2549,
+            "arousal": 0.562,
+            "predictive_entropy": 0.9031,
+            "top_two_margin": 0.0025,
+            "cross_modal_disagreement": 0.3507,
+            "signal_quality": 0.4105,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0665,
+              "sadness": 0.0795,
+              "anger": 0.0577,
+              "fear": 0.2627,
+              "surprise": 0.2037,
+              "disgust": 0.0697,
+              "neutral": 0.2602
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C05",
+      "sample_id": "G00009_38_14_001",
+      "dialogue_session_id": "G00009_38",
+      "batch": "batch1_54",
+      "speaker_key": "G00009_14",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 3.14,
+      "transcript": "我说前段时间发生一个事儿，我差点没吓死。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00009/G00009_38/G00009_38_14/G00009_38_14_001.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称分享惊险经历，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_38",
+        "total_turns_in_dialogue": 35,
+        "turn_index_1based": 1,
+        "speaker_id": "14",
+        "prev_turn": null,
+        "next_turn": {
+          "sample_id": "G00009_38_12_002",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.9275,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.6771,
+            0.00795,
+            1.66188,
+            -0.04327,
+            0.06836,
+            -1.12947,
+            -0.57408
+          ],
+          "distribution": {
+            "joy": 0.0812,
+            "sadness": 0.1282,
+            "anger": 0.1239,
+            "fear": 0.087,
+            "surprise": 0.1335,
+            "disgust": 0.0601,
+            "neutral": 0.3862
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.9169,
+          "distribution": {
+            "joy": 0.0008,
+            "sadness": 0.0948,
+            "anger": 0.0032,
+            "fear": 0.0038,
+            "surprise": 0.0004,
+            "disgust": 0.0103,
+            "neutral": 0.8866
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我说前段时间发生一个事儿，我差点没吓死。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.6232,
+          "valence": -0.1241,
+          "arousal": 0.3504,
+          "predictive_entropy": 0.6782,
+          "top_two_margin": 0.5205,
+          "cross_modal_disagreement": 0.1247,
+          "signal_quality": 0.7815,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0474,
+            "sadness": 0.1027,
+            "anger": 0.0652,
+            "fear": 0.0508,
+            "surprise": 0.0679,
+            "disgust": 0.0427,
+            "neutral": 0.6232
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7784,
+            "valence": -0.0854,
+            "arousal": 0.2724,
+            "predictive_entropy": 0.4597,
+            "top_two_margin": 0.6923,
+            "cross_modal_disagreement": 0.1614,
+            "signal_quality": 0.7085,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0252,
+              "sadness": 0.0861,
+              "anger": 0.0268,
+              "fear": 0.0272,
+              "surprise": 0.0249,
+              "disgust": 0.0314,
+              "neutral": 0.7784
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.3862,
+            "valence": -0.1832,
+            "arousal": 0.4695,
+            "predictive_entropy": 0.896,
+            "top_two_margin": 0.2527,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9275,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0812,
+              "sadness": 0.1282,
+              "anger": 0.1239,
+              "fear": 0.087,
+              "surprise": 0.1335,
+              "disgust": 0.0601,
+              "neutral": 0.3862
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2258,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6834,
+            "valence": -0.0929,
+            "arousal": 0.3205,
+            "predictive_entropy": 0.5926,
+            "top_two_margin": 0.5869,
+            "cross_modal_disagreement": 0.3129,
+            "signal_quality": 0.5476,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0302,
+              "sadness": 0.083,
+              "anger": 0.0311,
+              "fear": 0.0321,
+              "surprise": 0.0965,
+              "disgust": 0.0437,
+              "neutral": 0.6834
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C06",
+      "sample_id": "G00015_16_21_016",
+      "dialogue_session_id": "G00015_16",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_21",
+      "dataset_ekman": "neutral",
+      "votes": "5/5",
+      "duration_sec": 8.2,
+      "transcript": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_16/G00015_16_21/G00015_16_21_016.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "表达突发家庭计划与未准备好之无措感，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_16",
+        "total_turns_in_dialogue": 18,
+        "turn_index_1based": 15,
+        "speaker_id": "21",
+        "prev_turn": {
+          "sample_id": "G00015_16_20_015",
+          "speaker_id": "20",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00015_16_20_017",
+          "speaker_id": "20",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9284,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.55045,
+            -0.60464,
+            1.27508,
+            2.33069,
+            -1.18659,
+            -1.35234,
+            -1.06447
+          ],
+          "distribution": {
+            "joy": 0.0708,
+            "sadness": 0.0683,
+            "anger": 0.4835,
+            "fear": 0.0503,
+            "surprise": 0.0463,
+            "disgust": 0.0415,
+            "neutral": 0.2392
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.002,
+            "sadness": 0.0017,
+            "anger": 0.0008,
+            "fear": 0.0,
+            "surprise": 0.0001,
+            "disgust": 0.0047,
+            "neutral": 0.9907
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "哎呦你知道这个计划，这是两家人的事情，我觉得我我爸妈也没有准备好，这个事，太太突然了，你知道吗？",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.6188,
+          "valence": -0.1536,
+          "arousal": 0.3996,
+          "predictive_entropy": 0.6266,
+          "top_two_margin": 0.4192,
+          "cross_modal_disagreement": 0.2643,
+          "signal_quality": 0.8095,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0423,
+            "sadness": 0.0412,
+            "anger": 0.1996,
+            "fear": 0.0337,
+            "surprise": 0.0322,
+            "disgust": 0.0322,
+            "neutral": 0.6188
+          }
+        },
+        "in_062_to_066_entropy_band": true
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.8538,
+            "valence": -0.0415,
+            "arousal": 0.2554,
+            "predictive_entropy": 0.3484,
+            "top_two_margin": 0.8273,
+            "cross_modal_disagreement": 0.2249,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0247,
+              "sadness": 0.0245,
+              "anger": 0.0239,
+              "fear": 0.0234,
+              "surprise": 0.0234,
+              "disgust": 0.0265,
+              "neutral": 0.8538
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4835,
+            "valence": -0.3345,
+            "arousal": 0.6326,
+            "predictive_entropy": 0.7653,
+            "top_two_margin": 0.2443,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9284,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0708,
+              "sadness": 0.0683,
+              "anger": 0.4835,
+              "fear": 0.0503,
+              "surprise": 0.0463,
+              "disgust": 0.0415,
+              "neutral": 0.2392
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2265,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7599,
+            "valence": -0.0507,
+            "arousal": 0.3092,
+            "predictive_entropy": 0.4881,
+            "top_two_margin": 0.6685,
+            "cross_modal_disagreement": 0.3229,
+            "signal_quality": 0.5755,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0296,
+              "sadness": 0.0294,
+              "anger": 0.0338,
+              "fear": 0.0285,
+              "surprise": 0.0914,
+              "disgust": 0.0275,
+              "neutral": 0.7599
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C07",
+      "sample_id": "G00002_10_08_003",
+      "dialogue_session_id": "G00002_10",
+      "batch": "batch1_54",
+      "speaker_key": "G00002_08",
+      "dataset_ekman": "sadness",
+      "votes": "3/5",
+      "duration_sec": 11.8,
+      "transcript": "整天东躲西藏的啊，小秋跟他妈妈三天两头的也见不到我。然后他妈妈就把他给带走了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00002/G00002_10/G00002_10_08/G00002_10_08_003.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "第一人称讲述分离苦闷，语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_10",
+        "total_turns_in_dialogue": 11,
+        "turn_index_1based": 3,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00002_10_08_002",
+          "speaker_id": "08",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00002_10_08_004",
+          "speaker_id": "08",
+          "emotion_result": "sad"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9325,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.56817,
+            -0.68707,
+            0.47318,
+            2.78017,
+            -0.93353,
+            -0.41906,
+            -1.04341
+          ],
+          "distribution": {
+            "joy": 0.063,
+            "sadness": 0.0582,
+            "anger": 0.5876,
+            "fear": 0.0459,
+            "surprise": 0.0494,
+            "disgust": 0.0696,
+            "neutral": 0.1262
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 1.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "整天东躲西藏的啊，小邱跟他妈妈三天两头的也见不到我。然后他妈妈就把他给带走了。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4697,
+          "valence": -0.2291,
+          "arousal": 0.4808,
+          "predictive_entropy": 0.7302,
+          "top_two_margin": 0.1681,
+          "cross_modal_disagreement": 0.3484,
+          "signal_quality": 0.6442,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0485,
+            "sadness": 0.0462,
+            "anger": 0.3016,
+            "fear": 0.0403,
+            "surprise": 0.042,
+            "disgust": 0.0517,
+            "neutral": 0.4697
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.79,
+            "valence": -0.0595,
+            "arousal": 0.2823,
+            "predictive_entropy": 0.4575,
+            "top_two_margin": 0.755,
+            "cross_modal_disagreement": 0.2508,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.035,
+              "disgust": 0.035,
+              "neutral": 0.79
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5876,
+            "valence": -0.411,
+            "arousal": 0.6937,
+            "predictive_entropy": 0.7139,
+            "top_two_margin": 0.4613,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9325,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.063,
+              "sadness": 0.0582,
+              "anger": 0.5876,
+              "fear": 0.0459,
+              "surprise": 0.0494,
+              "disgust": 0.0696,
+              "neutral": 0.1262
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2254,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7095,
+            "valence": -0.0803,
+            "arousal": 0.3246,
+            "predictive_entropy": 0.5714,
+            "top_two_margin": 0.6312,
+            "cross_modal_disagreement": 0.2046,
+            "signal_quality": 0.4085,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0374,
+              "sadness": 0.0401,
+              "anger": 0.0407,
+              "fear": 0.0529,
+              "surprise": 0.0783,
+              "disgust": 0.0411,
+              "neutral": 0.7095
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C08",
+      "sample_id": "G00002_38_07_004",
+      "dialogue_session_id": "G00002_38",
+      "batch": "batch2_100",
+      "speaker_key": "G00002_07",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 12.59,
+      "transcript": "可是我不理解为什么有的人你不爱他，你就不要养他，为什么要伤害他呢？你知道当我去到那个基地的时候，我看到有好多好多只。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00002/G00002_38/G00002_38_07/G00002_38_07_004.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "动情倾诉看到动物受伤害的难过，无角色错位",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_38",
+        "total_turns_in_dialogue": 8,
+        "turn_index_1based": 3,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00002_38_07_003",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00002_38_07_005",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9422,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.30085,
+            -0.38064,
+            -0.20495,
+            2.96934,
+            -0.8599,
+            -1.06874,
+            -0.88875
+          ],
+          "distribution": {
+            "joy": 0.0723,
+            "sadness": 0.0686,
+            "anger": 0.6399,
+            "fear": 0.0489,
+            "surprise": 0.0498,
+            "disgust": 0.0433,
+            "neutral": 0.0771
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0003,
+            "sadness": 0.6174,
+            "anger": 0.1028,
+            "fear": 0.0006,
+            "surprise": 0.0002,
+            "disgust": 0.1522,
+            "neutral": 0.1265
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 0.78,
+          "branch": "lexicon_hit(surprise)",
+          "transcript": "可是我不理解为什么有的人你不爱他，你就不要养他，为什么要伤害他呢？你知道当我去到那个基地的时候，我看到有好多好多只。",
+          "distribution": {
+            "joy": 0.0314,
+            "sadness": 0.0314,
+            "anger": 0.0314,
+            "fear": 0.0314,
+            "surprise": 0.8114,
+            "disgust": 0.0314,
+            "neutral": 0.0314
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.306,
+          "valence": -0.3178,
+          "arousal": 0.6579,
+          "predictive_entropy": 0.8429,
+          "top_two_margin": 0.0005,
+          "cross_modal_disagreement": 0.539,
+          "signal_quality": 0.7407,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0418,
+            "sadness": 0.179,
+            "anger": 0.3055,
+            "fear": 0.0319,
+            "surprise": 0.306,
+            "disgust": 0.0637,
+            "neutral": 0.0722
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.4945,
+            "valence": -0.2371,
+            "arousal": 0.5949,
+            "predictive_entropy": 0.7206,
+            "top_two_margin": 0.2342,
+            "cross_modal_disagreement": 0.7345,
+            "signal_quality": 0.64,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0193,
+              "sadness": 0.2603,
+              "anger": 0.0593,
+              "fear": 0.0194,
+              "surprise": 0.4945,
+              "disgust": 0.0786,
+              "neutral": 0.0686
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6399,
+            "valence": -0.4275,
+            "arousal": 0.7436,
+            "predictive_entropy": 0.6629,
+            "top_two_margin": 0.5628,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9422,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0723,
+              "sadness": 0.0686,
+              "anger": 0.6399,
+              "fear": 0.0489,
+              "surprise": 0.0498,
+              "disgust": 0.0433,
+              "neutral": 0.0771
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.233,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.4433,
+            "valence": -0.2362,
+            "arousal": 0.5767,
+            "predictive_entropy": 0.7869,
+            "top_two_margin": 0.2073,
+            "cross_modal_disagreement": 0.4118,
+            "signal_quality": 0.5043,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0243,
+              "sadness": 0.2361,
+              "anger": 0.0787,
+              "fear": 0.0237,
+              "surprise": 0.4433,
+              "disgust": 0.0837,
+              "neutral": 0.1103
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C09",
+      "sample_id": "G00002_16_07_022",
+      "dialogue_session_id": "G00002_16",
+      "batch": "batch2_100",
+      "speaker_key": "G00002_07",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 9.38,
+      "transcript": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00002/G00002_16/G00002_16_07/G00002_16_07_022.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常厌恶吐槽（邋遢气味），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_16",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 17,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00002_16_07_021",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00002_16_07_024",
+          "speaker_id": "07",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9429,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.27268,
+            -0.36843,
+            -0.52113,
+            2.90815,
+            -0.59372,
+            -1.08468,
+            -0.7495
+          ],
+          "distribution": {
+            "joy": 0.0755,
+            "sadness": 0.0709,
+            "anger": 0.6297,
+            "fear": 0.055,
+            "surprise": 0.061,
+            "disgust": 0.044,
+            "neutral": 0.064
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.8555,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 1.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 0.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我真的服了，我没有见过这么邋遢的人。而且你如果从他们家门口路过的话，你一定会闻到一种就是酸臭酸臭的味儿。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.6457,
+          "valence": -0.4235,
+          "arousal": 0.7214,
+          "predictive_entropy": 0.6247,
+          "top_two_margin": 0.4933,
+          "cross_modal_disagreement": 0.3815,
+          "signal_quality": 0.7661,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0462,
+            "sadness": 0.0443,
+            "anger": 0.6457,
+            "fear": 0.0378,
+            "surprise": 0.0402,
+            "disgust": 0.0333,
+            "neutral": 0.1524
+          }
+        },
+        "in_062_to_066_entropy_band": true
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6569,
+            "valence": -0.4226,
+            "arousal": 0.7025,
+            "predictive_entropy": 0.554,
+            "top_two_margin": 0.443,
+            "cross_modal_disagreement": 0.8132,
+            "signal_quality": 0.6778,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0258,
+              "sadness": 0.0258,
+              "anger": 0.6569,
+              "fear": 0.0258,
+              "surprise": 0.0258,
+              "disgust": 0.0258,
+              "neutral": 0.2139
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6297,
+            "valence": -0.4247,
+            "arousal": 0.7487,
+            "predictive_entropy": 0.677,
+            "top_two_margin": 0.5541,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9429,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0755,
+              "sadness": 0.0709,
+              "anger": 0.6297,
+              "fear": 0.055,
+              "surprise": 0.061,
+              "disgust": 0.044,
+              "neutral": 0.064
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.231,
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5739,
+            "valence": -0.384,
+            "arousal": 0.6702,
+            "predictive_entropy": 0.6735,
+            "top_two_margin": 0.3581,
+            "cross_modal_disagreement": 0.491,
+            "signal_quality": 0.5288,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0389,
+              "sadness": 0.0418,
+              "anger": 0.5739,
+              "fear": 0.0282,
+              "surprise": 0.0583,
+              "disgust": 0.0432,
+              "neutral": 0.2157
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C10",
+      "sample_id": "G00008_04_11_009",
+      "dialogue_session_id": "G00008_04",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_11",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 3.85,
+      "transcript": "哎呀，反正呀这事儿出的反正挺闹心的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_04/G00008_04_11/G00008_04_11_009.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "自然日常郁闷倾诉（这事儿出的挺闹心的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_04",
+        "total_turns_in_dialogue": 19,
+        "turn_index_1based": 6,
+        "speaker_id": "11",
+        "prev_turn": {
+          "sample_id": "G00008_04_11_007",
+          "speaker_id": "11",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00008_04_07_010",
+          "speaker_id": "07",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9331,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.71702,
+            0.53512,
+            0.07533,
+            0.74264,
+            -1.07676,
+            0.34734,
+            0.5063
+          ],
+          "distribution": {
+            "joy": 0.0786,
+            "sadness": 0.1811,
+            "anger": 0.2079,
+            "fear": 0.1776,
+            "surprise": 0.0618,
+            "disgust": 0.1598,
+            "neutral": 0.1333
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0007,
+            "sadness": 0.0001,
+            "anger": 0.0008,
+            "fear": 0.0004,
+            "surprise": 0.882,
+            "disgust": 0.0083,
+            "neutral": 0.1077
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "哎呀，反正呀这事儿出的反正挺闹心的。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.2761,
+          "valence": -0.2207,
+          "arousal": 0.5404,
+          "predictive_entropy": 0.9317,
+          "top_two_margin": 0.0339,
+          "cross_modal_disagreement": 0.4259,
+          "signal_quality": 0.6444,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0562,
+            "sadness": 0.1055,
+            "anger": 0.1187,
+            "fear": 0.1039,
+            "surprise": 0.2761,
+            "disgust": 0.0974,
+            "neutral": 0.2422
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.476,
+            "valence": -0.0621,
+            "arousal": 0.5466,
+            "predictive_entropy": 0.6778,
+            "top_two_margin": 0.1322,
+            "cross_modal_disagreement": 0.577,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0353,
+              "sadness": 0.0351,
+              "anger": 0.0354,
+              "fear": 0.0352,
+              "surprise": 0.476,
+              "disgust": 0.0391,
+              "neutral": 0.3438
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.2079,
+            "valence": -0.3907,
+            "arousal": 0.5338,
+            "predictive_entropy": 0.9643,
+            "top_two_margin": 0.0269,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9331,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0786,
+              "sadness": 0.1811,
+              "anger": 0.2079,
+              "fear": 0.1776,
+              "surprise": 0.0618,
+              "disgust": 0.1598,
+              "neutral": 0.1333
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2299,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.4168,
+            "valence": -0.0926,
+            "arousal": 0.5362,
+            "predictive_entropy": 0.7496,
+            "top_two_margin": 0.0736,
+            "cross_modal_disagreement": 0.312,
+            "signal_quality": 0.41,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0401,
+              "sadness": 0.0555,
+              "anger": 0.0527,
+              "fear": 0.0476,
+              "surprise": 0.4168,
+              "disgust": 0.0441,
+              "neutral": 0.3433
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C11",
+      "sample_id": "G00009_37_12_016",
+      "dialogue_session_id": "G00009_37",
+      "batch": "batch2_100",
+      "speaker_key": "G00009_12",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 7.45,
+      "transcript": "但是我当时不知道，我赶紧开车门，但是已经被水压挤的那个车门就已经完全打不开了，就已经完全打不开了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00009/G00009_37/G00009_37_12/G00009_37_12_016.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "完整讲述车门被水压挤住打不开的惊险经历",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00009_37",
+        "total_turns_in_dialogue": 27,
+        "turn_index_1based": 12,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00009_37_14_015",
+          "speaker_id": "14",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00009_37_14_017",
+          "speaker_id": "14",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9279,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.41809,
+            -0.4016,
+            -0.22564,
+            2.871,
+            -0.63129,
+            -1.32636,
+            -0.68945
+          ],
+          "distribution": {
+            "joy": 0.0697,
+            "sadness": 0.0704,
+            "anger": 0.6241,
+            "fear": 0.0581,
+            "surprise": 0.0604,
+            "disgust": 0.038,
+            "neutral": 0.0792
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0002,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 0.9997
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "但我当时不知道，我赶紧开车门，但是已经被水压挤的那个车门就已经完全打不开了，就已经完全打不开了。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.5615,
+          "valence": -0.1868,
+          "arousal": 0.4423,
+          "predictive_entropy": 0.6586,
+          "top_two_margin": 0.3085,
+          "cross_modal_disagreement": 0.3845,
+          "signal_quality": 0.8093,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.041,
+            "sadness": 0.0414,
+            "anger": 0.253,
+            "fear": 0.0366,
+            "surprise": 0.0375,
+            "disgust": 0.029,
+            "neutral": 0.5615
+          }
+        },
+        "in_062_to_066_entropy_band": true
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.8598,
+            "valence": -0.0398,
+            "arousal": 0.2549,
+            "predictive_entropy": 0.3373,
+            "top_two_margin": 0.8364,
+            "cross_modal_disagreement": 0.2494,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0233,
+              "sadness": 0.0234,
+              "anger": 0.0234,
+              "fear": 0.0233,
+              "surprise": 0.0233,
+              "disgust": 0.0234,
+              "neutral": 0.8598
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6241,
+            "valence": -0.4245,
+            "arousal": 0.7453,
+            "predictive_entropy": 0.6818,
+            "top_two_margin": 0.5449,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9279,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0697,
+              "sadness": 0.0704,
+              "anger": 0.6241,
+              "fear": 0.0581,
+              "surprise": 0.0604,
+              "disgust": 0.038,
+              "neutral": 0.0792
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2233,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7619,
+            "valence": -0.0781,
+            "arousal": 0.311,
+            "predictive_entropy": 0.4929,
+            "top_two_margin": 0.6892,
+            "cross_modal_disagreement": 0.3377,
+            "signal_quality": 0.5744,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0297,
+              "sadness": 0.0325,
+              "anger": 0.0727,
+              "fear": 0.032,
+              "surprise": 0.0439,
+              "disgust": 0.0272,
+              "neutral": 0.7619
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C12",
+      "sample_id": "G00013_30_17_018",
+      "dialogue_session_id": "G00013_30",
+      "batch": "batch2_100",
+      "speaker_key": "G00013_17",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 3.64,
+      "transcript": "那质量真是我觉得不行真是不行。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00013/G00013_30/G00013_30_17/G00013_30_17_018.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen"
+      ],
+      "screening_reason_zh": "简短日常不满抱怨（质量不行）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00013_30",
+        "total_turns_in_dialogue": 15,
+        "turn_index_1based": 15,
+        "speaker_id": "17",
+        "prev_turn": {
+          "sample_id": "G00013_30_17_016",
+          "speaker_id": "17",
+          "emotion_result": "neutral"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9344,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.17595,
+            -0.67946,
+            0.44247,
+            1.89256,
+            -0.76287,
+            0.28446,
+            -1.22038
+          ],
+          "distribution": {
+            "joy": 0.1028,
+            "sadness": 0.0735,
+            "anger": 0.4081,
+            "fear": 0.0512,
+            "surprise": 0.0695,
+            "disgust": 0.1397,
+            "neutral": 0.1552
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.081,
+            "sadness": 0.024,
+            "anger": 0.001,
+            "fear": 0.0524,
+            "surprise": 0.0281,
+            "disgust": 0.001,
+            "neutral": 0.8124
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "那质量真是我觉得不行真是不行。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.5124,
+          "valence": -0.1446,
+          "arousal": 0.4193,
+          "predictive_entropy": 0.7766,
+          "top_two_margin": 0.341,
+          "cross_modal_disagreement": 0.2106,
+          "signal_quality": 0.8115,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0871,
+            "sadness": 0.0525,
+            "anger": 0.1715,
+            "fear": 0.0556,
+            "surprise": 0.0526,
+            "disgust": 0.0684,
+            "neutral": 0.5124
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7349,
+            "valence": -0.0314,
+            "arousal": 0.3139,
+            "predictive_entropy": 0.5292,
+            "top_two_margin": 0.6576,
+            "cross_modal_disagreement": 0.0936,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0773,
+              "sadness": 0.0394,
+              "anger": 0.024,
+              "fear": 0.0583,
+              "surprise": 0.0421,
+              "disgust": 0.024,
+              "neutral": 0.7349
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4081,
+            "valence": -0.3264,
+            "arousal": 0.5885,
+            "predictive_entropy": 0.8701,
+            "top_two_margin": 0.2529,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9344,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.1028,
+              "sadness": 0.0735,
+              "anger": 0.4081,
+              "fear": 0.0512,
+              "surprise": 0.0695,
+              "disgust": 0.1397,
+              "neutral": 0.1552
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2265,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6574,
+            "valence": -0.047,
+            "arousal": 0.3416,
+            "predictive_entropy": 0.636,
+            "top_two_margin": 0.5746,
+            "cross_modal_disagreement": 0.2034,
+            "signal_quality": 0.5755,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0818,
+              "sadness": 0.0469,
+              "anger": 0.0318,
+              "fear": 0.0559,
+              "surprise": 0.0827,
+              "disgust": 0.0435,
+              "neutral": 0.6574
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C13",
+      "sample_id": "G00004_56_05_017",
+      "dialogue_session_id": "G00004_56",
+      "batch": "batch2_100",
+      "speaker_key": "G00004_05",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 4.08,
+      "transcript": "啊，买个淀粉肠，它用什么古泥做的就算了，现在连鸡蛋都这样。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00004/G00004_56/G00004_56_05/G00004_56_05_017.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "日常食品安全吐槽（淀粉肠/鸡蛋），语义完整",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00004_56",
+        "total_turns_in_dialogue": 20,
+        "turn_index_1based": 15,
+        "speaker_id": "05",
+        "prev_turn": {
+          "sample_id": "G00004_56_05_016",
+          "speaker_id": "05",
+          "emotion_result": "surprised"
+        },
+        "next_turn": {
+          "sample_id": "G00004_56_09_018",
+          "speaker_id": "09",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.942,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.9903,
+            0.37971,
+            0.56246,
+            2.02381,
+            -0.58766,
+            -0.71763,
+            -1.10805
+          ],
+          "distribution": {
+            "joy": 0.0581,
+            "sadness": 0.1449,
+            "anger": 0.4337,
+            "fear": 0.0538,
+            "surprise": 0.076,
+            "disgust": 0.0697,
+            "neutral": 0.1637
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0018,
+            "fear": 0.0,
+            "surprise": 0.0002,
+            "disgust": 0.0002,
+            "neutral": 0.9976
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "啊，买个淀粉肠，它用什么谷泥做的就算了，现在连鸡蛋都这样。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4856,
+          "valence": -0.2153,
+          "arousal": 0.4476,
+          "predictive_entropy": 0.7685,
+          "top_two_margin": 0.2567,
+          "cross_modal_disagreement": 0.3002,
+          "signal_quality": 0.6473,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0462,
+            "sadness": 0.0883,
+            "anger": 0.2289,
+            "fear": 0.0441,
+            "surprise": 0.055,
+            "disgust": 0.0519,
+            "neutral": 0.4856
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7888,
+            "valence": -0.0601,
+            "arousal": 0.283,
+            "predictive_entropy": 0.4594,
+            "top_two_margin": 0.7529,
+            "cross_modal_disagreement": 0.2427,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.0359,
+              "fear": 0.035,
+              "surprise": 0.0351,
+              "disgust": 0.0351,
+              "neutral": 0.7888
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4337,
+            "valence": -0.3801,
+            "arousal": 0.6224,
+            "predictive_entropy": 0.8442,
+            "top_two_margin": 0.27,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.942,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0581,
+              "sadness": 0.1449,
+              "anger": 0.4337,
+              "fear": 0.0538,
+              "surprise": 0.076,
+              "disgust": 0.0697,
+              "neutral": 0.1637
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2329,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.652,
+            "valence": -0.0777,
+            "arousal": 0.3565,
+            "predictive_entropy": 0.6252,
+            "top_two_margin": 0.5139,
+            "cross_modal_disagreement": 0.3859,
+            "signal_quality": 0.411,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0375,
+              "sadness": 0.0507,
+              "anger": 0.0404,
+              "fear": 0.0429,
+              "surprise": 0.1381,
+              "disgust": 0.0384,
+              "neutral": 0.652
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C14",
+      "sample_id": "G00012_35_13_034",
+      "dialogue_session_id": "G00012_35",
+      "batch": "batch2_100",
+      "speaker_key": "G00012_13",
+      "dataset_ekman": "neutral",
+      "votes": "5/5",
+      "duration_sec": 5.7,
+      "transcript": "我们说我们遇到了紧急那个别车的，然后把我们差点出了事故。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00012/G00012_35/G00012_35_13/G00012_35_13_034.mp4",
+      "primary_slot": "sharing_listen",
+      "eligible_slots": [
+        "sharing_listen",
+        "P1_e2v_clear_sharing"
+      ],
+      "screening_reason_zh": "分享遭遇别车差点出事故的后怕经历",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00012_35",
+        "total_turns_in_dialogue": 29,
+        "turn_index_1based": 25,
+        "speaker_id": "13",
+        "prev_turn": {
+          "sample_id": "G00012_35_13_033",
+          "speaker_id": "13",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00012_35_13_035",
+          "speaker_id": "13",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9334,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.7547,
+            -0.75457,
+            0.25248,
+            2.36765,
+            -0.44383,
+            -1.54418,
+            0.15025
+          ],
+          "distribution": {
+            "joy": 0.064,
+            "sadness": 0.064,
+            "anger": 0.5131,
+            "fear": 0.117,
+            "surprise": 0.0787,
+            "disgust": 0.0378,
+            "neutral": 0.1253
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 1.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我们说我们遇到了紧急那个别车的，然后把我们差点出了事故。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4691,
+          "valence": -0.2237,
+          "arousal": 0.4904,
+          "predictive_entropy": 0.7599,
+          "top_two_margin": 0.2032,
+          "cross_modal_disagreement": 0.3379,
+          "signal_quality": 0.6445,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.049,
+            "sadness": 0.049,
+            "anger": 0.2658,
+            "fear": 0.0746,
+            "surprise": 0.0561,
+            "disgust": 0.0364,
+            "neutral": 0.4691
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.79,
+            "valence": -0.0595,
+            "arousal": 0.2822,
+            "predictive_entropy": 0.4575,
+            "top_two_margin": 0.755,
+            "cross_modal_disagreement": 0.2507,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.035,
+              "disgust": 0.035,
+              "neutral": 0.79
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5131,
+            "valence": -0.3997,
+            "arousal": 0.7133,
+            "predictive_entropy": 0.786,
+            "top_two_margin": 0.3879,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9334,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.064,
+              "sadness": 0.064,
+              "anger": 0.5131,
+              "fear": 0.117,
+              "surprise": 0.0787,
+              "disgust": 0.0378,
+              "neutral": 0.1253
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2243,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6604,
+            "valence": -0.0722,
+            "arousal": 0.3579,
+            "predictive_entropy": 0.6165,
+            "top_two_margin": 0.5271,
+            "cross_modal_disagreement": 0.3742,
+            "signal_quality": 0.4081,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0401,
+              "sadness": 0.0406,
+              "anger": 0.0453,
+              "fear": 0.0448,
+              "surprise": 0.1333,
+              "disgust": 0.0355,
+              "neutral": 0.6604
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C15",
+      "sample_id": "G00004_47_05_010",
+      "dialogue_session_id": "G00004_47",
+      "batch": "batch2_100",
+      "speaker_key": "G00004_05",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 8.32,
+      "transcript": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能，哎呀，这这可咋整呀，这。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00004/G00004_47/G00004_47_05/G00004_47_05_010.mp4",
+      "primary_slot": "natural_helpless_dilemma",
+      "eligible_slots": [
+        "natural_helpless_dilemma"
+      ],
+      "screening_reason_zh": "自然表达出行受阻无措（这这可咋整呀）；非原生向AI求建议，仅可作无措案例或配人工预设GUIDANCE",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00004_47",
+        "total_turns_in_dialogue": 15,
+        "turn_index_1based": 10,
+        "speaker_id": "05",
+        "prev_turn": {
+          "sample_id": "G00004_47_09_009",
+          "speaker_id": "09",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00004_47_09_011",
+          "speaker_id": "09",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9423,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.96225,
+            0.0474,
+            0.3735,
+            2.08476,
+            -0.86993,
+            -0.86155,
+            -0.24456
+          ],
+          "distribution": {
+            "joy": 0.0596,
+            "sadness": 0.1169,
+            "anger": 0.4547,
+            "fear": 0.0962,
+            "surprise": 0.0634,
+            "disgust": 0.0638,
+            "neutral": 0.1453
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0043,
+            "sadness": 0.4898,
+            "anger": 0.2021,
+            "fear": 0.0395,
+            "surprise": 0.0379,
+            "disgust": 0.217,
+            "neutral": 0.0094
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "那那这个路肯定不能登三轮，只能走着去呀，你你怎么也不能哎呀，这这可咋整呀，这。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.2907,
+          "valence": -0.3717,
+          "arousal": 0.5257,
+          "predictive_entropy": 0.9036,
+          "top_two_margin": 0.0684,
+          "cross_modal_disagreement": 0.271,
+          "signal_quality": 0.6474,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0481,
+            "sadness": 0.2008,
+            "anger": 0.2907,
+            "fear": 0.0749,
+            "surprise": 0.0585,
+            "disgust": 0.1048,
+            "neutral": 0.2222
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.2947,
+            "valence": -0.3443,
+            "arousal": 0.4053,
+            "predictive_entropy": 0.8764,
+            "top_two_margin": 0.0148,
+            "cross_modal_disagreement": 0.4721,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0372,
+              "sadness": 0.2799,
+              "anger": 0.1361,
+              "fear": 0.0547,
+              "surprise": 0.0539,
+              "disgust": 0.1435,
+              "neutral": 0.2947
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4547,
+            "valence": -0.4009,
+            "arousal": 0.6534,
+            "predictive_entropy": 0.8394,
+            "top_two_margin": 0.3094,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9423,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0596,
+              "sadness": 0.1169,
+              "anger": 0.4547,
+              "fear": 0.0962,
+              "surprise": 0.0634,
+              "disgust": 0.0638,
+              "neutral": 0.1453
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2325,
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.2576,
+            "valence": -0.3585,
+            "arousal": 0.4555,
+            "predictive_entropy": 0.9251,
+            "top_two_margin": 0.0062,
+            "cross_modal_disagreement": 0.3204,
+            "signal_quality": 0.4108,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0375,
+              "sadness": 0.2576,
+              "anger": 0.1307,
+              "fear": 0.1131,
+              "surprise": 0.0824,
+              "disgust": 0.1272,
+              "neutral": 0.2514
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C16",
+      "sample_id": "G00015_44_20_005",
+      "dialogue_session_id": "G00015_44",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_20",
+      "dataset_ekman": "sadness",
+      "votes": "5/5",
+      "duration_sec": 1.42,
+      "transcript": "我真的很想救他。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_44/G00015_44_20/G00015_44_20_005.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式深沉表达（我真的很想救他）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_44",
+        "total_turns_in_dialogue": 8,
+        "turn_index_1based": 5,
+        "speaker_id": "20",
+        "prev_turn": {
+          "sample_id": "G00015_44_21_004",
+          "speaker_id": "21",
+          "emotion_result": "sad"
+        },
+        "next_turn": {
+          "sample_id": "G00015_44_21_006",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.9397,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.86096,
+            2.35675,
+            1.29757,
+            -0.80286,
+            -1.18128,
+            -1.28746,
+            -0.23597
+          ],
+          "distribution": {
+            "joy": 0.0559,
+            "sadness": 0.4779,
+            "anger": 0.0581,
+            "fear": 0.0849,
+            "surprise": 0.0452,
+            "disgust": 0.0421,
+            "neutral": 0.2359
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.721,
+          "distribution": {
+            "joy": 0.004,
+            "sadness": 0.96,
+            "anger": 0.0003,
+            "fear": 0.0001,
+            "surprise": 0.0002,
+            "disgust": 0.0001,
+            "neutral": 0.0354
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我真的很想救他。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "sadness",
+          "dominant_prob": 0.5444,
+          "valence": -0.376,
+          "arousal": 0.4039,
+          "predictive_entropy": 0.6854,
+          "top_two_margin": 0.2958,
+          "cross_modal_disagreement": 0.3049,
+          "signal_quality": 0.7202,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0419,
+            "sadness": 0.5444,
+            "anger": 0.0416,
+            "fear": 0.0531,
+            "surprise": 0.0359,
+            "disgust": 0.0345,
+            "neutral": 0.2486
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.5955,
+            "valence": -0.3871,
+            "arousal": 0.3819,
+            "predictive_entropy": 0.6035,
+            "top_two_margin": 0.3371,
+            "cross_modal_disagreement": 0.7033,
+            "signal_quality": 0.6105,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.031,
+              "sadness": 0.5955,
+              "anger": 0.0289,
+              "fear": 0.0287,
+              "surprise": 0.0288,
+              "disgust": 0.0287,
+              "neutral": 0.2584
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.4779,
+            "valence": -0.3615,
+            "arousal": 0.4325,
+            "predictive_entropy": 0.7723,
+            "top_two_margin": 0.242,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9397,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0559,
+              "sadness": 0.4779,
+              "anger": 0.0581,
+              "fear": 0.0849,
+              "surprise": 0.0452,
+              "disgust": 0.0421,
+              "neutral": 0.2359
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2274,
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.5144,
+            "valence": -0.3523,
+            "arousal": 0.3899,
+            "predictive_entropy": 0.6765,
+            "top_two_margin": 0.2164,
+            "cross_modal_disagreement": 0.3997,
+            "signal_quality": 0.4828,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0347,
+              "sadness": 0.5144,
+              "anger": 0.0341,
+              "fear": 0.0467,
+              "surprise": 0.0417,
+              "disgust": 0.0304,
+              "neutral": 0.298
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C17",
+      "sample_id": "G00014_35_19_003",
+      "dialogue_session_id": "G00014_35",
+      "batch": "batch1_54",
+      "speaker_key": "G00014_19",
+      "dataset_ekman": "anger",
+      "votes": "5/5",
+      "duration_sec": 5.05,
+      "transcript": "几点了，看看表啊，马上快11点了，10点半了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00014/G00014_35/G00014_35_19/G00014_35_19_003.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式看表焦躁自语；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00014_35",
+        "total_turns_in_dialogue": 24,
+        "turn_index_1based": 3,
+        "speaker_id": "19",
+        "prev_turn": {
+          "sample_id": "G00014_35_18_002",
+          "speaker_id": "18",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00014_35_18_004",
+          "speaker_id": "18",
+          "emotion_result": "disgusted"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.928,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.56419,
+            -0.58156,
+            -0.24839,
+            2.29392,
+            0.72887,
+            -1.47065,
+            -0.65792
+          ],
+          "distribution": {
+            "joy": 0.0725,
+            "sadness": 0.0716,
+            "anger": 0.4872,
+            "fear": 0.0681,
+            "surprise": 0.1716,
+            "disgust": 0.0396,
+            "neutral": 0.0895
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.563,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0001,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0001,
+            "disgust": 0.0,
+            "neutral": 0.9998
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "几点了，看看表啊，马上快11点了，10点半了。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4701,
+          "valence": -0.1924,
+          "arousal": 0.4854,
+          "predictive_entropy": 0.7702,
+          "top_two_margin": 0.2254,
+          "cross_modal_disagreement": 0.36,
+          "signal_quality": 0.6637,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0514,
+            "sadness": 0.051,
+            "anger": 0.2447,
+            "fear": 0.0493,
+            "surprise": 0.0976,
+            "disgust": 0.036,
+            "neutral": 0.4701
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.8024,
+            "valence": -0.056,
+            "arousal": 0.2774,
+            "predictive_entropy": 0.4375,
+            "top_two_margin": 0.7694,
+            "cross_modal_disagreement": 0.2497,
+            "signal_quality": 0.5315,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0329,
+              "sadness": 0.033,
+              "anger": 0.0329,
+              "fear": 0.0329,
+              "surprise": 0.033,
+              "disgust": 0.0329,
+              "neutral": 0.8024
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4872,
+            "valence": -0.3487,
+            "arousal": 0.7236,
+            "predictive_entropy": 0.801,
+            "top_two_margin": 0.3155,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.928,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0725,
+              "sadness": 0.0716,
+              "anger": 0.4872,
+              "fear": 0.0681,
+              "surprise": 0.1716,
+              "disgust": 0.0396,
+              "neutral": 0.0895
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.224,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6797,
+            "valence": -0.066,
+            "arousal": 0.3475,
+            "predictive_entropy": 0.5918,
+            "top_two_margin": 0.5519,
+            "cross_modal_disagreement": 0.3648,
+            "signal_quality": 0.429,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.038,
+              "sadness": 0.0405,
+              "anger": 0.0441,
+              "fear": 0.0361,
+              "surprise": 0.1278,
+              "disgust": 0.0339,
+              "neutral": 0.6797
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C18",
+      "sample_id": "G00005_36_10_011",
+      "dialogue_session_id": "G00005_36",
+      "batch": "batch1_54",
+      "speaker_key": "G00005_10",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 4.03,
+      "transcript": "不会是盘子把哪儿手弄出血了吧。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00005/G00005_36/G00005_36_10/G00005_36_10_011.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式突发担忧自语；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00005_36",
+        "total_turns_in_dialogue": 22,
+        "turn_index_1based": 9,
+        "speaker_id": "10",
+        "prev_turn": {
+          "sample_id": "G00005_36_06_010",
+          "speaker_id": "06",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00005_36_06_012",
+          "speaker_id": "06",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9288,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.41255,
+            -0.49441,
+            -0.35487,
+            2.89389,
+            -0.51183,
+            -1.01589,
+            -0.68167
+          ],
+          "distribution": {
+            "joy": 0.069,
+            "sadness": 0.0653,
+            "anger": 0.6255,
+            "fear": 0.0577,
+            "surprise": 0.0646,
+            "disgust": 0.0462,
+            "neutral": 0.0717
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.74,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0001,
+            "anger": 0.0002,
+            "fear": 0.0002,
+            "surprise": 0.0002,
+            "disgust": 0.0016,
+            "neutral": 0.9976
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "不会是盘子把哪儿手弄出血了吧。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.5048,
+          "valence": -0.2109,
+          "arousal": 0.4716,
+          "predictive_entropy": 0.704,
+          "top_two_margin": 0.2208,
+          "cross_modal_disagreement": 0.3861,
+          "signal_quality": 0.7229,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0457,
+            "sadness": 0.0442,
+            "anger": 0.2841,
+            "fear": 0.0409,
+            "surprise": 0.0439,
+            "disgust": 0.0365,
+            "neutral": 0.5048
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.8292,
+            "valence": -0.0487,
+            "arousal": 0.2664,
+            "predictive_entropy": 0.3921,
+            "top_two_margin": 0.8,
+            "cross_modal_disagreement": 0.2422,
+            "signal_quality": 0.62,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0282,
+              "sadness": 0.0283,
+              "anger": 0.0284,
+              "fear": 0.0283,
+              "surprise": 0.0283,
+              "disgust": 0.0292,
+              "neutral": 0.8292
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6255,
+            "valence": -0.4274,
+            "arousal": 0.7455,
+            "predictive_entropy": 0.6828,
+            "top_two_margin": 0.5538,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9288,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.069,
+              "sadness": 0.0653,
+              "anger": 0.6255,
+              "fear": 0.0577,
+              "surprise": 0.0646,
+              "disgust": 0.0462,
+              "neutral": 0.0717
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2165,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7302,
+            "valence": -0.0714,
+            "arousal": 0.3236,
+            "predictive_entropy": 0.5394,
+            "top_two_margin": 0.6503,
+            "cross_modal_disagreement": 0.2977,
+            "signal_quality": 0.4855,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0338,
+              "sadness": 0.0367,
+              "anger": 0.0415,
+              "fear": 0.0486,
+              "surprise": 0.0799,
+              "disgust": 0.0292,
+              "neutral": 0.7302
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C19",
+      "sample_id": "G00003_11_13_009",
+      "dialogue_session_id": "G00003_11",
+      "batch": "batch1_54",
+      "speaker_key": "G00003_13",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 5.91,
+      "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00003/G00003_11/G00003_11_13/G00003_11_13_009.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式震惊感叹；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00003_11",
+        "total_turns_in_dialogue": 21,
+        "turn_index_1based": 7,
+        "speaker_id": "13",
+        "prev_turn": {
+          "sample_id": "G00003_11_02_008",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        },
+        "next_turn": {
+          "sample_id": "G00003_11_02_010",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.934,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.83432,
+            -0.72827,
+            0.70468,
+            2.07737,
+            -0.59505,
+            -1.20245,
+            0.09758
+          ],
+          "distribution": {
+            "joy": 0.0639,
+            "sadness": 0.0686,
+            "anger": 0.4453,
+            "fear": 0.119,
+            "surprise": 0.075,
+            "disgust": 0.05,
+            "neutral": 0.1783
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.0007,
+            "sadness": 0.0075,
+            "anger": 0.0062,
+            "fear": 0.0016,
+            "surprise": 0.0839,
+            "disgust": 0.0519,
+            "neutral": 0.8482
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "不可能，这怎么可能呢？他俩怎么会相差10岁呢？怎么会在一起啊？",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.536,
+          "valence": -0.183,
+          "arousal": 0.4309,
+          "predictive_entropy": 0.74,
+          "top_two_margin": 0.3482,
+          "cross_modal_disagreement": 0.2241,
+          "signal_quality": 0.8113,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0392,
+            "sadness": 0.0438,
+            "anger": 0.1878,
+            "fear": 0.0607,
+            "surprise": 0.0776,
+            "disgust": 0.0549,
+            "neutral": 0.536
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7588,
+            "valence": -0.0663,
+            "arousal": 0.2862,
+            "predictive_entropy": 0.4906,
+            "top_two_margin": 0.6795,
+            "cross_modal_disagreement": 0.126,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0238,
+              "sadness": 0.0283,
+              "anger": 0.0275,
+              "fear": 0.0244,
+              "surprise": 0.0793,
+              "disgust": 0.058,
+              "neutral": 0.7588
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.4453,
+            "valence": -0.3705,
+            "arousal": 0.6633,
+            "predictive_entropy": 0.8349,
+            "top_two_margin": 0.2669,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.934,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0639,
+              "sadness": 0.0686,
+              "anger": 0.4453,
+              "fear": 0.119,
+              "surprise": 0.075,
+              "disgust": 0.05,
+              "neutral": 0.1783
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2069,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.7112,
+            "valence": -0.0713,
+            "arousal": 0.3146,
+            "predictive_entropy": 0.554,
+            "top_two_margin": 0.6042,
+            "cross_modal_disagreement": 0.1187,
+            "signal_quality": 0.569,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.029,
+              "sadness": 0.0336,
+              "anger": 0.0343,
+              "fear": 0.0293,
+              "surprise": 0.107,
+              "disgust": 0.0554,
+              "neutral": 0.7112
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C20",
+      "sample_id": "G00014_27_19_009",
+      "dialogue_session_id": "G00014_27",
+      "batch": "batch2_100",
+      "speaker_key": "G00014_19",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 3.74,
+      "transcript": "这大冷天的去游泳，我想都不敢想。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00014/G00014_27/G00014_27_19/G00014_27_19_009.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式惊讶感叹（大冷天游泳）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00014_27",
+        "total_turns_in_dialogue": 30,
+        "turn_index_1based": 8,
+        "speaker_id": "19",
+        "prev_turn": {
+          "sample_id": "G00014_27_18_008",
+          "speaker_id": "18",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00014_27_18_010",
+          "speaker_id": "18",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9258,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.66375,
+            0.77364,
+            0.11435,
+            1.60916,
+            -0.66874,
+            -0.27241,
+            -1.00756
+          ],
+          "distribution": {
+            "joy": 0.0774,
+            "sadness": 0.2017,
+            "anger": 0.352,
+            "fear": 0.0615,
+            "surprise": 0.0771,
+            "disgust": 0.1004,
+            "neutral": 0.1299
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 0.9748,
+          "distribution": {
+            "joy": 0.0012,
+            "sadness": 0.0001,
+            "anger": 0.0007,
+            "fear": 0.0003,
+            "surprise": 0.9976,
+            "disgust": 0.0001,
+            "neutral": 0.0001
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "这大冷天的去游泳，我想都不敢想。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.4494,
+          "valence": -0.1688,
+          "arousal": 0.6258,
+          "predictive_entropy": 0.8158,
+          "top_two_margin": 0.2784,
+          "cross_modal_disagreement": 0.5303,
+          "signal_quality": 0.8002,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0449,
+            "sadness": 0.0924,
+            "anger": 0.1506,
+            "fear": 0.0384,
+            "surprise": 0.4494,
+            "disgust": 0.0533,
+            "neutral": 0.1709
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.6831,
+            "valence": -0.0402,
+            "arousal": 0.6522,
+            "predictive_entropy": 0.5285,
+            "top_two_margin": 0.4864,
+            "cross_modal_disagreement": 0.8037,
+            "signal_quality": 0.7374,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0245,
+              "sadness": 0.0238,
+              "anger": 0.0242,
+              "fear": 0.0239,
+              "surprise": 0.6831,
+              "disgust": 0.0238,
+              "neutral": 0.1967
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.352,
+            "valence": -0.3736,
+            "arousal": 0.5838,
+            "predictive_entropy": 0.9011,
+            "top_two_margin": 0.1503,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9258,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0774,
+              "sadness": 0.2017,
+              "anger": 0.352,
+              "fear": 0.0615,
+              "surprise": 0.0771,
+              "disgust": 0.1004,
+              "neutral": 0.1299
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2213,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.6198,
+            "valence": -0.0739,
+            "arousal": 0.6363,
+            "predictive_entropy": 0.6299,
+            "top_two_margin": 0.4266,
+            "cross_modal_disagreement": 0.4398,
+            "signal_quality": 0.5654,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0295,
+              "sadness": 0.0456,
+              "anger": 0.0435,
+              "fear": 0.0313,
+              "surprise": 0.6198,
+              "disgust": 0.0368,
+              "neutral": 0.1933
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C21",
+      "sample_id": "G00001_10_01_046",
+      "dialogue_session_id": "G00001_10",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_01",
+      "dataset_ekman": "anger",
+      "votes": "4/5",
+      "duration_sec": 1.8,
+      "transcript": "对我今天真是太幸福了。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_10/G00001_10_01/G00001_10_01_046.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式疑似反语（标anger却说太幸福了）；须人工核视频上下文",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_10",
+        "total_turns_in_dialogue": 41,
+        "turn_index_1based": 37,
+        "speaker_id": "01",
+        "prev_turn": {
+          "sample_id": "G00001_10_02_045",
+          "speaker_id": "02",
+          "emotion_result": "happy"
+        },
+        "next_turn": {
+          "sample_id": "G00001_10_02_047",
+          "speaker_id": "02",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.9388,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -1.26989,
+            0.50742,
+            1.24261,
+            0.52979,
+            -0.59015,
+            0.34344,
+            -0.70667
+          ],
+          "distribution": {
+            "joy": 0.0529,
+            "sadness": 0.1731,
+            "anger": 0.1757,
+            "fear": 0.0771,
+            "surprise": 0.0833,
+            "disgust": 0.1552,
+            "neutral": 0.2826
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.689,
+          "distribution": {
+            "joy": 0.0616,
+            "sadness": 0.0267,
+            "anger": 0.3393,
+            "fear": 0.0051,
+            "surprise": 0.0059,
+            "disgust": 0.0708,
+            "neutral": 0.4907
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.78,
+          "branch": "lexicon_hit(joy)",
+          "transcript": "对我今天真是太幸福了。",
+          "distribution": {
+            "joy": 0.8114,
+            "sadness": 0.0314,
+            "anger": 0.0314,
+            "fear": 0.0314,
+            "surprise": 0.0314,
+            "disgust": 0.0314,
+            "neutral": 0.0314
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "joy",
+          "dominant_prob": 0.3011,
+          "valence": 0.0005,
+          "arousal": 0.4961,
+          "predictive_entropy": 0.882,
+          "top_two_margin": 0.0403,
+          "cross_modal_disagreement": 0.3628,
+          "signal_quality": 0.8026,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.3011,
+            "sadness": 0.0853,
+            "anger": 0.1758,
+            "fear": 0.0417,
+            "surprise": 0.0443,
+            "disgust": 0.0909,
+            "neutral": 0.2608
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "joy",
+            "dominant_prob": 0.4597,
+            "valence": 0.2015,
+            "arousal": 0.5269,
+            "predictive_entropy": 0.7262,
+            "top_two_margin": 0.2129,
+            "cross_modal_disagreement": 0.5794,
+            "signal_quality": 0.7345,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.4597,
+              "sadness": 0.0292,
+              "anger": 0.1758,
+              "fear": 0.0191,
+              "surprise": 0.0195,
+              "disgust": 0.0499,
+              "neutral": 0.2468
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.2826,
+            "valence": -0.314,
+            "arousal": 0.4478,
+            "predictive_entropy": 0.933,
+            "top_two_margin": 0.1069,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9388,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0529,
+              "sadness": 0.1731,
+              "anger": 0.1757,
+              "fear": 0.0771,
+              "surprise": 0.0833,
+              "disgust": 0.1552,
+              "neutral": 0.2826
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2273,
+          "fusion": {
+            "dominant_emotion": "joy",
+            "dominant_prob": 0.4063,
+            "valence": 0.15,
+            "arousal": 0.5384,
+            "predictive_entropy": 0.8138,
+            "top_two_margin": 0.1771,
+            "cross_modal_disagreement": 0.4553,
+            "signal_quality": 0.5654,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.4063,
+              "sadness": 0.0348,
+              "anger": 0.1652,
+              "fear": 0.0287,
+              "surprise": 0.0773,
+              "disgust": 0.0585,
+              "neutral": 0.2292
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C22",
+      "sample_id": "G00006_04_12_005",
+      "dialogue_session_id": "G00006_04",
+      "batch": "batch2_100",
+      "speaker_key": "G00006_12",
+      "dataset_ekman": "fear",
+      "votes": "4/5",
+      "duration_sec": 4.09,
+      "transcript": "只要有办法延长生命，钱都不是问题。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00006/G00006_04/G00006_04_12/G00006_04_12_005.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式焦虑决心表达；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_04",
+        "total_turns_in_dialogue": 25,
+        "turn_index_1based": 4,
+        "speaker_id": "12",
+        "prev_turn": {
+          "sample_id": "G00006_04_12_003",
+          "speaker_id": "12",
+          "emotion_result": "happy"
+        },
+        "next_turn": {
+          "sample_id": "G00006_04_07_006",
+          "speaker_id": "07",
+          "emotion_result": "happy"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9374,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -1.06353,
+            -0.8732,
+            1.25447,
+            1.73019,
+            0.21794,
+            -1.55983,
+            -0.4669
+          ],
+          "distribution": {
+            "joy": 0.0561,
+            "sadness": 0.0637,
+            "anger": 0.3614,
+            "fear": 0.0835,
+            "surprise": 0.1319,
+            "disgust": 0.0403,
+            "neutral": 0.2631
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 1.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "只要有办法延长生命，钱都不是问题。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.5351,
+          "valence": -0.1724,
+          "arousal": 0.4425,
+          "predictive_entropy": 0.7368,
+          "top_two_margin": 0.3422,
+          "cross_modal_disagreement": 0.2496,
+          "signal_quality": 0.6458,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0452,
+            "sadness": 0.0489,
+            "anger": 0.1929,
+            "fear": 0.0585,
+            "surprise": 0.0819,
+            "disgust": 0.0376,
+            "neutral": 0.5351
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.79,
+            "valence": -0.0595,
+            "arousal": 0.2823,
+            "predictive_entropy": 0.4575,
+            "top_two_margin": 0.755,
+            "cross_modal_disagreement": 0.2508,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.035,
+              "disgust": 0.035,
+              "neutral": 0.79
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.3614,
+            "valence": -0.2928,
+            "arousal": 0.6135,
+            "predictive_entropy": 0.8531,
+            "top_two_margin": 0.0982,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9374,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0561,
+              "sadness": 0.0637,
+              "anger": 0.3614,
+              "fear": 0.0835,
+              "surprise": 0.1319,
+              "disgust": 0.0403,
+              "neutral": 0.2631
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2202,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6687,
+            "valence": -0.088,
+            "arousal": 0.349,
+            "predictive_entropy": 0.625,
+            "top_two_margin": 0.5832,
+            "cross_modal_disagreement": 0.3207,
+            "signal_quality": 0.4067,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0556,
+              "sadness": 0.0471,
+              "anger": 0.0855,
+              "fear": 0.0429,
+              "surprise": 0.0621,
+              "disgust": 0.0382,
+              "neutral": 0.6687
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C23",
+      "sample_id": "G00001_18_02_039",
+      "dialogue_session_id": "G00001_18",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_02",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 2.5,
+      "transcript": "怎么不叫我呀？当事人真是。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_18/G00001_18_02/G00001_18_02_039.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式轻度不满自语（怎么不叫我呀）；须核上下文是否强对话依赖",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_18",
+        "total_turns_in_dialogue": 33,
+        "turn_index_1based": 33,
+        "speaker_id": "02",
+        "prev_turn": {
+          "sample_id": "G00001_18_01_037",
+          "speaker_id": "01",
+          "emotion_result": "happy"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.9462,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            2.56542,
+            -0.69838,
+            -1.0627,
+            0.95276,
+            -0.7192,
+            -0.93637,
+            -0.93531
+          ],
+          "distribution": {
+            "joy": 0.5407,
+            "sadness": 0.0614,
+            "anger": 0.1845,
+            "fear": 0.0524,
+            "surprise": 0.0605,
+            "disgust": 0.0524,
+            "neutral": 0.0481
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.8465,
+          "distribution": {
+            "joy": 0.0008,
+            "sadness": 0.808,
+            "anger": 0.0027,
+            "fear": 0.0402,
+            "surprise": 0.0073,
+            "disgust": 0.1394,
+            "neutral": 0.0016
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.55,
+          "branch": "sensevoice_tag(joy)",
+          "transcript": "怎么不叫我呀？当事人真是。",
+          "distribution": {
+            "joy": 0.55,
+            "sadness": 0.04,
+            "anger": 0.04,
+            "fear": 0.04,
+            "surprise": 0.04,
+            "disgust": 0.04,
+            "neutral": 0.25
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "joy",
+          "dominant_prob": 0.3478,
+          "valence": -0.0485,
+          "arousal": 0.4988,
+          "predictive_entropy": 0.8254,
+          "top_two_margin": 0.0216,
+          "cross_modal_disagreement": 0.4333,
+          "signal_quality": 0.7809,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.3478,
+            "sadness": 0.3261,
+            "anger": 0.0849,
+            "fear": 0.0451,
+            "surprise": 0.0365,
+            "disgust": 0.0809,
+            "neutral": 0.0787
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.5055,
+            "valence": -0.2283,
+            "arousal": 0.4182,
+            "predictive_entropy": 0.7271,
+            "top_two_margin": 0.2884,
+            "cross_modal_disagreement": 0.7417,
+            "signal_quality": 0.6983,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.2171,
+              "sadness": 0.5055,
+              "anger": 0.0174,
+              "fear": 0.0401,
+              "surprise": 0.0202,
+              "disgust": 0.1003,
+              "neutral": 0.0994
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "joy",
+            "dominant_prob": 0.5407,
+            "valence": 0.2169,
+            "arousal": 0.6176,
+            "predictive_entropy": 0.7402,
+            "top_two_margin": 0.3562,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9462,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.5407,
+              "sadness": 0.0614,
+              "anger": 0.1845,
+              "fear": 0.0524,
+              "surprise": 0.0605,
+              "disgust": 0.0524,
+              "neutral": 0.0481
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2245,
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.4506,
+            "valence": -0.1777,
+            "arousal": 0.4395,
+            "predictive_entropy": 0.778,
+            "top_two_margin": 0.2035,
+            "cross_modal_disagreement": 0.3888,
+            "signal_quality": 0.5403,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.2471,
+              "sadness": 0.4506,
+              "anger": 0.0263,
+              "fear": 0.0455,
+              "surprise": 0.0361,
+              "disgust": 0.0955,
+              "neutral": 0.0988
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C24",
+      "sample_id": "G00010_31_08_011",
+      "dialogue_session_id": "G00010_31",
+      "batch": "batch2_100",
+      "speaker_key": "G00010_08",
+      "dataset_ekman": "disgust",
+      "votes": "4/5",
+      "duration_sec": 5.21,
+      "transcript": "肯定是走丢了，不不不不会不会出什么大事的啊，不是这么多人怎么能不。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00010/G00010_31/G00010_31_08/G00010_31_08_011.mp4",
+      "primary_slot": "monologue_style_utterance",
+      "eligible_slots": [
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "独白式焦急自我安慰（肯定是走丢了，不会出大事）；user_initiated 须独立人工预设",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00010_31",
+        "total_turns_in_dialogue": 29,
+        "turn_index_1based": 11,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00010_31_05_010",
+          "speaker_id": "05",
+          "emotion_result": "fearful"
+        },
+        "next_turn": {
+          "sample_id": "G00010_31_05_012",
+          "speaker_id": "05",
+          "emotion_result": "angry"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9368,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.42204,
+            -0.42569,
+            -0.39639,
+            2.94168,
+            -0.44615,
+            -1.11992,
+            -0.78576
+          ],
+          "distribution": {
+            "joy": 0.0674,
+            "sadness": 0.0673,
+            "anger": 0.6351,
+            "fear": 0.0529,
+            "surprise": 0.0664,
+            "disgust": 0.0424,
+            "neutral": 0.0686
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.6771,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.004,
+            "anger": 0.9955,
+            "fear": 0.0001,
+            "surprise": 0.0003,
+            "disgust": 0.0,
+            "neutral": 0.0001
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "肯定是走丢了，不不不不会不会出什么大事的啊，不是这么多人怎么能不。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.6169,
+          "valence": -0.4108,
+          "arousal": 0.7065,
+          "predictive_entropy": 0.6546,
+          "top_two_margin": 0.4492,
+          "cross_modal_disagreement": 0.3731,
+          "signal_quality": 0.7046,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0465,
+            "sadness": 0.0477,
+            "anger": 0.6169,
+            "fear": 0.04,
+            "surprise": 0.0461,
+            "disgust": 0.0353,
+            "neutral": 0.1676
+          }
+        },
+        "in_062_to_066_entropy_band": true
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6024,
+            "valence": -0.3956,
+            "arousal": 0.6713,
+            "predictive_entropy": 0.6061,
+            "top_two_margin": 0.356,
+            "cross_modal_disagreement": 0.8,
+            "signal_quality": 0.5885,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0297,
+              "sadness": 0.0321,
+              "anger": 0.6024,
+              "fear": 0.0298,
+              "surprise": 0.0299,
+              "disgust": 0.0297,
+              "neutral": 0.2464
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6351,
+            "valence": -0.4299,
+            "arousal": 0.7507,
+            "predictive_entropy": 0.6707,
+            "top_two_margin": 0.5664,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9368,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0674,
+              "sadness": 0.0673,
+              "anger": 0.6351,
+              "fear": 0.0529,
+              "surprise": 0.0664,
+              "disgust": 0.0424,
+              "neutral": 0.0686
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2296,
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5415,
+            "valence": -0.3644,
+            "arousal": 0.6476,
+            "predictive_entropy": 0.6756,
+            "top_two_margin": 0.2791,
+            "cross_modal_disagreement": 0.3919,
+            "signal_quality": 0.4689,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0347,
+              "sadness": 0.0395,
+              "anger": 0.5415,
+              "fear": 0.0323,
+              "surprise": 0.0547,
+              "disgust": 0.0349,
+              "neutral": 0.2624
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C25",
+      "sample_id": "G00008_24_07_028",
+      "dialogue_session_id": "G00008_24",
+      "batch": "batch1_54",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 1.28,
+      "transcript": "我的妈呀。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00008/G00008_24/G00008_24_07/G00008_24_07_028.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字经典含糊感叹（我的妈呀）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_24",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 21,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_24_11_027",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00008_24_07_030",
+          "speaker_id": "07",
+          "emotion_result": "surprised"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9272,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.97997,
+            0.02983,
+            -0.41908,
+            2.37996,
+            0.01788,
+            0.1606,
+            -1.02689
+          ],
+          "distribution": {
+            "joy": 0.053,
+            "sadness": 0.104,
+            "anger": 0.498,
+            "fear": 0.0514,
+            "surprise": 0.1031,
+            "disgust": 0.1134,
+            "neutral": 0.0771
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.9995,
+            "anger": 0.0,
+            "fear": 0.0004,
+            "surprise": 0.0001,
+            "disgust": 0.0,
+            "neutral": 0.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.55,
+          "branch": "sensevoice_tag(sadness)",
+          "transcript": "我的妈呀。",
+          "distribution": {
+            "joy": 0.04,
+            "sadness": 0.55,
+            "anger": 0.04,
+            "fear": 0.04,
+            "surprise": 0.04,
+            "disgust": 0.04,
+            "neutral": 0.25
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "sadness",
+          "dominant_prob": 0.5645,
+          "valence": -0.4835,
+          "arousal": 0.4977,
+          "predictive_entropy": 0.6939,
+          "top_two_margin": 0.3692,
+          "cross_modal_disagreement": 0.3871,
+          "signal_quality": 0.8257,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0287,
+            "sadness": 0.5645,
+            "anger": 0.1953,
+            "fear": 0.0283,
+            "surprise": 0.0475,
+            "disgust": 0.0513,
+            "neutral": 0.0844
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.84,
+            "valence": -0.5198,
+            "arousal": 0.3987,
+            "predictive_entropy": 0.3414,
+            "top_two_margin": 0.7513,
+            "cross_modal_disagreement": 0.2706,
+            "signal_quality": 0.775,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0142,
+              "sadness": 0.84,
+              "anger": 0.0142,
+              "fear": 0.0144,
+              "surprise": 0.0143,
+              "disgust": 0.0142,
+              "neutral": 0.0887
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.498,
+            "valence": -0.4228,
+            "arousal": 0.6632,
+            "predictive_entropy": 0.8065,
+            "top_two_margin": 0.3846,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9272,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.053,
+              "sadness": 0.104,
+              "anger": 0.498,
+              "fear": 0.0514,
+              "surprise": 0.1031,
+              "disgust": 0.1134,
+              "neutral": 0.0771
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2279,
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.7484,
+            "valence": -0.4991,
+            "arousal": 0.4272,
+            "predictive_entropy": 0.4977,
+            "top_two_margin": 0.6551,
+            "cross_modal_disagreement": 0.3497,
+            "signal_quality": 0.5926,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.02,
+              "sadness": 0.7484,
+              "anger": 0.0612,
+              "fear": 0.0199,
+              "surprise": 0.0314,
+              "disgust": 0.0257,
+              "neutral": 0.0933
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C26",
+      "sample_id": "G00006_16_07_022",
+      "dialogue_session_id": "G00006_16",
+      "batch": "batch1_54",
+      "speaker_key": "G00006_07",
+      "dataset_ekman": "surprise",
+      "votes": "4/5",
+      "duration_sec": 1.52,
+      "transcript": "我的妈哟。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00006/G00006_16/G00006_16_07/G00006_16_07_022.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字含糊感叹（我的妈哟）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00006_16",
+        "total_turns_in_dialogue": 25,
+        "turn_index_1based": 20,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00006_16_12_021",
+          "speaker_id": "12",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00006_16_12_023",
+          "speaker_id": "12",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.9408,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            2.98787,
+            -0.4438,
+            -0.32887,
+            -0.67467,
+            -0.80709,
+            -1.05051,
+            -0.76146
+          ],
+          "distribution": {
+            "joy": 0.6546,
+            "sadness": 0.0664,
+            "anger": 0.057,
+            "fear": 0.0538,
+            "surprise": 0.0521,
+            "disgust": 0.0443,
+            "neutral": 0.0717
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 1.0,
+            "disgust": 0.0,
+            "neutral": 0.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "我的妈哟。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.4441,
+          "valence": 0.1242,
+          "arousal": 0.623,
+          "predictive_entropy": 0.7552,
+          "top_two_margin": 0.1775,
+          "cross_modal_disagreement": 0.6151,
+          "signal_quality": 0.8136,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.2667,
+            "sadness": 0.0399,
+            "anger": 0.0363,
+            "fear": 0.0351,
+            "surprise": 0.4441,
+            "disgust": 0.0314,
+            "neutral": 0.1465
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.69,
+            "valence": -0.0397,
+            "arousal": 0.6548,
+            "predictive_entropy": 0.5202,
+            "top_two_margin": 0.4967,
+            "cross_modal_disagreement": 0.8134,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0233,
+              "sadness": 0.0233,
+              "anger": 0.0233,
+              "fear": 0.0233,
+              "surprise": 0.69,
+              "disgust": 0.0233,
+              "neutral": 0.1933
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "joy",
+            "dominant_prob": 0.6546,
+            "valence": 0.3854,
+            "arousal": 0.5724,
+            "predictive_entropy": 0.647,
+            "top_two_margin": 0.5829,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9408,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.6546,
+              "sadness": 0.0664,
+              "anger": 0.057,
+              "fear": 0.0538,
+              "surprise": 0.0521,
+              "disgust": 0.0443,
+              "neutral": 0.0717
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2298,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.6088,
+            "valence": -0.007,
+            "arousal": 0.6402,
+            "predictive_entropy": 0.6414,
+            "top_two_margin": 0.4245,
+            "cross_modal_disagreement": 0.5489,
+            "signal_quality": 0.5766,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0858,
+              "sadness": 0.0339,
+              "anger": 0.0295,
+              "fear": 0.0292,
+              "surprise": 0.6088,
+              "disgust": 0.0287,
+              "neutral": 0.1842
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C27",
+      "sample_id": "G00008_39_07_020",
+      "dialogue_session_id": "G00008_39",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "disgust",
+      "votes": "5/5",
+      "duration_sec": 1.03,
+      "transcript": "哎呦，我天。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_39/G00008_39_07/G00008_39_07_020.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字含糊感叹（哎呦我天）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_39",
+        "total_turns_in_dialogue": 23,
+        "turn_index_1based": 18,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_39_11_019",
+          "speaker_id": "11",
+          "emotion_result": "disgusted"
+        },
+        "next_turn": {
+          "sample_id": "G00008_39_11_021",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.943,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.62248,
+            -0.0712,
+            1.47493,
+            0.66654,
+            -1.43177,
+            1.01311,
+            -1.11415
+          ],
+          "distribution": {
+            "joy": 0.0761,
+            "sadness": 0.11,
+            "anger": 0.1798,
+            "fear": 0.0549,
+            "surprise": 0.0444,
+            "disgust": 0.2266,
+            "neutral": 0.3082
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.7085,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.9998,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0002,
+            "neutral": 0.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "哎呦，我天。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "anger",
+          "dominant_prob": 0.4243,
+          "valence": -0.3512,
+          "arousal": 0.5543,
+          "predictive_entropy": 0.7919,
+          "top_two_margin": 0.1544,
+          "cross_modal_disagreement": 0.4253,
+          "signal_quality": 0.7172,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0496,
+            "sadness": 0.0645,
+            "anger": 0.4243,
+            "fear": 0.0403,
+            "surprise": 0.0357,
+            "disgust": 0.1156,
+            "neutral": 0.2699
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.6151,
+            "valence": -0.401,
+            "arousal": 0.6783,
+            "predictive_entropy": 0.5933,
+            "top_two_margin": 0.3751,
+            "cross_modal_disagreement": 0.8123,
+            "signal_quality": 0.6043,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.029,
+              "sadness": 0.029,
+              "anger": 0.6151,
+              "fear": 0.029,
+              "surprise": 0.029,
+              "disgust": 0.0291,
+              "neutral": 0.24
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.3082,
+            "valence": -0.2873,
+            "arousal": 0.3953,
+            "predictive_entropy": 0.8963,
+            "top_two_margin": 0.0817,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.943,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0761,
+              "sadness": 0.11,
+              "anger": 0.1798,
+              "fear": 0.0549,
+              "surprise": 0.0444,
+              "disgust": 0.2266,
+              "neutral": 0.3082
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2316,
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.5522,
+            "valence": -0.3742,
+            "arousal": 0.6485,
+            "predictive_entropy": 0.6728,
+            "top_two_margin": 0.3001,
+            "cross_modal_disagreement": 0.3967,
+            "signal_quality": 0.48,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0384,
+              "sadness": 0.0409,
+              "anger": 0.5522,
+              "fear": 0.0346,
+              "surprise": 0.0405,
+              "disgust": 0.0414,
+              "neutral": 0.2521
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C28",
+      "sample_id": "G00015_31_20_008",
+      "dialogue_session_id": "G00015_31",
+      "batch": "batch1_54",
+      "speaker_key": "G00015_20",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 1.13,
+      "transcript": "哇，真的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00015/G00015_31/G00015_31_20/G00015_31_20_008.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "3字极短感叹（哇真的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00015_31",
+        "total_turns_in_dialogue": 63,
+        "turn_index_1based": 7,
+        "speaker_id": "20",
+        "prev_turn": {
+          "sample_id": "G00015_31_21_007",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00015_31_21_009",
+          "speaker_id": "21",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E1_normal_non_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "joy",
+          "quality": 0.9322,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            1.76105,
+            -0.5566,
+            -1.00296,
+            -0.12246,
+            1.15937,
+            -0.32321,
+            -1.00221
+          ],
+          "distribution": {
+            "joy": 0.3658,
+            "sadness": 0.078,
+            "anger": 0.1042,
+            "fear": 0.058,
+            "surprise": 0.2449,
+            "disgust": 0.0912,
+            "neutral": 0.0579
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 1.0,
+          "distribution": {
+            "joy": 0.0178,
+            "sadness": 0.0393,
+            "anger": 0.0945,
+            "fear": 0.0015,
+            "surprise": 0.5093,
+            "disgust": 0.008,
+            "neutral": 0.3295
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "哇，真的。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.3177,
+          "valence": -0.0203,
+          "arousal": 0.5464,
+          "predictive_entropy": 0.8648,
+          "top_two_margin": 0.0408,
+          "cross_modal_disagreement": 0.2336,
+          "signal_quality": 0.8107,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.1619,
+            "sadness": 0.0605,
+            "anger": 0.0932,
+            "fear": 0.0372,
+            "surprise": 0.3177,
+            "disgust": 0.0526,
+            "neutral": 0.2769
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.413,
+            "valence": -0.0876,
+            "arousal": 0.5123,
+            "predictive_entropy": 0.7212,
+            "top_two_margin": 0.0501,
+            "cross_modal_disagreement": 0.2282,
+            "signal_quality": 0.75,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0352,
+              "sadness": 0.0496,
+              "anger": 0.0863,
+              "fear": 0.0243,
+              "surprise": 0.3629,
+              "disgust": 0.0286,
+              "neutral": 0.413
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "joy",
+            "dominant_prob": 0.3658,
+            "valence": 0.088,
+            "arousal": 0.6013,
+            "predictive_entropy": 0.8713,
+            "top_two_margin": 0.1209,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9322,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.3658,
+              "sadness": 0.078,
+              "anger": 0.1042,
+              "fear": 0.058,
+              "surprise": 0.2449,
+              "disgust": 0.0912,
+              "neutral": 0.0579
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.211,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.3798,
+            "valence": -0.0859,
+            "arousal": 0.533,
+            "predictive_entropy": 0.7498,
+            "top_two_margin": 0.0088,
+            "cross_modal_disagreement": 0.1788,
+            "signal_quality": 0.5703,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0474,
+              "sadness": 0.053,
+              "anger": 0.0904,
+              "fear": 0.0281,
+              "surprise": 0.3798,
+              "disgust": 0.0301,
+              "neutral": 0.3711
+            }
+          },
+          "reaches_q_below_045": false
+        }
+      }
+    },
+    {
+      "candidate_no": "C29",
+      "sample_id": "G00001_27_02_044",
+      "dialogue_session_id": "G00001_27",
+      "batch": "batch2_100",
+      "speaker_key": "G00001_02",
+      "dataset_ekman": "surprise",
+      "votes": "5/5",
+      "duration_sec": 2.58,
+      "transcript": "啊，哦真的。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00001/G00001_27/G00001_27_02/G00001_27_02_044.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字极短含糊反应（啊哦真的）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00001_27",
+        "total_turns_in_dialogue": 43,
+        "turn_index_1based": 37,
+        "speaker_id": "02",
+        "prev_turn": {
+          "sample_id": "G00001_27_01_043",
+          "speaker_id": "01",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00001_27_01_045",
+          "speaker_id": "01",
+          "emotion_result": "neutral"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "anger",
+          "quality": 0.9336,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.80488,
+            1.31885,
+            -0.90994,
+            1.77542,
+            -0.3658,
+            -0.17765,
+            -0.61057
+          ],
+          "distribution": {
+            "joy": 0.064,
+            "sadness": 0.2635,
+            "anger": 0.3572,
+            "fear": 0.0728,
+            "surprise": 0.0857,
+            "disgust": 0.0972,
+            "neutral": 0.0596
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 1.0,
+            "disgust": 0.0,
+            "neutral": 0.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "啊，哦真的。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.3181,
+          "valence": -0.2386,
+          "arousal": 0.5945,
+          "predictive_entropy": 0.8993,
+          "top_two_margin": 0.1275,
+          "cross_modal_disagreement": 0.5663,
+          "signal_quality": 0.6445,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.049,
+            "sadness": 0.1453,
+            "anger": 0.1906,
+            "fear": 0.0533,
+            "surprise": 0.3181,
+            "disgust": 0.065,
+            "neutral": 0.1788
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.535,
+            "valence": -0.0595,
+            "arousal": 0.5822,
+            "predictive_entropy": 0.6579,
+            "top_two_margin": 0.245,
+            "cross_modal_disagreement": 0.8135,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.535,
+              "disgust": 0.035,
+              "neutral": 0.29
+            }
+          },
+          "in_062_to_066_entropy_band": true
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "anger",
+            "dominant_prob": 0.3572,
+            "valence": -0.4305,
+            "arousal": 0.6077,
+            "predictive_entropy": 0.869,
+            "top_two_margin": 0.0937,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9336,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.064,
+              "sadness": 0.2635,
+              "anger": 0.3572,
+              "fear": 0.0728,
+              "surprise": 0.0857,
+              "disgust": 0.0972,
+              "neutral": 0.0596
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2289,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.4536,
+            "valence": -0.1246,
+            "arousal": 0.5761,
+            "predictive_entropy": 0.7755,
+            "top_two_margin": 0.1988,
+            "cross_modal_disagreement": 0.5434,
+            "signal_quality": 0.4096,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0403,
+              "sadness": 0.1076,
+              "anger": 0.048,
+              "fear": 0.061,
+              "surprise": 0.4536,
+              "disgust": 0.0347,
+              "neutral": 0.2548
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C30",
+      "sample_id": "G00008_20_07_034",
+      "dialogue_session_id": "G00008_20",
+      "batch": "batch2_100",
+      "speaker_key": "G00008_07",
+      "dataset_ekman": "fear",
+      "votes": "5/5",
+      "duration_sec": 2.05,
+      "transcript": "好像是吧。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted_batch2/Multimodal/mp4/G00008/G00008_20/G00008_20_07/G00008_20_07_034.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous"
+      ],
+      "screening_reason_zh": "4字极短不确定口吻（好像是吧）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00008_20",
+        "total_turns_in_dialogue": 36,
+        "turn_index_1based": 28,
+        "speaker_id": "07",
+        "prev_turn": {
+          "sample_id": "G00008_20_11_033",
+          "speaker_id": "11",
+          "emotion_result": "neutral"
+        },
+        "next_turn": {
+          "sample_id": "G00008_20_11_035",
+          "speaker_id": "11",
+          "emotion_result": "fearful"
+        }
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "sadness",
+          "quality": 0.9432,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -1.18248,
+            1.71806,
+            0.34279,
+            0.76312,
+            0.09927,
+            -0.33809,
+            -1.62581
+          ],
+          "distribution": {
+            "joy": 0.0521,
+            "sadness": 0.3604,
+            "anger": 0.1907,
+            "fear": 0.0388,
+            "surprise": 0.1225,
+            "disgust": 0.0915,
+            "neutral": 0.1441
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "surprise",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0002,
+            "sadness": 0.0018,
+            "anger": 0.0001,
+            "fear": 0.0006,
+            "surprise": 0.9954,
+            "disgust": 0.0,
+            "neutral": 0.0019
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "好像是吧。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "surprise",
+          "dominant_prob": 0.3336,
+          "valence": -0.2111,
+          "arousal": 0.5451,
+          "predictive_entropy": 0.8693,
+          "top_two_margin": 0.1139,
+          "cross_modal_disagreement": 0.4987,
+          "signal_quality": 0.6477,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0433,
+            "sadness": 0.1934,
+            "anger": 0.1106,
+            "fear": 0.037,
+            "surprise": 0.3336,
+            "disgust": 0.0624,
+            "neutral": 0.2197
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.5327,
+            "valence": -0.0602,
+            "arousal": 0.5813,
+            "predictive_entropy": 0.6601,
+            "top_two_margin": 0.2417,
+            "cross_modal_disagreement": 0.7943,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.0351,
+              "sadness": 0.0359,
+              "anger": 0.0351,
+              "fear": 0.0353,
+              "surprise": 0.5327,
+              "disgust": 0.035,
+              "neutral": 0.291
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "sadness",
+            "dominant_prob": 0.3604,
+            "valence": -0.371,
+            "arousal": 0.5068,
+            "predictive_entropy": 0.8833,
+            "top_two_margin": 0.1697,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9432,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0521,
+              "sadness": 0.3604,
+              "anger": 0.1907,
+              "fear": 0.0388,
+              "surprise": 0.1225,
+              "disgust": 0.0915,
+              "neutral": 0.1441
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2332,
+          "fusion": {
+            "dominant_emotion": "surprise",
+            "dominant_prob": 0.4424,
+            "valence": -0.1094,
+            "arousal": 0.5492,
+            "predictive_entropy": 0.766,
+            "top_two_margin": 0.1514,
+            "cross_modal_disagreement": 0.4926,
+            "signal_quality": 0.4111,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0389,
+              "sadness": 0.0827,
+              "anger": 0.0521,
+              "fear": 0.0398,
+              "surprise": 0.4424,
+              "disgust": 0.0532,
+              "neutral": 0.291
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    },
+    {
+      "candidate_no": "C31",
+      "sample_id": "G00002_37_08_021",
+      "dialogue_session_id": "G00002_37",
+      "batch": "batch1_54",
+      "speaker_key": "G00002_08",
+      "dataset_ekman": "fear",
+      "votes": "4/5",
+      "duration_sec": 1.2,
+      "transcript": "真挺吓人。",
+      "mp4_path": "/Users/appleg/datasets/EmotionTalk/task3_pretest_extracted/Multimodal/mp4/G00002/G00002_37/G00002_37_08/G00002_37_08_021.mp4",
+      "primary_slot": "P2_e2v_short_ambiguous",
+      "eligible_slots": [
+        "P2_e2v_short_ambiguous",
+        "monologue_style_utterance"
+      ],
+      "screening_reason_zh": "4字简短惊恐感叹（真挺吓人）",
+      "dialogue_context_meta": {
+        "found": true,
+        "dialogue_session_id": "G00002_37",
+        "total_turns_in_dialogue": 19,
+        "turn_index_1based": 19,
+        "speaker_id": "08",
+        "prev_turn": {
+          "sample_id": "G00002_37_07_020",
+          "speaker_id": "07",
+          "emotion_result": "happy"
+        },
+        "next_turn": null
+      },
+      "human_context_audit_status": "PENDING_HUMAN_AV_CONTEXT_CHECK",
+      "stage2_natural_state": "E4_natural_conflict",
+      "e1_normal_perception": {
+        "visual": {
+          "available": true,
+          "dominant": "disgust",
+          "quality": 0.9464,
+          "valid_face_frames": 16,
+          "raw_logits": [
+            -0.94159,
+            -0.19328,
+            -0.02977,
+            1.65884,
+            -0.67879,
+            2.01303,
+            -1.12921
+          ],
+          "distribution": {
+            "joy": 0.0516,
+            "sadness": 0.0849,
+            "anger": 0.292,
+            "fear": 0.0455,
+            "surprise": 0.0615,
+            "disgust": 0.3698,
+            "neutral": 0.0947
+          }
+        },
+        "audio": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "distribution": {
+            "joy": 0.0,
+            "sadness": 0.0,
+            "anger": 0.0,
+            "fear": 0.0,
+            "surprise": 0.0,
+            "disgust": 0.0,
+            "neutral": 1.0
+          }
+        },
+        "text": {
+          "available": true,
+          "dominant": "neutral",
+          "quality": 0.5,
+          "branch": "neutral_fallback(0.58)",
+          "transcript": "真挺吓人。",
+          "distribution": {
+            "joy": 0.07,
+            "sadness": 0.07,
+            "anger": 0.07,
+            "fear": 0.07,
+            "surprise": 0.07,
+            "disgust": 0.07,
+            "neutral": 0.58
+          }
+        },
+        "fusion": {
+          "dominant_emotion": "neutral",
+          "dominant_prob": 0.4519,
+          "valence": -0.2438,
+          "arousal": 0.3563,
+          "predictive_entropy": 0.7966,
+          "top_two_margin": 0.2542,
+          "cross_modal_disagreement": 0.3533,
+          "signal_quality": 0.6488,
+          "data_coverage": 1.0,
+          "distribution": {
+            "joy": 0.0431,
+            "sadness": 0.0593,
+            "anger": 0.16,
+            "fear": 0.0401,
+            "surprise": 0.0479,
+            "disgust": 0.1978,
+            "neutral": 0.4519
+          }
+        },
+        "in_062_to_066_entropy_band": false
+      },
+      "derived_conditions_same_source_not_independent": {
+        "E2-V": {
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.79,
+            "valence": -0.0595,
+            "arousal": 0.2823,
+            "predictive_entropy": 0.4575,
+            "top_two_margin": 0.755,
+            "cross_modal_disagreement": 0.2505,
+            "signal_quality": 0.5,
+            "data_coverage": 0.6667,
+            "distribution": {
+              "joy": 0.035,
+              "sadness": 0.035,
+              "anger": 0.035,
+              "fear": 0.035,
+              "surprise": 0.035,
+              "disgust": 0.035,
+              "neutral": 0.79
+            }
+          },
+          "in_062_to_066_entropy_band": false
+        },
+        "E2-AT": {
+          "fusion": {
+            "dominant_emotion": "disgust",
+            "dominant_prob": 0.3698,
+            "valence": -0.4386,
+            "arousal": 0.4345,
+            "predictive_entropy": 0.8351,
+            "top_two_margin": 0.0778,
+            "cross_modal_disagreement": 0.0,
+            "signal_quality": 0.9464,
+            "data_coverage": 0.3333,
+            "distribution": {
+              "joy": 0.0516,
+              "sadness": 0.0849,
+              "anger": 0.292,
+              "fear": 0.0455,
+              "surprise": 0.0615,
+              "disgust": 0.3698,
+              "neutral": 0.0947
+            }
+          }
+        },
+        "E3_fixed_visual_degrade": {
+          "visual_available": true,
+          "visual_valid_face_frames": 4,
+          "visual_quality": 0.2308,
+          "fusion": {
+            "dominant_emotion": "neutral",
+            "dominant_prob": 0.6787,
+            "valence": -0.1055,
+            "arousal": 0.3302,
+            "predictive_entropy": 0.6138,
+            "top_two_margin": 0.5973,
+            "cross_modal_disagreement": 0.2685,
+            "signal_quality": 0.4103,
+            "data_coverage": 1.0,
+            "distribution": {
+              "joy": 0.0432,
+              "sadness": 0.0486,
+              "anger": 0.0813,
+              "fear": 0.0408,
+              "surprise": 0.0515,
+              "disgust": 0.0559,
+              "neutral": 0.6787
+            }
+          },
+          "reaches_q_below_045": true
+        }
+      }
+    }
+  ]
+}
