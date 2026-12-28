@@ -106,9 +106,14 @@ function renderGarden({garden:g,session_status,mode}){
 for(const [id,key] of Object.entries(channels)){
   byId(id).onchange=e=>act("garden_preview",{[key]:key==="stage"?Number(e.target.value):e.target.value});
 }
-byId("growthLock").onchange=e=>act("growth_lock",{
-  lock_growth_stage:e.target.checked,stage:Number(byId("stage").value)
-});
+byId("growthLock").onchange=e=>{
+  if(current?.mode==="live" && !e.target.checked &&
+     !confirm("真机模式默认锁定成长阶段 4 以保证双条件对照公平，确认解除锁定吗？")){
+    e.target.checked=true;
+    return;
+  }
+  act("growth_lock",{lock_growth_stage:e.target.checked,stage:Number(byId("stage").value)});
+};
 byId("autoMap").onclick=()=>act("garden_preview",{reset:true});
 for(const b of document.querySelectorAll("[data-preset]")){
   b.onclick=()=>act("garden_preview",{preset:b.dataset.preset,demo_preset:true});

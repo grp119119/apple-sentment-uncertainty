@@ -21,7 +21,7 @@ class Study2Condition(StrEnum):
 
 @dataclass(frozen=True)
 class Study2Config:
-    vad_utterance_end_s: float = 1.25
+    vad_utterance_end_s: float = 1.8
     passive_silence_window_s: float = 15.0
 
     def __post_init__(self):
@@ -73,20 +73,36 @@ TIMINGS = ("audio_ms", "visual_ms", "perception_wall_ms", "fusion_policy_ms",
            "generation_ms", "display_ms", "total_turn_ms")
 
 
+def _percentile(values, p):
+    """Linearly interpolate a sorted sample."""
+    if not values:
+        return None
+    x = (len(values) - 1) * p
+    lo = int(x)
+    return round(values[lo] + (values[math.ceil(x)] - values[lo]) * (x - lo), 3)
+
+
 def timing_summary(turns):
     summary = {}
     for key in TIMINGS:
         values = sorted(t.timing_ms[key] for t in turns if t.timing_ms.get(key) is not None)
 
-        def percentile(p):
-            if not values:
-                return None
-            x = (len(values) - 1) * p
-            lo = int(x)
-            return round(values[lo] + (values[math.ceil(x)] - values[lo]) * (x - lo), 3)
-
-        summary[key] = {"n": len(values), "p50": percentile(.5), "p95": percentile(.95)}
+        summary[key] = {"n": len(values), "p50": _percentile(values, .5), "p95": _percentile(values, .95)}
     return summary
+
+
+def summarize_fps(samples=()):
+    fps = sorted(rate for rate, _ in samples)
+    frames = sorted(ms for _, ms in samples)
+    return {
+        "n": len(fps),
+        "fps_min": round(fps[0], 3) if fps else None,
+        "fps_p50": _percentile(fps, .5),
+        "fps_p95": _percentile(fps, .95),
+        "fps_mean": round(math.fsum(fps) / len(fps), 3) if fps else None,
+        "frame_ms_p50": _percentile(frames, .5),
+        "frame_ms_p95": _percentile(frames, .95),
+    }
 
 
 @dataclass(kw_only=True)
@@ -106,6 +122,7 @@ class Session(Metadata):
     lock_growth_stage: bool = False
     locked_stage: int = 4
     rejected_events: list[dict] = field(default_factory=list)
+    fps_summary: dict = field(default_factory=summarize_fps)
 
     def record(self, event: str, **data):
         self.journey.append(dict(event=event, at=utc(), **data))
@@ -118,7 +135,12 @@ class Session(Metadata):
 _PRIVATE = re.compile(
     r"ours|emotion[\s_-]*only|baseline|direct|tentative|confirm|wait|defer|"
     r"joy|happy|anger|angry|sadness|sad|fear|disgust|neutral|surprise|"
-    r"policy[-_ ]?v|realizer[-_ ]?v|entropy|q_fus|分歧度|预测熵|"
+    r"policy[-_ ]?v|realizer[-_ ]?v|entropy|q[_ -]?fus|分歧度|预测熵|fps|frame_ms|fallback|content_guard|"
+    r"generation[_ -]?id|merged[_ -]?segments|continuation[_ -]?merged|config[_ -]?check|"
+    r"token[_ -]?usage|(?:prompt|completion|total)[_ -]?tokens|整体情感倾向|信息性质|感知确定度|"
+    r"attempts|llm_backend|lock_growth_stage|locked_stage|vad_utterance_end_s|passive_silence_window_s|"
+    r"policy_core_version|realizer_version|偏轻快积极|偏紧绷高唤醒|偏低落沉重|偏平缓中性|"
+    r"当前多模态线索|辅助参考,不代表用户真实感受|尚未证实具体感受|"
     r"(?<![a-z])[hc]\s*(?:值|为)?\s*[:=]?\s*[+-]?(?:\d|\.\d)|[\[\]【】]", re.I
 )
 
@@ -129,7 +151,8 @@ def validate_caption(value):
     if type(value) is not str or not value.strip() or len(value) > 1200:
         raise ValueError("无效字幕")
     clean = unicodedata.normalize("NFKC", value)
-    if any(unicodedata.category(c) == "Cf" for c in clean) or _PRIVATE.search(clean):
+    if (any(unicodedata.category(c) == "Cf" for c in clean)
+            or _PRIVATE.search(clean) or _PRIVATE.search(re.sub(r"\s+", "", clean))):
         raise ValueError("字幕包含内部信息")
 
 
@@ -158,6 +181,8 @@ def project_participant_payload(turn: Turn | dict | None, *, screen="running", p
         row = {}
     caption = row.get("verbal_reply")
     validate_caption(caption)
+    if row.get("delivery", {}).get("caption") == "superseded":
+        caption = None
     if caption and (row.get("guarded_mode") == "WAIT" or
                     row.get("defer_mode") in ("implicit_silent", "explicit_silent")):
         raise ValueError("静默状态不得含字幕")

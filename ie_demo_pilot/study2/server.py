@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import deque
 from dataclasses import asdict, replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -15,9 +16,9 @@ from affective.models import AffectLabel
 from affective.multimodal import Modality, ModalityEvidence, MultimodalObservation
 from affective.fusion import fuse_observation
 from .contracts import (Session, Study2Condition, Study2Config, Turn, GARDEN_DEFAULTS,
-                        project_participant_payload, validate_garden, utc)
+                        project_participant_payload, summarize_fps, validate_garden, utc)
 from .policy_bridge import BASELINE_NEUTRAL_MIST, Event, State, ambient_signal, transition
-from .realizer import Realizer, delivered_history
+from .realizer import Realizer, build_cues, delivered_history
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
@@ -80,6 +81,8 @@ class Demo:
         backend = ("live" if mode == "live" else "mock") if llm_backend == "auto" else llm_backend
         self.realizer = Realizer(backend)
         self.archives = {}
+        self.live_lock_default = lock_growth_stage is not False
+        self.initial_stage = locked_stage
         self.lock_growth_stage = mode == "live" if lock_growth_stage is None else lock_growth_stage
         self.locked_stage = locked_stage
         self.metrics = None
@@ -90,6 +93,13 @@ class Demo:
                                    visual_device=visual_device, no_camera=no_camera, no_mic=no_mic)
 
     def reset(self, condition):
+        if self.mode == "live":
+            self.lock_growth_stage = self.live_lock_default
+            self.locked_stage = 4 if self.live_lock_default else self.initial_stage
+            if self.live:
+                self.live.invalidate_session()
+        # Keep the rolling sample window out of Session exports and archives.
+        self._fps_samples = deque(maxlen=3600)
         self.session = Session(condition=Study2Condition(condition), config=self.config,
                                mode=self.mode, llm_backend=self.realizer.backend,
                                lock_growth_stage=self.lock_growth_stage, locked_stage=self.locked_stage)
@@ -98,6 +108,7 @@ class Demo:
         self.deadline = None
         self.pulse = 0.
         self.receipt = None
+        self.pending_state = None
         self.receipt_paused_at = None
         self.preview = {}
         self.preset = None
@@ -189,7 +200,7 @@ class Demo:
         self.preview.pop("stage", None)
         if not self.preview:
             self.resume_receipt()
-        if not self.preview and not self.receipt and self.deadline is None:
+        if not self.live and not self.preview and not self.receipt and self.deadline is None:
             self.arm()
 
     def update_metrics(self, data):
@@ -198,6 +209,9 @@ class Demo:
             raise ValueError("无效性能样本")
         with self.changed:
             self.metrics = (self.clock(), dict(data))
+            if self.session.session_status == "running" and not self.preview:
+                self._fps_samples.append((data["fps"], data["frame_ms"]))
+                self.session.fps_summary = summarize_fps(self._fps_samples)
 
     def read_metrics(self):
         sample = self.metrics
@@ -231,13 +245,23 @@ class Demo:
         status = self.live.health() if self.live else dict(camera="disabled", mic="disabled")
         return dict(status, mode=self.mode, llm_backend=self.realizer.backend)
 
+    def can_observe(self):
+        s = self.session
+        if (s.session_status != "running" or self.preview or self.receipt or not s.turns
+                or not self.state.allows_auto_silence):
+            return False
+        # Only a displayed active turn can open a new silence window.
+        last = s.turns[-1]
+        return (last.session_id == s.session_id and last.boundary["user_initiated"] is True
+                and last.delivery.get("caption") == "displayed" and not last.error
+                and last.defer_mode == "none")
+
     def arm(self):
         self.deadline = None
+        eligible = self.can_observe()
         if self.live:
-            self.live.silence.start = None
-            return
-        if (self.session.session_status == "running" and not self.preview and not self.state.resting
-                and (not self.state.passive_used or self.state.last_delivered in ("CONFIRM", "TENTATIVE"))):
+            self.live.silence.start = self.clock() if eligible and self.live.idle() else None
+        elif eligible:
             self.deadline = self.clock() + self.config.passive_silence_window_s
 
     def tick(self):
@@ -246,13 +270,20 @@ class Demo:
             return
         with self.changed:
             if self.deadline is not None and self.clock() >= self.deadline:
+                self.deadline = None
+                if not self.can_observe():
+                    return
                 self.run_scene("silence", automatic=True)
                 self.publish()
 
     def cancel_pending(self):
         self.receipt_paused_at = None
         if self.receipt:
-            self.session.turns[-1].delivery["caption"] = "superseded"
+            turn = self.session.turns[-1]
+            turn.delivery["caption"] = "superseded"
+            if turn.boundary["user_initiated"] and turn.defer_mode == "none" and not turn.error:
+                self.session.growth_count -= 1
+            self.pending_state = None
             self.receipt = None
 
     def seen(self, revision):
@@ -260,6 +291,8 @@ class Demo:
             return
         s = self.session
         turn = s.turns[-1]
+        self.state = self.pending_state
+        self.pending_state = None
         turn.delivery.update(caption="displayed", at=utc())
         now = self.clock()
         turn.timing_ms["display"] = round((now-self.receipt[1])*1000, 2)
@@ -306,36 +339,37 @@ class Demo:
             raise ValueError("已在静默中，请模拟再次开口")
         decision, inp = result
         self.preview, self.preset = {}, None
-        cues = {name: ("可用" if r.available else "信号缺失")
-                for name, r in zip(("画面", "声音", "文字"), obs.evidence)}
-        if scene == "unclear":
-            cues = {k: "信号不清" for k in cues}
-        if passive:
-            cues["停顿"] = "持续无语音回应"
+        cues = build_cues(decision, fusion.affect, obs.evidence, passive=passive, unclear=scene == "unclear")
         history = delivered_history(s.turns, s.session_id)
         prepared = self.clock()
         reply = self.realizer.generate(decision.guarded_mode, decision.defer_mode, phrase,
                                        cues, history, len(s.turns))
-        timing = {"prepare": round((prepared-start)*1000, 3),
-                  "generation": round((self.clock()-prepared)*1000, 3), "display": None}
+        generation_ms = round((self.clock()-prepared)*1000, 3)
+        timing = {"prepare": round((prepared-start)*1000, 3), "generation_ms": generation_ms,
+                  "generation": generation_ms, "display": None}
         self.commit(ev, decision, inp, fusion, reply, cues, volume, scene, automatic,
                     [asdict(item) for item in obs.evidence], timing, start)
 
     def commit(self, ev, decision, inp, fusion, reply, cues, volume, scene, automatic,
-               modalities, timing, start, visual_meta=None):
+               modalities, timing, start, visual_meta=None, *, generation_id=None, merged_segments=1):
         """Called under changed only for the current session. No network or model work."""
         s = self.session
         passive = ev.kind == "silence"
         self.cancel_pending()
         self.deadline = None
         # The frozen wrapper predicts a count. Commit it only on the matching seen receipt.
-        self.state = replace(decision.next_state, guard=replace(
+        next_state = replace(decision.next_state, guard=replace(
             decision.next_state.guard, consecutive_confirm_count=0))
         decision.guard_state["after"]["consecutive_confirm_count"] = 0
-        if self.state.exited:
+        # Pending speech must not consume a guard or re-arm the timer until seen.
+        if reply.text:
+            self.pending_state = next_state
+        elif not reply.error or passive:
+            self.state = next_state
+        if next_state.exited:
             s.session_status = "participant_exited"
         u = fusion.uncertainty
-        if not passive and decision.defer_mode == "none" and not self.state.exited and reply.error is None:
+        if not passive and decision.defer_mode == "none" and not next_state.exited and reply.error is None:
             s.growth_count += 1
         signal = ambient_signal(s.condition, fusion.affect.valence, volume, decision,
                                 arousal=fusion.affect.arousal, uncertainty=u, stage=self.stage)
@@ -346,7 +380,10 @@ class Demo:
             "input": inp.to_dict() if inp else None,
             "modalities": modalities, "visual_meta": visual_meta,
             "reasons": list(decision.reasons),
+            "token_usage": reply.token_usage,
         }
+        if generation_id is not None:
+            measurement.update(generation_id=generation_id, merged_segments=merged_segments)
         trajectory = {"scene": scene, "input_kind": ev.kind, "automatic": automatic,
                       "simulated_window": passive and not automatic, "volume": volume,
                       "valence": fusion.affect.valence, "arousal": fusion.affect.arousal,
@@ -357,7 +394,7 @@ class Demo:
                  session_status=s.session_status, voided=s.voided, turn_id=len(s.turns)+1,
                  boundary={"user_initiated": not passive, "receptive": inp.receptive if inp else False,
                            "elapsed_s": ev.seconds, "face_absent_continuous": ev.face_absent_continuous,
-                           "resting": self.state.resting},
+                           "resting": next_state.resting},
                  transcript=ev.text, observation=measurement, core_mode=decision.core_mode,
                  guarded_mode=decision.guarded_mode, mode_changed=decision.mode_changed,
                  guardrail_flags=decision.flags, guardrail_state=decision.guard_state,
@@ -366,6 +403,8 @@ class Demo:
                                                 "pending" if reply.text else "not_requested"},
                  timing_ms=timing,
                  llm_called=reply.llm_called, error=reply.error)
+        if reply.fallback:
+            t.delivery["fallback"] = t.observation["fallback"] = reply.fallback
         project_participant_payload(t)
         s.turns.append(t)
         s.record("turn", turn_id=t.turn_id, **trajectory)
@@ -392,7 +431,11 @@ class Demo:
                 if s.session_status != "ready" or data.get("revision") != self.revision:
                     raise ValueError("会话已更换，请重新进入")
                 s.session_status = "running"
-                s.record("started")
+                s.record("started", config_check=dict(
+                    condition=s.condition.value, mode=s.mode, llm_backend=s.llm_backend,
+                    lock_growth_stage=s.lock_growth_stage, locked_stage=s.locked_stage, stage=self.stage,
+                    **asdict(s.config), policy_core_version=s.policy_core_version,
+                    realizer_version=s.realizer_version))
                 self.arm()
             elif action == "new":
                 condition = Study2Condition(data.get("condition", s.condition))
@@ -403,6 +446,8 @@ class Demo:
                 self.archives[s.session_id] = s
                 self.reset(condition)
             elif action in ("stop", "void"):
+                if self.live:
+                    self.live.invalidate_session()
                 self.preview, self.preset = {}, None
                 self.cancel_pending()
                 self.deadline = None
@@ -478,7 +523,7 @@ class Handler(BaseHTTPRequestHandler):
                 note = ("点击开始后，系统将在本机启用" + sensors + "感知。" if sensors
                         else "当前摄像头与麦克风均已关闭。")
                 note += "原始音视频不上传，单句转写所需临时录音会在处理后删除。"
-                note += ("仅将转写文本与脱敏上下文摘要发送至云端 qwen3.7-plus 生成回复。"
+                note += ('仅将转写文本与脱敏上下文摘要发送至云端 <span class="model-name">qwen3.7-plus</span> 生成回复。'
                          if app.realizer.backend == "live" else "当前只使用本地测试回复，不调用云服务。")
                 stop = ("可随时说「结束」或示意研究者中止。" if app.live.audio.enabled
                         else "请随时示意研究者中止。")
@@ -583,7 +628,7 @@ def main():
     parser.add_argument("--locked-stage", type=int, choices=range(1, 5), default=4)
     parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--passive-silence-window-s", type=float, default=15.)
-    parser.add_argument("--vad-utterance-end-s", type=float, default=1.25)
+    parser.add_argument("--vad-utterance-end-s", type=float, default=1.8)
     args = parser.parse_args()
     config = Study2Config(args.vad_utterance_end_s, args.passive_silence_window_s)
     if args.mode == "demo" and args.llm_backend == "live":

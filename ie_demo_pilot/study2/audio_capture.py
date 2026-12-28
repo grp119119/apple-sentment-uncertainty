@@ -1,5 +1,6 @@
 """Local microphone events. No filesystem access on the PortAudio callback."""
 from collections import deque
+from contextlib import nullcontext
 from dataclasses import dataclass
 import os
 import tempfile
@@ -47,9 +48,10 @@ class SilenceWindow:
 
 class EnergyVAD:
     """50 ms frames, 300 ms preroll, 350 ms of voiced audio required."""
-    def __init__(self, config, threshold=.012):
+    def __init__(self, config, start_threshold=.012, hold_threshold=.006):
         self.config = config
-        self.threshold = threshold
+        self.start_threshold = start_threshold
+        self.hold_threshold = hold_threshold
         self.pre = deque(maxlen=6)
         self.parts = []
         self.voiced = self.quiet = 0
@@ -64,7 +66,7 @@ class EnergyVAD:
         pcm = np.asarray(block, dtype=np.float32).reshape(-1).copy()
         rms = float(np.sqrt(np.mean(pcm**2, dtype=np.float64)))
         self.volume = min(1., rms/.15)
-        if rms >= self.threshold:
+        if rms >= (self.hold_threshold if self.parts else self.start_threshold):
             if not self.parts:
                 self.parts.extend(self.pre)
                 self.pre.clear()
@@ -84,7 +86,8 @@ class EnergyVAD:
         event = None
         if self.voiced >= .35*RATE:
             samples = np.concatenate(self.parts)
-            event = UtteranceEvent(samples[:min(25*RATE, len(samples)-self.quiet)],
+            tail = min(self.quiet, int(.45 * RATE))
+            event = UtteranceEvent(samples[:min(25 * RATE, len(samples) - self.quiet + tail)],
                                    self.start, self.last_voice, self.peak)
         self.parts.clear()
         self.voiced = self.quiet = 0
@@ -115,7 +118,7 @@ class AudioCapture:
         self.status = "waiting" if enabled else "disabled"
         self.overruns = 0
 
-    def start(self, submit):
+    def start(self, submit, *, lock=None, on_start=None):
         if not self.enabled:
             return
         vad = self.vad = EnergyVAD(self.config)
@@ -124,9 +127,14 @@ class AudioCapture:
         def receive(data, frames, timing, status):
             if status:
                 self.overruns += 1
-            event = vad.feed(data[:, 0], self.clock())
-            if event is not None:
-                submit(event)
+            # Publish the endpoint and the speaking edge atomically with respect to commit.
+            with lock or nullcontext():
+                speaking = vad.speaking
+                event = vad.feed(data[:, 0], self.clock())
+                if not speaking and vad.speaking and on_start:
+                    on_start()
+                if event is not None:
+                    submit(event)
 
         try:
             import sounddevice as sd

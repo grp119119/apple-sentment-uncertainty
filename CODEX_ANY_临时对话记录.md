@@ -1,510 +1,204 @@
 # Codex 与 Any 临时任务看板（当轮有效）
 
 > **使用规则**：本文件每次派发新一轮任务时清空重写，仅保留当轮工单与 Codex 交付；历史正式记录以项目正式文档为准。
-> **前序验收结论**：
-> 1. Study 2 Phase 1A+ Digital Garden 已通过 Any 独立代码审计、`41/41` 单测与真实 Chrome `1440×900 @ DPR 2` `60.0 FPS` 验收（`PASS`）；
-> 2. 策略完整性只读审查与 168 条确定性策略重放已通过 Any 全量独立复算（零误差 `PASS`）。研究者已正式拍板：**① 永久维持 `policy-v1.0-frozen` 核心不变，停止讨论策略表增删，不立项 `Policy v1.1`；② 前端采用已验收通过的水晶莲花 Digital Garden 正式版（保留 `garden_preview/` 独立小样不动）；③ 正式启动 Study 2 Phase 1B（真机 Mac 摄像头/麦克风并行链路 + 真实 `qwen3.7-plus` 多轮对话 + 2 项最小工程/对照修补）。**
+> **前序验收与交叉审核结论（2026-12-28）**：
+> 1. `policy_bridge.py` 中 `sky_for`（下雨阈值 `-0.36`）与 `mist_for` 斜坡区间舒适性校准已落地并通过 `63/63` 单测与 `ALL_FROZEN_INTACT: True` 校验（本轮**必须完整保留**该校准及 `BASELINE_NEUTRAL_MIST = 0.25`）。
+> 2. 基于 12/28 最新 20 轮真机实测（`session_id: 9daad347cc6948289ac2a102843eee3f`）暴露的 5 项基础功能与代码逻辑问题，交叉审核正式批准落地 **Study 2 Phase 1B.2 五项基础功能修复**；维持 `policy-v1.0-frozen` 冻结不动，暂不启用“高熵低冲突 → `TENTATIVE`”解耦，先完成本工单全部修复并通过验收，再执行 `Ours` vs `baseline_emotion_only` 双条件真机彩排。
 
 ---
 
-## 本轮重型工程工单（Any 校准部署 → Codex 执行）：Study 2 Phase 1B 真机多模态并行实时交互系统（`--mode live`）
+## 本轮工程开发工单（Any 源码校准部署 → Codex 执行）：Study 2 Phase 1B.2 五项基础功能逻辑修复
 
-### 一、任务目标与不可触碰红线
+### 〇、绝对红线（零容忍）
 
-在 `ie_demo_pilot/study2/` 独立目录内，将现役 Digital Garden 演示系统升级为**支持真实 Mac 摄像头 + 真实麦克风 + 真实本地多模态感知并行推理 + 真实云端 `qwen3.7-plus` 多轮对话**的完整实时交互原型（`--mode live`），**同时 100% 保留 `--mode demo`、`/?view=sphere` 与既有全部回归测试通过**，并一并落地策略审计与前置体检中确认的 **3 项最小工程/实验控制修补**。
-
-#### 绝对禁止触碰红线（零容忍）
-1. **严格只读、零改动以下任何路径**：
-   - `ie_demo_pilot/policy_v1/*`（6 个冻结文件 SHA-256 必须保持 `ALL_FROZEN_INTACT: True`）；
+1. **严格只读、零改动以下全部路径**：
+   - `ie_demo_pilot/policy_v1/*`（6 个冻结文件字节数与 SHA-256 必须 100% 匹配 `FREEZE_MANIFEST.json`，交付时必须输出 `ALL_FROZEN_INTACT: True`）；
+   - `affective/*`（**含 `affective/llm_adapter.py` 在内严禁任何改动**；Token 用量采集必须在 `ie_demo_pilot/study2/realizer.py` 内部完成）；
    - `ie_demo_pilot/study1/*`、`ie_demo_pilot/task3_pretest/*`、`ie_demo_pilot/task5_visual_model_comparison/*`；
-   - `affective/*`、`config/*`、`models/*`、`main_v4.py`、`run_live_interaction.py`、`GEMINI.md`、`CODEX_HANDOFF_AND_BOUNDARIES.md`；
-   - `ie_demo_pilot/study2/web/garden_preview/*`（保留独立美术小样原样不动）。
-2. **所有新增与修改严格限制在 `ie_demo_pilot/study2/` 目录内**；绝不改动 `policy-v1.0-frozen` 决策逻辑与 4 组阈值；绝不破坏 `30/30` Study 1 快照复现（`FACE=25/25`, `E2-AT C=None=5/5`）。
-3. **参与端零按钮、零泄露与隐私红线**：
-   - 运行期 `/` 参与端保持零控制按钮、零内部模式/情绪/方法/熵值泄露（`/events` 与 `/api/display` 仍严格白名单 5 顶层键 + 9 `visual` 键）；
-   - **原始音视频零落盘**：摄像头帧仅存有界内存环形缓冲；单句音频仅为供 `AudioEmotionDetector.analyze_audio()` 读取写入临时 WAV，推理结束必须在 `finally:` 中立即删除；严禁持久化保存原始视频/录音文件或泄露 `.env` 凭证。
-4. **Demo 与 Live 严格隔离红线**：
-   - 在 `--mode live` 下，**禁用 `/researcher/garden_preview` 手动视觉覆盖与 `/researcher/scene` 模拟演练场景**（返回 `400` 清晰提示），严禁假数据混入真实实验会话日志！
+   - `config/*`、`models/*`、`main_v4.py`、`run_live_interaction.py`、`GEMINI.md`、`CODEX_HANDOFF_AND_BOUNDARIES.md`、`docs/*`；
+   - `ie_demo_pilot/study2/web/garden_preview/*`、`ie_demo_pilot/study2/exports/*`（严禁改动任何既有真机导出日志）。
+2. **本轮不涉及前端视觉重构**：
+   - 严禁修改 `garden_renderer.js`、`garden_mapper.js`、`orb.js`、`index.html`、`style.css`；前端唯一允许的最小交互补充是在 `ie_demo_pilot/study2/web/desk.js` 为真机模式下取消勾选「锁定成长阶段」增加二次 `confirm()` 确认。
+   - 保留 `policy_bridge.py` 已落地的 `sky_for`（`-0.36`）、`mist_for`（`[.72,.93] / [.35,.75] / [.38,.80]`）与 `BASELINE_NEUTRAL_MIST = 0.25` 不变。
+3. **参与端零泄露红线**：
+   - `/events` 与 `/api/display`（`project_participant_payload`）继续死守 5 顶层键 + 9 `visual` 键固定白名单；新增的 `generation_id`、续讲合并日志、`token_usage`、`整体情感倾向 / 信息性质 / 感知确定度`、`config_check` 严禁以任何形式泄漏到参与端响应或字幕文本中。
+4. **交付必附证据**：交付报告必须附 `git diff --stat`、冻结文件 SHA-256 校验输出、全量单测输出与 Study 1 `30/30` 复现输出。
 
 ---
 
-### 二、前置体检与三方终审确认的 4 项最小修补（本轮一并落地并补全单测）
+### 一、问题 1：双阈值迟滞 VAD 与续讲防插嘴合并保护（P0）
 
-1. **修复 `realizer.py:88` 实机必崩 Bug（Any 前置体检新发现）**：
-   - `affective/llm_adapter.py:89` 中 `LLMConfig.is_configured` 是 `@property`（布尔属性），不是方法；而 `ie_demo_pilot/study2/realizer.py:88` 写成了 `if not cfg.is_configured():`，一旦 `--mode live` 调 `_cloud()` 必然抛出 `TypeError: 'bool' object is not callable`！
-   - **要求**：修正为 `if not cfg.is_configured:`，并核对 `LLMAdapter._chat_completion(messages, temperature=.45, max_tokens=360)` 的完整调用路径（`affective/llm_adapter.py:175-228` 已默认针对 DashScope Qwen3 关闭 `enable_thinking`，确保秒级响应）；在 `test_study2.py` 中补齐对 `_cloud()` 路径的离线 mock 单测（不发真实网络请求）。
-2. **修复 `confirm_cap` 送达时序错位（策略审计唯一核准的 `F` 护栏修补）**：
-   - 现役代码中 `server.py:260` 在生成与展示回执前就累加 `consecutive_confirm_count`，导致一条从未向用户展示（被 `superseded` 覆盖或生成失败 `reply.error`）的 `CONFIRM` 也白白吃掉连续确认名额；
-   - **要求**：改为**仅当同会话相邻上轮实际完成展示（`guarded_mode == "CONFIRM"` 且 `delivery["caption"] == "displayed"` 且 `error is None`）时，才计入连续确认上限**；未展示、被覆盖、或生成失败的 `CONFIRM` 不消耗名额；同时当 `reply.error is not None`（生成/校验失败无字幕）时，`delivery["caption"] = "error"` 且**不递增 `growth_count`**。
-3. **Study 2 正式实验控制锁与退让口令补强**：
-   - **实验成长锁默认保护**：新增 CLI 参数 `--lock-growth-stage / --no-lock-growth-stage` 与 `--locked-stage`（默认 `4`）；在 `--mode live` 下默认开启 `lock_growth_stage=True, locked_stage=4`（彻底消除未锁定时跨组阶段漂移），并在 `Turn.journey` 与 `Session` 导出日志中独立记录 `growth_count`、`lock_growth_stage`、`locked_stage` 及 `rejected_events`（如静默期被拒收的无文本事件）；
-   - **退让口令边界补强（`policy_bridge.py:43-54`）**：保留“不把引述故事当指令”（如 `"他说别说话"`、`"朋友让我不用回复"` 必须仍返回 `none`）的原则，同时补齐策略审计发现的真实自然口头拒绝漏识别（如 `"我有点累，别说话了"`、`"我不想说话"`、`"不用回复我"`、`"先别打扰我了"` 正确识别为 `explicit_silent` 或 `explicit_ack`），并在 `test_study2.py` 补全正反例单测。
-4. **`baseline_emotion_only` 改为固定中性雾效 `0.25`（Gemini + ChatGPT 终审唯一微调）**：
-   - 将 `ie_demo_pilot/study2/policy_bridge.py:178` 中 `baseline_emotion_only` 条件的自动投影 `mist` 由 `0.0` 改为固定常量 **`0.25`**（例如 `BASELINE_NEUTRAL_MIST = 0.25`，不随 `H / C / q_fus` 动态浮动，与 `posture` 除显式退让外锁 `"open"`、`sky` 同源映射、`stage` 锁定保护配套）；
-   - 已核验实际渲染数学（`garden_mapper.js:21-24`）：`mist = 0.25` 时 `veil = (0.25 - 0.15) / 0.85 ≈ 0.1176`，仅产生极轻微空间空气感（云层 `veil² ≈ 0.014`，外缘轻散 `≈ 9%`，花瓣轮廓保持 `89%` 清晰），在 `/researcher`（`< 0.3`）仍归入 `低 · low`；同时 `Ours` 低不确定为 `0.05`（`veil = 0` 清晰通透）、中 `0.50`、高 `0.95`，两组画面质感统一且清晰隔离“是否随不确定性动态变化”的实验自变量；同步更新 `test_study2.py` 对应基线断言。
+#### 1.1 双阈值迟滞 VAD 与断句参数（`contracts.py` + `server.py` + `audio_capture.py`）
+- **默认断句静音窗口调整为 `1.8 s`**：
+  - 将 `Study2Config.vad_utterance_end_s` 默认值从 `1.25` 改为 **`1.8`**（同步更新 `server.py:main()` 中 `--vad-utterance-end-s` 默认值为 `1.8`；保持 `passive_silence_window_s = 15.0` 与 `25 s` 单句硬上限不变）。
+  - *既有单测同步校准*：`test_study2.py` 中 `Rules.test_windows` 默认值断言同步更新为 `1.8`（如 `1.75` 返回 `None`，`(1.8, 3., 15.)` 返回 `True`），并将 `test_implicit_and_resume`、`test_spoken_boundary_clauses_and_priority` 等使用默认 `CFG` 的合成 `Event("speech", ..., 1.25)` 更新为 `1.8`。
+- **迟滞双阈值 + `450 ms` 尾音切片（`EnergyVAD` in `audio_capture.py`）**：
+  - **起音阈值 `start_threshold = 0.012`**：当尚未进入说话状态（`not self.parts`）时，仅当帧 `rms >= 0.012` 才触发起音（拼入 `self.pre` 300ms 前滚缓冲）；`rms < 0.012` 继续仅推入 `self.pre`。
+  - **续音保持阈值 `hold_threshold = 0.006`**：一旦已处于说话状态（`bool(self.parts)`），只要帧 `rms >= 0.006`，即判定为有声续音（累加 `self.voiced += len(pcm)`、更新 `self.peak` 与 `self.last_voice = now`、重置 `self.quiet = 0`）；仅当 `rms < 0.006` 时才累加 `self.quiet += len(pcm)`。
+  - **句尾保留缓冲 `450 ms`**：切出 `UtteranceEvent` 时，从已录制的尾部 `self.quiet` 帧中切片保留最多 `450 ms`（`tail = min(self.quiet, int(.45 * RATE))`，即最多 `7200` 样本 / 9 块，**零额外等待延迟**），总样本长度仍严格受 `25 * RATE` 硬上限封顶（防环境底噪高于 `0.006` 时无限长开）；`event.end_ts` 保持为 `self.last_voice`。
 
----
-
-### 三、Phase 1B 核心真机并行架构（严格复用已冻结感知配方）
-
-已确认本机 `python3.12` 环境已装齐：`cv2 5.1.0`、`torch 2.15.0`、`funasr 1.4.27`、`sounddevice 0.5.6`、`soundfile 0.14.0`、`onnxruntime 1.32.0`、`numpy 2.5.5`（**未安装 `pyaudio` / `webrtcvad`**，严禁依赖这两个缺失包！）。权重路径已核实存在：`DEFAULT_MAE_DFER_CKPT`（`dfew_fold1.pth`）与 `models/visual/face_detection_yunet_2023mar.onnx`。
-
-#### 模块 1：新增 `ie_demo_pilot/study2/visual_window.py`（摄像头环形缓冲 + 16 帧 MAE-DFER 适配器）
-1. **后台采集与轻量 YuNet 连续检测**：
-   - 使用 `cv2.VideoCapture`（macOS 默认自动探测 `[1, 0, 2]`，支持 `--camera-index` 指定，支持 `--no-camera` 显式关闭以测试真实 `E2-V`）；摄像头不可用或权限拒绝时优雅降级为不可用状态，绝不崩溃；
-   - 后台守护线程以约 `8–12 Hz` 抽帧并运行 `models/visual/face_detection_yunet_2023mar.onnx`（`score_threshold=0.6, nms_threshold=0.3`），仅保留最大人脸 BGR 裁剪图、检测置信度与单调时间戳 `(ts, crop_bgr_or_None, conf)` 存入**有界内存环形缓冲**（如最近 `20 s` / 最多 `240` 条）；
-   - 连续追踪 `face_absent_continuous_s`（连续未检出人脸的秒数，供 `Event.face_absent_continuous` 实测填入；**严禁任何视线追踪**）。
-2. **与 Study 1 100% 同源的 16 帧窗口推理 `snapshot_window(start_ts, end_ts)`**：
-   - 在给定时间窗 `[start_ts, end_ts]`（被动静默观察时取最近 `4.0 s` 窗）内均匀取 **16 个槽位**，使用 `ie_demo_pilot.task5_visual_model_comparison.mae_dfer_inference` 中的 `fill_missing_face_crops_nearest`、`preprocess_bgr_crops_to_mae_dfer` 与 `MAEDFERPredictor`（`DEFAULT_MAE_DFER_CKPT`，**`device="auto"` 优先 `mps`、无 MPS 时优雅回退 `cpu`**，支持 `--visual-device {auto,mps,cpu}`，全程 `fp32`，启动时 `warmup(steps=2)`）；
-   - **严格复刻 `task3_visual_adapter.py:172-182` 的冻结数值配方**：
-     - 温度缩放 **`T = 1.5`**：`probs = softmax(logits_cpu / 1.5)`；
-     - 视觉信号质量：**`q_visual = mean(max(0.05, min(1.0, conf))) * (valid_face_frames / 16.0)`**；
-     - `0/16` 有效人脸时返回 `PerceptionRecord(modality=VISUAL, available=False, signal_quality=0.0, missing_reason="NO_FACE_IN_16_FRAMES")`；
-   - 返回 `(PerceptionRecord, meta_dict)`，含 `valid_face_frames`、`device`、`preprocess_ms`、`model_forward_ms`、`face_absent_continuous_s`；预留依赖注入接口以便单元测试用合成帧与 mock predictor 离线全覆盖。
-
-#### 模块 2：新增 `ie_demo_pilot/study2/audio_capture.py`（Mac 麦克风流 + 双窗能量 VAD + 实时音量共振）
-1. **基于 `sounddevice.InputStream` 的纯内存音频流**：
-   - `16 kHz` 单声道 `float32`，帧块约 `50–100 ms`，支持 `--mic-device` 与 `--no-mic`（方便测试真实 `E2-AT`）；无权限或设备异常时优雅降级不崩；
-   - 实时计算归一化 RMS 音量 `0.0–1.0`，说话期间以约 `8–12 Hz` 节流推送真实语音 `pulse` 给 Digital Garden，驱动中央花核随人声实时微震共鸣（不写入 `session.turns`、不触发策略决策）。
-2. **双时间窗 VAD 状态机（严格对齐 `Study2Config`）**：
-   - 噪声底自适应或可配能量阈值（含约 `0.3 s` 前滚缓冲、最短有效发言 `≥ 0.35 s`、单句最长上限 `25 s` 防长静音卡死）；
-   - **断句窗（`vad_utterance_end_s = 1.25 s`）**：检测到连续停顿达 `1.25 s` 时切出完整单句 `UtteranceEvent(pcm_16k, start_ts, end_ts, peak_volume)`；
-   - **被动观察窗（`passive_silence_window_s = 15.0 s`）**：仅在会话处于 `running`、无处理中轮次、无未签收字幕回执、且不处于 `resting` 冷却静默时计时；持续无语音满 `15.0 s` 发射 `SilenceEvent(elapsed_s, face_absent_continuous)`；
-   - 单句推理调用 `affective.perception.audio_detector.AudioEmotionDetector`（启动 `warmup()` 预热 `SenseVoiceSmall` + `emotion2vec+`），临时 WAV 必须在 `finally:` 立即物理删除。
-
-#### 模块 3：新增 `ie_demo_pilot/study2/live_runner.py` 并集成 `server.py --mode live`
-1. **真并行多模态推理与全链路耗时打点**：
-   - 当 `UtteranceEvent` 到达：使用 `ThreadPoolExecutor(max_workers=2)` **并行执行**：
-     - 线程 A：`AudioEmotionDetector.analyze_audio(temp_wav, source=PerceptionSource.MICROPHONE, language="zh")` → `(audio_rec, text_rec)` + 真实 `asr_transcript`；
-     - 线程 B：`VisualWindow.snapshot_window(start_ts, end_ts)` → `(visual_rec, visual_meta)`；
-   - 当 `SilenceEvent` 到达（被动 `15 s`）：仅执行 `VisualWindow.snapshot_window(now - 4.0, now)`，`audio_rec / text_rec` 为不可用占位（确保单模态 `C = None`）；
-   - 经 `safe_fuse_records([visual_rec, audio_rec, text_rec])` 融合 → 经 `policy_bridge.transition()` 执行冻结 `Policy v1.0` + 修正版双护栏 → 经 `Realizer("live")` 调用真实 `qwen3.7-plus`（`temperature=0.45, max_tokens=360`，仅传同会话脱敏最近 3 轮已展示历史，禁编造面部微动作）→ 推送 9 键脱敏 `visual` + `caption` → 等待真实 `seen` 回执；
-   - **完整实测耗时记录**（每轮写入 `Turn.timing_ms` 并在 `Session.export()` 汇总 P50 / P95）：
-     - `audio_ms`、`visual_ms`、`perception_wall_ms`（并行墙钟耗时）、`fusion_policy_ms`、`generation_ms`（云端 `qwen3.7-plus` 耗时）、`display_ms`（推流到浏览器真实渲染回执）、`total_turn_ms`（用户说完到字幕出现总耗时）。
-2. **CLI 与前后端状态适配（严格保持 `/` 零按钮零泄露）**：
-   - `server.py` 扩展 CLI：
-     `python3.12 -B -m ie_demo_pilot.study2.server --mode {demo,live} --port 8770 [--camera-index N] [--mic-device N] [--visual-device auto|mps|cpu] [--no-camera] [--no-mic] [--llm-backend auto|live|mock] [--lock-growth-stage | --no-lock-growth-stage] [--locked-stage 4]`
-   - `/` 参与端就绪页：依据服务端 `mode`（可安全透传 `live` 布尔值仅用于 ready 页知情提示文案，不泄露任何方法/策略/情绪词！）自动展示对应知情提示——`demo` 维持原本地演示说明，`live` 明确提示“当前已开启本地摄像头与麦克风感知，原始音视频不上传，仅将转写文本与脱敏上下文发送至云端 `qwen3.7-plus`；可随时说「结束」或示意研究者中止”；进入 `running` 后依然零按钮零泄露；
-   - `/researcher` 研究者后台：
-     - 顶栏与状态栏显示运行模式（`LIVE 真机` / `LOCAL DEMO`）、硬件健康指示（摄像头/最近人脸数/MAE-DFER 设备、麦克风/音量、LLM 后端）以及本轮实测分段耗时（`感知 / LLM / 总耗时 ms`）；
-     - 在 `--mode live` 下明确标示并禁用/灰显模拟演练场景与 `Digital Garden 视觉预演覆盖`，确保正式实时实验零污染；保留 `condition` 切换、新被试会话、成长阶段锁、急停、作废与会话 JSON 导出。
+#### 1.2 续讲防插嘴合并与单调递增 `generation_id` 防竞态（`live_runner.py` + `server.py`）
+- **核心防竞态机制**：
+  1. 在会话运行期内维护**单调递增的 `generation_id`（整型计数器）**：每次准备发起一轮回复生成时分配新 `generation_id`；每当检测到用户重新开口起音（`vad.speaking` 变为 `True`）、新 `UtteranceEvent` 入队、或会话发生 `new / stop / void` 时，立即使旧 `generation_id` 失效。
+  2. **上屏前硬校验**：在 `LiveRunner.process()` 调用 `realizer.generate()` 之前，以及 `realizer.generate()` 返回后准备调用 `app.commit()` 上屏之前（在 `with app.changed:` 锁内），双重校验当前 `generation_id` 是否仍为最新有效 ID，且当前没有正在进行的续讲（`not vad.speaking and self.events.empty()`）。一旦过期或用户正在续讲，**立即丢弃本次旧回复，绝不允许旧回复延迟上屏或覆盖新回复**。
+  3. **续讲音频/文本合并闭环**：
+     - 当上一段有效语音 `U1` 因用户续讲（在 `U1` 尚未上屏显示前用户继续开口）被拦截时，将 `U1` 暂存至 `LiveRunner` 的续讲暂存区（保存 `pcm_16k`、最早 `start_ts`、最近 `end_ts`、`max(peak_volume)`、已识别文本片段列表 `[phrase_1]` 及最近一次有效感知快照备份，会话切换/停止时清空）；
+     - 待用户下一段 `UtteranceEvent`（`U2`）断句到达时，将暂存的 `pcm_16k` 与 `U2.pcm_16k` 拼接（超过 `25 * RATE` 时保留最新 `25 * RATE` 样本，时间窗取 `(first_start_ts, u2.end_ts)`，峰值音量取 `max`）统一做一次完整感知与策略+生成（若拼接后 ASR 偶发未包含前段文字或返回空，则安全回退用已知有效分段文本拼接，绝不丢字）；
+     - **防误触吞句兜底**：若用户中途仅发出 `< 350 ms` 轻咳/敲桌（导致 `vad.speaking` 短暂为 `True` 后未产出 `UtteranceEvent` 就恢复安静），或 `U2` 仅产出 `NO_VALID_SPEECH_TEXT`，当 `vad.speaking` 结束且队列为空时，自动为暂存的 `U1` 分配新 `generation_id` 完成生成与上屏，确保用户的有效发言绝不会因一声轻咳而永久丢失！
+  4. **严格防重复计数与零污染**：
+     - 被撤销/合并的中间片段**绝不调用 `app.commit()` 生成独立 `Turn`**，因此**绝不写入有效对话历史（`delivered_history`）、绝不增加 `session.turns` / `growth_count`、绝不推进 `confirm_cap`（`consecutive_confirm_count`）或 `passive_cooldown`**；
+     - 仅在研究者调试日志中保留合并审计记录（例如在 `session.journey` 记录 `event="continuation_merged"` 含分段数与失效 `generation_id`，并在最终合并落盘 `Turn.observation` 中记录 `"generation_id"` 与 `"merged_segments"` 计数，参与端白名单严禁透传）；
+     - 若已进入 `pending`（尚未收到前端 `/api/seen`）的轮次被新轮次 `cancel_pending()` 覆盖为 `"superseded"`，同步回退该未展示轮次预加的 `growth_count`（注意保持单轮 `pending` 未被覆盖时 `growth_count` 仍为 `1`，兼容既有 `test_content_guard_private_on_both_display_routes`）；
+     - `Ours` 与 `baseline_emotion_only` **100% 共享**同一套 VAD 断句与续讲合并机制。
 
 ---
 
-### 四、执行自检与交付验收标准（完成后停点待 Any 独立审核与真机联调）
+### 二、问题 2：恢复脱敏多模态摘要进入 `Realizer`（P0）
 
-1. **离线全量自检（本轮不强制消耗云端配额、不强制在无头终端开摄像头录音）**：
-   - `node --check` 校验 `ie_demo_pilot/study2/web/*.js` 全部通过；
-   - 补全 `ie_demo_pilot/study2/test_study2.py`：覆盖
-     - `realizer._cloud()` 的 `cfg.is_configured` 属性修复（mock 传输）；
-     - `baseline_emotion_only` 固定中性雾效 `mist == 0.25`（且不随 `H / C / q_fus` 波动）与 `Ours` 动态雾效对比；
-     - `confirm_cap` 送达门禁（未展示/`superseded`/报错不耗名额，已展示才耗名额）；
-     - `intent()` 复合自然拒绝正例 + 第三人称引述反例；
-     - `visual_window.py` 16 帧采样、最近邻补齐、`T=1.5`、`q_visual` 公式与 `0/16` 丢脸降级；
-     - `audio_capture.py` 双窗 VAD（`1.25 s` 断句、`15 s` 静默）、音量 `pulse` 与临时 WAV 清理；
-     - `live_runner.py` 并行音画融合、单模态被动 `C=None`、耗时字段与 P50/P95 汇总、live 模式下 `garden_preview` 与 `scene` 被 400 拦截、以及默认成长锁保护；
-   - 跑通全量回归测试：
-     `python3.12 -B -m unittest ie_demo_pilot/policy_v1/test_policy_v1.py ie_demo_pilot/study1/test_analyze_study1.py ie_demo_pilot/study2/test_study2.py`
-   - 跑通 CLI 启动冒烟：`--mode demo --port 0` 与 `--mode live --no-camera --no-mic --llm-backend mock --port 0` 均可正常启动、响应健康/状态接口并 `SIGINT` 干净退出（退出码 `0`）；
-   - 如当前终端环境可读取权重，可选执行一次纯本地离线 `MAEDFERPredictor`（零云调用）加载核对并如实记录设备（`mps` 或 `cpu`）与耗时；不擅自消耗真实云端 LLM 额度（真实摄像头+麦克风+`qwen3.7-plus` 实测将在 Any 审核后由研究者本机亲自开启）。
-2. **红线与冻结核验**：
-   - 6 文件 SHA-256 校验输出 `ALL_FROZEN_INTACT: True`；
-   - 核验全部受保护目录与 `web/garden_preview/*` 零改动；确认残留后台进程为 `0`。
-3. **追加交付报告**：
-   - 将完整交付记录追加至本文件末尾（`## Codex 交付 · Study 2 Phase 1B 真机多模态并行实时系统`），列出全部新增/修改文件、核心架构与耗时字段说明、全部自检命令与原始输出、研究者真机启动命令与已知限制；
-   - **停点等待 Any 独立代码审核、全量测试复跑、Chrome 界面验真，再由研究者开启首次真机面对面实测！**
+1. **统一命名与防偏置中性死区（严禁使用“非语言情绪底色”命名）**：
+   - 因融合后的 `valence / arousal` 包含文本模态，字段名统一规定为 **`"整体情感倾向"`**、**`"信息性质"`**、**`"感知确定度"`**。
+   - 定义双条件 100% 共用的纯函数 `affect_tendency(valence: float, arousal: float | None) -> str`（放宽中性死区 `|valence| < 0.25`，防止感知模型轻度偏负把对照组或实验组人工拉丧）：
+     - `valence >= 0.25` → `"偏轻快积极"`
+     - `valence <= -0.25` → 若 `arousal is not None and arousal >= 0.58` 返回 `"偏紧绷高唤醒"`，否则返回 `"偏低落沉重"`
+     - `-0.25 < valence < 0.25` → 若 `arousal is not None and arousal >= 0.65` 返回 `"偏紧绷高唤醒"`，否则返回 `"偏平缓中性"`
+2. **双组公平分层构造 `cues`（`live_runner.py` 与 `server.py` 统一复用同一构造函数）**：
+   - 保留原有模态可用性键（`"画面"`, `"声音"`, `"文字"` → `"可用" | "信号缺失" | "信号不清"`，被动静默附加 `"停顿": "持续无语音回应"`）。
+   - 按最终执行的 `guarded_mode`（及 `defer_mode == "none"`）分层注入（仅由 `guarded_mode` 决定，不写条件分支污染）：
+     - **`guarded_mode == "DIRECT"`**（含 `Ours` 的 `DIRECT` 与 `baseline_emotion_only` 常规回复 —— **两组在 `DIRECT` 下 `cues` 与 `build_messages()` 输出 100% 同构、字节级一致！**）：
+       - `"整体情感倾向"`: `affect_tendency(valence, arousal)`
+       - `"信息性质"`: `"辅助参考，不代表用户真实感受，不得据此否定用户明确表达的感受"`
+     - **`guarded_mode == "TENTATIVE"`**（仅 `Ours`）：
+       - `"整体情感倾向"`: `affect_tendency(valence, arousal)`
+       - `"信息性质"`: `"辅助参考，不代表用户真实感受，不得据此否定用户明确表达的感受"`
+       - `"感知确定度"`: `"当前多模态线索存在部分模糊，仅作温和低承诺参考，切勿替用户下定论"`
+     - **`guarded_mode == "CONFIRM"`**（仅 `Ours`）：
+       - **严格隐藏（不传入）`"整体情感倾向"`**；
+       - `"感知确定度"`: `"当前多模态线索模糊或与字面尚未一致，严禁顺着单个字面词瞎猜用户心情好坏"`
+       - `"信息性质"`: `"尚未证实具体感受，请优先依据用户明确表达温和核对或陪伴"`
+     - **`WAIT` / `DEFER`**（或 `defer_mode != "none"`）：不调用 LLM，不附加情感倾向字段。
+   - **严守防泄露与防编造**：两组继续严格禁止编造五官微动作（皱眉/嘴角/眼神等）、禁止直接念出 7 分类情绪标签、禁止在回复中复读提示词内部字段名（如“整体情感倾向”“感知确定度”）、禁止泄露 `H / C / q_fus` 数值。
 
 ---
 
-## Codex 交付 · Study 2 Phase 1B 真机多模态并行实时系统
+### 三、问题 3：`Realizer` 表达约束与策略-行为一致性（P0）
 
-2026-12-14　执行者 Codex　**离线自验完成，待 Any 独立审核**。56/56 单测通过，Study 1 快照复现 30/30。Demo 和 Live 双禁用 mock 均通过回环冒烟。未开真实摄像头或麦克风，真实云调用 0 次，未进行 Chrome 或真人验收。实际设备、识别质量、云端连通性和端到端延迟仍待实测。
+1. **两组共享 `SYSTEM` 提示词升级（`realizer.py`）**：
+   - 明确加入：**当用户明确提出安慰或情感支持诉求（如“安慰安慰我”“陪我说说话”）时，必须先正面、温暖地接住并回应用户的情绪诉求，不得以“留白”为由推脱或冷淡回避；严禁在非 `DEFER` 模式下生成“我不说话了 / 先不说话 / 我先闭嘴 / 安静不打扰你”等虚假退让话术。**
+   - 保留既有画面非控制声明（无法手动停雨/切换生长阶段）及禁编造面部微动作/禁贴心理标签规则。
+2. **五模式行为边界对齐（`RULES` in `realizer.py`）**：
+   - `"DIRECT"`：`"自然明确承接用户已说清的信息与感受，不无依据断言深层心理状态，不以提问结尾。"`
+   - `"TENTATIVE"`：`"保留判断余地，用温和、低承诺的陈述句承接已知事实，把话语主动权留给用户，严禁反问、提问或强行要求确认（句末不使用问号）。"`
+   - `"CONFIRM"`：`"围绕确有歧义或尚未明朗的感受做低压力核对或温和陪伴，不机械强制每次必须带问号；严禁顺着单个字面词瞎猜用户心情好坏，严禁在信息未明时急着给“喝热水/快睡觉”等打发式行动建议；若用户明确求安慰或对提问表达压力，则直接温和陪伴承接。"`
+   - `WAIT` / `DEFER`：保持既有确定性实现不变（`WAIT` / `implicit_silent` / `explicit_silent` 不发声返回 `None`；`DEFER + explicit_ack` 返回简短退让确认且不挽留）。
+3. **代码硬护栏 `_check_answer(answer, mode=None)` 增补非 `DEFER` 虚假退让拦截**：
+   - 当 `mode != "DEFER"` 时，若模型输出包含智能体自称停止说话/退场的话术（例如匹配 `"我就在这儿陪着你，不说话了，安静地待一会儿。"`、`"那我不说话了"`、`"我先不说话了"`、`"先不说了"`、`"我先闭嘴"`、`"我先安静不打扰你"` 等智能体自称闭嘴句式；**注意区分并放行**对用户说的共情句，如 `"你不想说话也没关系"`、`"不用勉强自己说话"`），立即抛出 `ValueError("虚假退让话术")`；
+   - 命中后走既有单次修正重试机制（最多重试 1 次），仍违规时走 `mock_reply` 安全陈述兜底并记录 `fallback="content_guard"`。
 
-### 1　范围和四项修补
+---
 
-新增 3 个模块，修改 9 个既有文件。以下为从工作区开工摘要逐文件比对得到的完整工程变动清单。
+### 四、问题 4：短时对话历史扩至 10 轮与真实 Token 用量落盘（P1）
 
-- 新增 `ie_demo_pilot/study2/audio_capture.py`
-- 修改 `ie_demo_pilot/study2/server.py`
-- 新增 `ie_demo_pilot/study2/live_runner.py`
-- 新增 `ie_demo_pilot/study2/visual_window.py`
-- 修改 `ie_demo_pilot/study2/contracts.py`
-- 修改 `ie_demo_pilot/study2/test_study2.py`
-- 修改 `ie_demo_pilot/study2/policy_bridge.py`
-- 修改 `ie_demo_pilot/study2/realizer.py`
-- 修改 `ie_demo_pilot/study2/web/researcher.html`
-- 修改 `ie_demo_pilot/study2/web/index.html`
-- 修改 `ie_demo_pilot/study2/web/desk.js`
-- 修改 `ie_demo_pilot/study2/web/style.css`
+1. **`delivered_history` 扩至最近 10 轮、单条上限 140 字（`realizer.py`）**：
+   - `delivered_history(turns, session_id)` 取当前 `session_id` 内最近 **`10`** 轮（`[-10:]`），`build_messages()` 中 `brief(s)` 单条摘要上限从 `96` 扩至 **`140`** 字（`history[-10:]`）。
+   - 严格过滤条件不变：仅纳入同一 `session_id`、无 `error`、`delivery["caption"] == "displayed"`（实际已展示上屏）、`transcript.strip()` 非空、`verbal_reply` 非空、且非 `WAIT / DEFER`、`defer_mode == "none"` 的有效轮次（被续讲撤销/覆盖、失败、未展示的回复严禁进入历史）。
+   - `Ours` 与 `baseline_emotion_only` 100% 一致；对话历史**绝不**回流上游多模态感知或 `policy-v1.0-frozen`。
+2. **如实记录实际 Token 用量与 `generation_ms`（零改动 `affective/*`）**：
+   - 在 `ie_demo_pilot/study2/realizer.py` 内使用标准库 `urllib.request` 直接请求 `f"{cfg.base_url}/chat/completions"`（完全复用 `LLMConfig.from_env()`、`model=MODEL`、`temperature=0.45`、`max_tokens=360`，以及当 `"dashscope" in cfg.base_url.lower() and "qwen3" in MODEL.lower()` 时附加 `"enable_thinking": False` 及 HTTP 400 降级重试逻辑），直接解析响应 JSON 中的 `usage` 字段（`prompt_tokens`、`completion_tokens`、`total_tokens`）。
+   - **向后兼容要求**：保留 `Realizer._cloud(messages) -> str` 返回纯文本（供既有单测 `test_cloud_real_request_body_without_network` 及外部 mock 无缝通过），内部可通过 `_cloud_with_usage(messages) -> tuple[str, dict | None]`（若单测中外部 `patch.object(Realizer, "_cloud", ...)` 或传入自定义 `transport` 返回 `str` 或 `(str, usage_dict)` 均能自适应兼容！）。
+   - 若单轮发生 1 次内容护栏重试（共调用 2 次 LLM），累加两次调用的 `prompt_tokens / completion_tokens / total_tokens` 并记录 `"attempts": 2`（正常一次通过记录 `"attempts": 1`）。
+   - 在 `Reply` 中新增可选字段 `token_usage: dict | None = None`，在 `server.py:commit()` 中如实写入 `Turn.observation["token_usage"]`（未调用 LLM 或 mock 模式下为 `None`），与 `Turn.timing_ms["generation_ms"]` 一并落盘；同步在 `contracts.py` 的 `_PRIVATE` 与 `test_study2.py` 的 `check_public` 中加入 `token_usage|prompt_tokens|completion_tokens|total_tokens` 防泄漏拦截。
 
-另仅追加根目录 `CODEX_ANY_临时对话记录.md`，原文 SHA-256 为 `c723a4901b9cb7dd598d8c030c45b0cff12bafb9f405f8cd3e6b53c826ca7d61`。未改动策略、阈值、正式花园映射与渲染器、球体回退和独立美术小样。下文工程行号相对 `ie_demo_pilot/study2/`。
+---
 
-|项目|落地与证据|
+### 五、问题 5：15s 静默观察重新武装与 Stage 4 强锁（P1）
+
+1. **15s 被动静默观察状态规则（`server.py` + `live_runner.py` + `policy_bridge.py`）**：
+   - **触发前提（消除开场未开口抢跑）**：当前会话必须**已完成至少 1 轮实际展示的用户主动对话**（即 `session.turns` 中存在 `session_id == session.session_id`、`boundary["user_initiated"] is True` 且 `delivery.get("caption") == "displayed"` 的有效主动轮次）。刚点击「开始体验」但尚未完成首轮主动对话上屏前，`Demo.arm()` 与 `LiveRunner.tick()` 均**不得启动** 15s 静默计时！
+   - **计时起点（从上屏完成后开始算 15s）**：仅在上一轮回复收到 `/api/seen` 确认实际展示完成（`Demo.seen()` 将 `delivery["caption"]` 置为 `"displayed"` 并清除 `self.receipt`）后，才重置并开始计算 `15.0 s` 静默窗口；系统感知推理、LLM 生成以及等待前端渲染回执期间绝不计入用户沉默时间。
+   - **拦截与恢复（重新武装机制）**：
+     - 以下任一情况均严格禁止触发自动静默观察：① 用户正在说话（`vad.speaking`）或存在待合并的续讲暂存 / 队列非空 / 后台推理生成中（`self.job`） / 待确认回执中（`app.receipt`）；② 同一段连续静默内已触发过 1 次（`state.passive_used` 为 `True`）；③ 处于 `passive_cooldown` 冷却期内（`state.guard.passive_cooldown_turns_remaining > 0`）；④ 处于 `DEFER / implicit_silent` 退让休息状态（`state.resting` 为 `True`）。
+     - 当用户重新主动发起一轮有效对话并完成上屏显示后，`state.passive_used` 归零（且冷却计数按冻结护栏递减），自动重新武装下一段 15s 静默观察能力！
+     - *注*：Demo 模式下研究者手动点击模拟按钮 `run_scene("silence", automatic=False)` 及直接调用 `transition()` 的离线纯函数单测保持既有行为兼容；自动计时器触发（`Demo.arm()` / `Demo.tick()` 与 `LiveRunner.tick()`）严格执行上述四重门禁。
+2. **Stage 4 强锁与启动配置校验落盘（`server.py` + `web/desk.js`）**：
+   - `--mode live` 下新建会话（`Demo.reset()`）：默认恢复 `lock_growth_stage = True` 且 `locked_stage = 4`（除非初始化 `Demo(..., lock_growth_stage=False)` 时显式传入了 `False`；Demo 模式下保持既有 `growth_lock` 跨 `new` 行为以兼容 `Garden.test_growth_and_lock`）。
+   - 研究者后台 `ie_demo_pilot/study2/web/desk.js`：在 `live` 模式下当研究者尝试取消勾选 `#growthLock`（`!e.target.checked`）时，弹出 `confirm("真机模式默认锁定成长阶段 4 以保证双条件对照公平，确认解除锁定吗？")`，若取消则恢复 `e.target.checked = true` 并终止请求。
+   - 会话启动日志落盘：在 `Demo.control("start", ...)` 记录 `"started"` 事件时，一并落盘 `config_check` 字典（至少包含 `condition`、`mode`、`llm_backend`、`lock_growth_stage`、`locked_stage`、`stage`、`vad_utterance_end_s`、`passive_silence_window_s`、`policy_core_version`、`realizer_version`），便于事后审计每场真机实验的启动锁定状态。
+
+---
+
+### 六、单元测试补齐与交付验收标准（完成后停点待 Any 独立审核）
+
+1. **在 `ie_demo_pilot/study2/test_study2.py` 补齐覆盖全部 5 项新机制的硬核单测**：
+   - **测试 A（迟滞 VAD + 450ms 尾音 + 续讲合并防竞态）**：
+     - 验证 `< 0.012`（如 `0.0075`）不误触发起音，起音后 `0.0075 >= 0.006` 持续保活不断句，`< 0.006` 持续 `1.8s` 后切出并精确附带 `450 ms`（`7200` 样本）尾音，且 `25s` 硬上限生效；
+     - 验证用户续讲触发合并时：旧 `generation_id` 的慢速 LLM 回复绝不上屏覆盖新回复，被合并的旧片段不写入 `turns`、不进 `delivered_history`、不重复累加 `growth_count` 或 `consecutive_confirm_count`，且轻咳/空转写不会弄丢前一段有效发言；验证 `Ours` 与 `baseline_emotion_only` 行为一致。
+   - **测试 B（`DIRECT` 双组提示词同构与三模式脱敏线索分层）**：
+     - 验证同一观测在 `DIRECT` 下 `Ours` 与 `baseline_emotion_only` 生成的 `cues` 与 `build_messages()` 完全一致，包含 `"整体情感倾向"`（验证 `|valence| < 0.25` 落入 `"偏平缓中性"`）与 `"信息性质"`，且不含 `"非语言情绪底色"`；
+     - 验证 `TENTATIVE` 含低承诺确定度提示、`CONFIRM` 严格隐藏 `"整体情感倾向"` 且传入防盲猜提示。
+   - **测试 C（非 `DEFER` 虚假退让拦截与求安慰承接约束）**：
+     - 验证 `"我就在这儿陪着你，不说话了，安静地待一会儿。"`、`"那我先不说话了"` 等在 `DIRECT / TENTATIVE / CONFIRM` 下均被 `_check_answer` 拦截并触发 1 次重试及 `content_guard` 兜底；同时 `"你不想说话也没关系，慢慢来。"` 正常放行。
+   - **测试 D（10 轮 140 字历史窗口与真实 `token_usage` 解析落盘）**：
+     - 验证 12 轮已展示有效对话中 `delivered_history` 精确保留最近 10 轮（单条上限 140 字），排除 `pending / superseded / error / WAIT / DEFER`；
+     - 在无外网 mock `urlopen` 下验证 OpenAI 兼容响应中的 `usage`（含重试累加）准确写入 `Turn.observation["token_usage"]`，且参与端投影严禁泄漏。
+   - **测试 E（15s 静默开场防抢跑、上屏后计时、主动发言重新武装与 Stage 4 强锁）**：
+     - 验证 `start` 后未发言经过 `30s` 绝不触发开场静默轮；首轮主动对话在 `pending` 期间经过 `20s` 不触发，`/api/seen` 上屏后满 `15s` 精确触发 1 次静默观察，同一段静默再过 `30s` 不重复触发；用户再次主动发言并 `seen` 后，新的 `15s` 静默可重新触发（而在 `passive_cooldown > 0` 或 `DEFER/resting` 下严格拦截）；
+     - 验证 `live` 模式切换条件 / `new` 默认恢复 `lock_growth_stage=True (stage=4)`，且 `"started"` 日志包含完整 `config_check`。
+2. **全量验证命令（全部必须 0 错误通过）**：
+   - JS 语法检查：`for f in ie_demo_pilot/study2/web/*.js; do node --check "$f" || exit 1; done`
+   - Python 编译检查：`python3.12 -B -m py_compile ie_demo_pilot/study2/*.py`
+   - 全量回归单测：`python3.12 -B -m unittest ie_demo_pilot/policy_v1/test_policy_v1.py ie_demo_pilot/study1/test_analyze_study1.py ie_demo_pilot/study2/test_study2.py`
+   - Study 1 原决策复现：`30/30 PASS`
+   - 双模式 CLI 冒烟（`--mode demo --port 0` 与 `--mode live --no-camera --no-mic --llm-backend mock --port 0`，本轮不调真实外网 LLM、不开物理摄像头麦克风）
+   - 冻结清单校验：`ALL_FROZEN_INTACT: True` + `git diff --stat`（确认 `affective/*`、`policy_v1/*` 等受保护路径零改动，残留进程为 `0`）。
+3. **交付停点**：将完整交付报告追加至本文件末尾（`## Codex 交付 · Study 2 Phase 1B.2 五项基础功能逻辑修复`），停点等待 Any 独立审核。
+
+---
+
+## Codex 交付 · Study 2 Phase 1B.2 五项基础功能逻辑修复
+
+2026-12-28（上海时间）｜开发与离线自检完成，停点待 Any 独立审核。
+
+**全量回归 75/75 通过**（原 63 项及新增 12 项，覆盖 A–E 五组），**Study 1 原决策 30/30 PASS**，**冻结文件 6/6 匹配**。本轮两个 CLI 均以 SIGINT 正常退出，本轮进程残留为 0。另有工单前启动的 live 服务，详见第 4 节。
+
+### 1. 变更与验收覆盖
+
+| 组别 | 实现与验证 |
 |---|---|
-|云端属性|realizer.py:83–90 按布尔属性读取 is_configured。沿用 affective/llm_adapter.py:89–90,175–228 的 DashScope 路径。test_study2.py:582 起在 urlopen 边界截获请求体，验证 qwen3.7-plus、0.45、360 和 enable_thinking=false。原适配器对特定 400 可移除该字段重试，未承诺真实响应秒数。|
-|确认送达|server.py:250–276,324–377。冻结包装器照常计算。提交时计数归零，只在同会话当前待签收字幕的匹配 revision 收到 seen、动作 CONFIRM 且无错误时写回 1，同时更新日志 after。未展示、被覆盖、失败均不占名额。错误交付记 error，不增长。已显示表示浏览器回执，不代表用户理解。|
-|实验控制与口令|server.py:64–131,174–192,324–378,573–605，contracts.py:72–114，policy_bridge.py:46–60。Live 默认同锁阶段 4，Demo 默认解锁。支持显式开关和指定阶段。会话独立导出 growth_count、lock_growth_stage、locked_stage 和 rejected_events 明细，Turn.journey 存前三者与当时拒收累计数。记录空转写、状态拒收和排队溢出等。口令按整句匹配，覆盖四个要求的正例与第三人称反例，不推断短答意图。|
-|基线雾效|policy_bridge.py:43,174–189，server.py:121–131。baseline_emotion_only 自动投影恒为 0.25，包括首轮前。除显式退让外姿态 open，天空同源。Ours 保持连续动态雾效。仅 Demo 仍允许研究者手动预演。|
+| A · 断句与续讲 | 默认断句 1.8 s，起音 / 保持阈值 0.012 / 0.006。保留 300 ms 前滚、350 ms 最短有声、最多 450 ms 已录尾音（7200 样本）、25 s 硬上限与末次有声时间。双条件共用回调、队列和串行处理。起音、入队、new / stop / void 使旧 ID 失效。生成前和提交前均在同一条件锁内检查会话、ID、说话状态与队列。撤销片段只留研究端审计，最终轮记录 generation_id 和 merged_segments。测试覆盖感知中起音、慢回复返回前续讲、仅后段转写、空转写、轻咳、跨会话作废、成长与护栏不重复计数。 |
+| B · 脱敏线索 | Demo 和 Live 复用 build_cues 与 affect_tendency。按最终模式分层，验证 ±0.25 和唤醒度 0.58 / 0.65 边界、双组 DIRECT 消息字节一致、TENTATIVE 低承诺提示、CONFIRM 隐藏倾向、静默与退让不附加倾向。 |
+| C · 表达护栏 | 更新共用 SYSTEM 和三种发声规则，保留 WAIT / DEFER 的确定性路径。对虚假退让做单次修正重试，仍违规时使用安全陈述并记录 content_guard。测试覆盖求安慰、三模式违规样例及面向用户的共情句放行。 |
+| D · 历史与用量 | 只取同会话已展示的最近 10 轮有效对话，每条摘要最多 140 字。历史仅供表达层使用。realizer.py 内通过 urllib 读取 usage，保留文本接口、二元组传输和 HTTP 400 去掉 enable_thinking 的一次降级。用 mock urlopen 验证一次通过、两次累加、generation_ms 与临时 JSON 导出。未返回用量时不估算。/events、/api/display 均核对 5 个顶层键和 9 个 visual 键，字幕拦截内部字段。 |
+| E · 静默与锁定 | 首轮有效主动发言收到 seen 后才开始计时。待展示、说话、续讲暂存、队列、推理、冷却、已观察及休息状态均受门禁约束。两次主动上屏后分别验证满 15 s 触发，同段不重复。pending 被覆盖后撤回预加成长并隐藏旧字幕。Live 新会话恢复 Stage 4 强锁，保留显式 False 例外与 Demo 跨会话设定。started 记录 10 项 config_check。前端只改 desk.js 的解锁确认。 |
 
-### 2　并行架构、状态与数据边界
+合并音频只保留最新 25 s，感知窗口沿用最早起点和最近终点，音量取峰值。联合识别没有新增文字时，单独复核后段。后段也无效或仅有短咳时，用有效快照重新申请 ID。为避免慢生成期间第 3 段因原两格队列已满被丢弃，改为按序排队，切换或停止会话时清空。若推理长期慢于输入，排队音频会占用额外内存。已发出的模型请求仍可执行至返回，失效结果禁止提交。真实设备、外网模型效果与双条件真机彩排均未执行。
 
-- **视觉**。visual_window.py:19–174。启动时 MAE-DFER fp32 两步预热，auto 按 MPS 优先、不可用回落 CPU。开始体验后按指定编号或 1、0、2 探测。YuNet 0.6/0.3，目标 10 Hz，仅复制最大脸 BGR 裁剪，内存环形缓冲最多 320 条、30 秒，覆盖 25 秒单句和断句等待。无视线特征。窗内均匀取 16 个时间点，最近采样超过 150 ms 视为缺槽，短句可能复用邻近帧，16 槽不代表 16 次独立观测。按未补齐槽计算有效率，再使用冻结最近邻补齐与 160 px 预处理。CPU logits / 1.5 后 softmax，q 为截到 [0.05,1] 的有效置信度均值乘有效槽数/16。零脸返回 NO_FACE_IN_16_FRAMES 和质量 0。设备错误只记类型，不虚构持续无人脸。
-- **音频**。audio_capture.py:31–161。16 kHz 单声道 float32，800 样本一块，RMS 阈值默认 0.012，300 ms 前滚，至少 350 ms 有声，25 秒封顶。连续停顿默认 1.25 秒断句。单句临时 PCM16 WAV 在 finally unlink，底层增益临时文件沿用 affective/perception/audio_detector.py:273–304,390–409 的清理。音视频不进入会话导出。运行中脉冲按约 10 Hz 更新显示，不建轮次，等待回执时不以音量刷新 revision。
-- **编排**。live_runner.py:29–218。单个串行轮次工作器配两个并行感知工作线程。麦克风回调只处理内存块与有界入队，最多积压两句。主动时音频调用 analyze_audio(MICROPHONE, zh)，与同时间窗视觉同时执行。空 ASR 记录拒收，不伪造发言。静默观察仅在 running、设备可观察、无发言、无排队、无在途轮次、无待回执、无冷却且允许被动触发时计时。满 15 秒取最近 4 秒视觉，声文缺失，单模态 C=None。明确 --no-mic 且相机工作可走仅画面被动观察，双禁用不自动生成事件。混合证据经 safe_fuse_records、transition、原护栏、Realizer 进入共享提交路径。云请求期间不持有 HTTP 会话锁，急停、作废或换会话后丢弃迟到结果。已发出的请求无法撤回。
-- **表达与界面**。realizer.py:10–39,75–109，server.py:210–247,379–428,467–550。Live auto 使用真实后端，没有凭证时不静默切到模拟回复，Demo 始终 mock。云端仅传本轮转写、简要可用性线索和同会话最近三对合格已送达历史的脱敏摘要，不传音视频、原始感知记录或密钥。历史正则属于有限脱敏，本轮原话及研究者本地导出含文本。参与端 HTML 在 ready 根据实际开关给出知情提示，运行期继续隐藏控制区。/api/display 和 /events 仍 5 个顶层键、9 个 visual 键。/researcher 展示模式、设备、近一秒检出脸的帧数、最近窗口、后端、音量、时延。Live 禁用并拒绝 scene、pulse 和 garden_preview，HTTP 400。保留成长锁、新会话、切换条件、急停、作废与导出。
-- **计时**。contracts.py:72–114，live_runner.py:155–218，server.py:258–276。audio_ms 包含临时文件与分析，visual_ms 为窗口推理，perception_wall_ms 为并行实际墙钟，fusion_policy_ms 包括融合、决策和准备，generation_ms 计表达函数耗时（包括可能的云重试，mock 或静默时不代表云耗时，联合 llm_called、llm_backend 与 error 解读）。display_ms 从提交推流到浏览器 seen，total_turn_ms 从最后有声块末端到 seen，含断句等待和可能的排队。被动以观察窗末端为起点。未展示的两项回执耗时及被动 audio_ms 保留 null。Session.export().timing_summary_ms 按每字段非空值做线性插值 P50/P95 和 n。旧 demo 计时键保留。
+### 2. 编译、前端与全量回归
 
-### 3　离线自验命令与原始结果
-
-均在仓库根目录执行。Python 使用 -B 和内存 compile，不写入编译缓存。真实设备与云端均未用于测试。
-
-**最终语法检查**
-
-```sh
-for f in ie_demo_pilot/study2/web/*.js; do node --check "$f" || exit 1; echo "OK $f"; done
-python3.12 -B - <<'PY'
-from pathlib import Path
-for p in sorted(Path("ie_demo_pilot/study2").glob("*.py")):
-    compile(p.read_bytes(),str(p),"exec")
-    print("OK",p)
-PY
-```
-
-```text
-OK ie_demo_pilot/study2/web/desk.js
-OK ie_demo_pilot/study2/web/garden_mapper.js
-OK ie_demo_pilot/study2/web/garden_renderer.js
-OK ie_demo_pilot/study2/web/orb.js
-OK ie_demo_pilot/study2/__init__.py
-OK ie_demo_pilot/study2/audio_capture.py
-OK ie_demo_pilot/study2/contracts.py
-OK ie_demo_pilot/study2/live_runner.py
-OK ie_demo_pilot/study2/policy_bridge.py
-OK ie_demo_pilot/study2/realizer.py
-OK ie_demo_pilot/study2/server.py
-OK ie_demo_pilot/study2/test_study2.py
-OK ie_demo_pilot/study2/visual_window.py
-```
-
-**全量回归**
-
-```sh
-python3.12 -B -m unittest ie_demo_pilot/policy_v1/test_policy_v1.py ie_demo_pilot/study1/test_analyze_study1.py ie_demo_pilot/study2/test_study2.py
-```
-
-```text
-.....................................[ WARN:0@1.518] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-...................
-----------------------------------------------------------------------
-Ran 56 tests in 0.747s
-
-OK
-
-Study 1 replay: FACE=25/25 E2-AT C=None=5/5 actions=30/30
-CLI --mode demo --port 0: loopback ready, SIGINT exit=0
-Loopback HTTP/SSE: consent, display receipt, pulse, silence, emergency, void, JSON export, reset PASS
-```
-
-test_study2.py:575–941 新增 15 项。并行测试用两线程屏障验证两路确实同时进入。另用替身 InputStream 走真实回调、VAD、临时 WAV、并行派发、回执、静默退场与停止。冻结的历史测试和断言保留，对照雾效相关期望随工单调整。OpenCV 警告来自模拟设备拒绝时的 YuNet 初始化，未据此判断真实相机性能。
-
-<details>
-<summary>首次受限、修正与复测记录</summary>
-
-首次运行同一全量命令时，沙箱拒绝 127.0.0.1 端口绑定，LocalHTTP 三项均在 server_bind 报 `PermissionError: [Errno 1] Operation not permitted`，`Ran 41 tests in 0.032s`，`FAILED (errors=3)`。获准使用回环端口后复跑结果如下。
-
-```text
-.........................................
-----------------------------------------------------------------------
-Ran 41 tests in 0.750s
-
-OK
-
-Study 1 replay: FACE=25/25 E2-AT C=None=5/5 actions=30/30
-CLI --mode demo --port 0: loopback ready, SIGINT exit=0
-Loopback HTTP/SSE: consent, display receipt, pulse, silence, emergency, void, JSON export, reset PASS
-```
-
-新增测试的中间一次结果如下。RMS 原 float32 累加误差超出 7 位断言，改为 float64 累加，保持 float32 输入及原断言。
-
-```text
-...........................................F.........
-======================================================================
-FAIL: test_vad_and_silence_window (ie_demo_pilot.study2.test_study2.Phase1B.test_vad_and_silence_window)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/appleg/Library/CloudStorage/OneDrive-个人/Apple毕设研究生/ie_demo_pilot/study2/test_study2.py", line 699, in test_vad_and_silence_window
-    self.assertAlmostEqual(event.peak_volume,.5)
-AssertionError: 0.5000000695387523 != 0.5 within 7 places (6.95387523119706e-08 difference)
-
-----------------------------------------------------------------------
-Ran 53 tests in 0.820s
-
-FAILED (failures=1)
-
-Study 1 replay: FACE=25/25 E2-AT C=None=5/5 actions=30/30
-CLI --mode demo --port 0: loopback ready, SIGINT exit=0
-Loopback HTTP/SSE: consent, display receipt, pulse, silence, emergency, void, JSON export, reset PASS
-```
-
-```sh
-python3.12 -B -m unittest ie_demo_pilot.study2.test_study2.Phase1B.test_vad_and_silence_window
-```
-
-```text
-2026-12-14 15:51:22.092 python3.12[67893:18216465] 2026-12-14 15:51:22.092766 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.003s
-
-OK
-```
-
-```sh
-python3.12 -B -m unittest ie_demo_pilot.study2.test_study2.Phase1B.test_stream_to_turn_silence_and_stop ie_demo_pilot.study2.test_study2.Phase1B.test_device_unavailable_and_camera_probe_order ie_demo_pilot.study2.test_study2.Phase1B.test_rejected_asr_no_growth_or_cloud
-```
-
-```text
-2026-12-14 15:57:41.548 python3.12[69451:18223076] 2026-12-14 15:57:41.548769 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier
-.[ WARN:0@0.529] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-..
-----------------------------------------------------------------------
-Ran 3 tests in 0.028s
-
-OK
-```
-
-</details>
-
-**Demo 和 Live CLI 冒烟**。子进程分别启动 `python3.12 -B -m ie_demo_pilot.study2.server --mode demo --port 0` 和 `python3.12 -B -m ie_demo_pilot.study2.server --mode live --no-camera --no-mic --llm-backend mock --port 0`。均未启动真实采集。
-
-```sh
-python3.12 -B - <<'PY'
-from http.client import HTTPConnection
-import json,subprocess,signal,sys
-for opt in ["--mode demo --port 0","--mode live --no-camera --no-mic --llm-backend mock --port 0"]:
-    p=subprocess.Popen([sys.executable,"-B","-m","ie_demo_pilot.study2.server",*opt.split()],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-    try:
-        line=p.stdout.readline().strip()
-        print(line)
-        port=int(line.split("127.0.0.1:")[1].split("/")[0])
-        for path in ("/researcher/health","/researcher/state","/api/display","/","/?view=sphere","/researcher"):
-            c=HTTPConnection("127.0.0.1",port,timeout=4)
-            c.request("GET",path)
-            r=c.getresponse()
-            data=r.read()
-            c.close()
-            assert r.status==200
-            print(path,r.status,end=" ")
-            if path.endswith("health"):
-                h=json.loads(data)
-                assert h["llm_backend"]=="mock" and h["camera"]==h["mic"]=="disabled"
-                print(h["mode"],h["camera"],h["mic"],h["llm_backend"])
-            elif path.endswith("state"):
-                s=json.loads(data)
-                assert s["lock_growth_stage"]==("live" in opt) and s["locked_stage"]==4
-                print(s["session_status"],s["lock_growth_stage"],s["locked_stage"])
-            elif path.endswith("display"):
-                d=json.loads(data)
-                assert len(d)==5 and len(d["visual"])==9
-                print(d["screen"],len(d),len(d["visual"]))
-            else:
-                print("html")
-    finally:
-        if p.poll() is None:p.send_signal(signal.SIGINT)
-        try:out,err=p.communicate(timeout=8)
-        except subprocess.TimeoutExpired:
-            p.kill()
-            p.communicate()
-            raise
-        print("SIGINT exit",p.returncode,"stderr_bytes",len(err))
-        assert p.returncode==0
-PY
-```
-
-```text
-Demo http://127.0.0.1:64539/  /researcher
-/researcher/health 200 demo disabled disabled mock
-/researcher/state 200 ready False 4
-/api/display 200 ready 5 9
-/ 200 html
-/?view=sphere 200 html
-/researcher 200 html
-SIGINT exit 0 stderr_bytes 0
-Live http://127.0.0.1:64546/  /researcher
-/researcher/health 200 live disabled disabled mock
-/researcher/state 200 ready True 4
-/api/display 200 ready 5 9
-/ 200 html
-/?view=sphere 200 html
-/researcher 200 html
-SIGINT exit 0 stderr_bytes 0
-```
-
-**本地权重核对与合成输入**。以下为当前沙箱的单次 CPU 数据，仅用于确认加载和计算链路。合成数组没有情绪真值，不能替代 MPS、实拍或持续性能验收。
-
-```sh
-python3.12 -B - <<'PY'
-import time
-from ie_demo_pilot.task5_visual_model_comparison.mae_dfer_inference import DEFAULT_MAE_DFER_CKPT
-from ie_demo_pilot.study2.visual_window import VisualWindow, YUNET
-print("local",DEFAULT_MAE_DFER_CKPT.is_file(),YUNET.is_file())
-if DEFAULT_MAE_DFER_CKPT.is_file():
- v=VisualWindow()
- start=time.perf_counter()
- v.warmup()
- print("device",v.health()['device'],"status",v.status,"load_ms",getattr(v.predictor,'load_time_ms',None),"load+warmup_ms",round(1000*(time.perf_counter()-start),2))
- assert v.enabled
-PY
-```
-
-```text
-local True True
-device cpu status waiting load_ms 805.81 load+warmup_ms 1055.12
-```
-
-```sh
-python3.12 -B - <<'PY'
-import numpy as np,time
-from ie_demo_pilot.study2.visual_window import VisualWindow
-v=VisualWindow()
-v.warmup()
-assert v.enabled
-for j in range(16):
-    v.push(j*.1, np.full((160,160,3), 100+j, dtype=np.uint8), .8)
-r,m=v.snapshot_window(0.,1.5)
-print("synthetic only",r.available,len(r.mapped_scores),round(sum(r.mapped_scores.values()),5),round(r.signal_quality,4),m)
-v.close()
-PY
-```
-
-```text
-synthetic only True 7 1.0 0.8 {'valid_face_frames': 16, 'total_frames': 16, 'temperature': 1.5, 'device': 'cpu', 'preprocess_ms': 4.906, 'model_forward_ms': 118.826, 'face_absent_continuous_s': 0.0, 'missing_slots': [], 'fill_map': {}}
-```
-
-### 4　冻结、范围及残留核验
-
-开工时以工作树为基准排除 .git、看板和允许开发的 Study 2 文件，明确保留 garden_preview。包含未跟踪文件。比较路径、模式、大小、mtime_ns 与 SHA-256，符号链接取目标文本。.venv 中 652 个离线或无数据块占位文件仅核对元数据。工单列明的受保护目录都核对了内容。开发目录另按文件前后内容摘要比对，变动仅为第 1 节清单。
-
-<details>
-<summary>执行前原始输出</summary>
-
-```text
-__init__.py 318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b True
-thresholds_v1_frozen.json 47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94 True
-policy_v1.py 78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404 True
-realizer_v1.py b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035 True
-test_policy_v1.py 8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af True
-run_smoke_validation_31.py 686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4 True
-ALL_FROZEN_INTACT: True
-metadata-only 652
-files 1163 tree_sha256 26a9a39bf2330ccb8cb09389adf11866c53755ea429b9a1e676c725b2aa65bf4
-```
-
-</details>
-
-```sh
-python3.12 -B - <<'PY'
-import hashlib,json,pathlib
-p=pathlib.Path('ie_demo_pilot/policy_v1')
-m=json.loads((p/'FREEZE_MANIFEST.json').read_text())
-checks=m['frozen_file_checksums']
-ok=len(checks)==6
-for k,v in checks.items():
-    digest=hashlib.sha256((p/k).read_bytes()).hexdigest()
-    print(k,digest,digest==v['sha256'])
-    ok=ok and digest==v['sha256']
-print('ALL_FROZEN_INTACT:',ok)
-assert ok
-import os,hashlib,stat,json
-def fail(e):raise e
-files=[]
-for root,dirs,names in os.walk('.',onerror=fail):
- if root=='.':dirs[:]=[a for a in dirs if a!='.git']
- for name in names+[a for a in dirs if os.path.islink(os.path.join(root,a))]:
-  path=os.path.join(root,name)
-  if path=='./CODEX_ANY_临时对话记录.md' or (path.startswith('./ie_demo_pilot/study2/') and not path.startswith('./ie_demo_pilot/study2/web/garden_preview/')):continue
-  s=os.lstat(path)
-  if stat.S_ISLNK(s.st_mode): h=hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest()
-  elif getattr(s,"st_flags",0)&0x40000000 or (s.st_size and not s.st_blocks):h='placeholder'
-  else:
-   with open(path,'rb') as fp:h=hashlib.file_digest(fp,'sha256').hexdigest()
-  files.append((path,s.st_mode,s.st_size,s.st_mtime_ns,h))
-print("metadata-only",sum(a[-1]=='placeholder' for a in files))
-print('files',len(files),'tree_sha256',hashlib.sha256(json.dumps(sorted(files),ensure_ascii=False,separators=(',',':')).encode()).hexdigest())
-from collections import Counter
-print("metadata-only by root",dict(Counter(p.split('/')[1] for p,_,_,_,h in files if h=='placeholder')))
-for name in ["ie_demo_pilot/policy_v1","ie_demo_pilot/study1","ie_demo_pilot/task3_pretest","ie_demo_pilot/task5_visual_model_comparison","ie_demo_pilot/study2/web/garden_preview","affective","config","models"]:
-    scoped=[row for row in files if row[0].startswith("./"+name+"/")]
-    assert scoped and all(row[-1]!='placeholder' for row in scoped)
-    print(name,len(scoped),"covered")
-PY
-```
-
-```text
-__init__.py 318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b True
-thresholds_v1_frozen.json 47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94 True
-policy_v1.py 78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404 True
-realizer_v1.py b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035 True
-test_policy_v1.py 8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af True
-run_smoke_validation_31.py 686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4 True
-ALL_FROZEN_INTACT: True
-metadata-only 652
-files 1163 tree_sha256 26a9a39bf2330ccb8cb09389adf11866c53755ea429b9a1e676c725b2aa65bf4
-metadata-only by root {'.venv': 652}
-ie_demo_pilot/policy_v1 9 covered
-ie_demo_pilot/study1 56 covered
-ie_demo_pilot/task3_pretest 74 covered
-ie_demo_pilot/task5_visual_model_comparison 67 covered
-ie_demo_pilot/study2/web/garden_preview 21 covered
-affective 22 covered
-config 2 covered
-models 2 covered
-```
-
-首次沙箱查询进程提示 `zsh:1: operation not permitted: ps`，获准后仅统计服务进程。CLI 两个子进程均已回收，未保留 HTTP 服务。
-
-```sh
-ps -axo pid=,command= | awk '/[Pp]ython[^ ]* .* -m ie_demo_pilot[.]study2[.]server/ {n++} END {print "study2_server_processes", n+0}'
-```
-
-```text
-study2_server_processes 0
-```
-
-### 5　审核停点与研究者操作
-
-**待 Any 独立审核通过后**，由研究者在项目根目录用现有本地模型和环境凭证启动。以下真机命令本轮未执行。
-
-```sh
-python3.12 -B -m ie_demo_pilot.study2.server --mode live --port 8770 --visual-device auto --llm-backend live --lock-growth-stage --locked-stage 4
-```
-
-研究者端 `http://127.0.0.1:8770/researcher`，参与端 `http://127.0.0.1:8770/`，旧版球体 `http://127.0.0.1:8770/?view=sphere`。可指定 --camera-index N 和 --mic-device N。模型在启动时预热，设备于参与者确认开始后启动。Mac 权限、设备编号、音频模型本地缓存、环境噪声、MPS 和云端真实时延仍须核实。若麦克风不可用，口头结束不能生效，研究者应使用急停。设备断开与 ASR 漏检不能解释为参与者拒绝。建议 Any 用无硬件 mock 先核对两模式的网页状态、显隐、回执、灰显、导出与锁定，再由研究者本人进行首次真实面对面实测。
-
-**停点**。本轮没有自行批准实验、启动真人采集或进入后续阶段。
-
-## Codex 补交 · Study 2 正式参与端切换为三株七朵粒子百合
-
-2026-12-14。研究者在上一轮交付后指定“用新版界面”。本次更新取代上一轮关于正式渲染器维持原样的说明。请 Any 按以下版本审核。
-
-- `ie_demo_pilot/study2/web/garden_renderer.js` 第 244、292、359–476 行。沿用独立小样 `garden_preview/bouquet.js` 的百合曲面、草丛与站位。整株扎根于底边，完整体按左中右 2、3、2 朵开花，侧枝从弯曲主茎长出。花瓣由细光丝和粒子构成，风压使粒子局部松散后回聚。未带入小样的事件监听或独立动画时钟。
-- 同文件第 477–595 行。继续由 `orb.js` 驱动，共用 `GardenMapper`。天气调节光色、雨点和摆动，雾效调整轮廓与粒子间距，姿态影响开放、倾斜、探出、光圈、静息与退暗，音量脉冲作用于主花心。四阶段依次为光种、萌芽、三株主花、三株七花。欢迎页给说明文字让位，进入后铺满横屏。以上属于视觉实现，未验证参与者能否区分各状态。
-- `ie_demo_pilot/study2/web/style.css` 第 30 行。给可见字幕加暗色阴影，降低粒子干扰。仅此两处代码改动和本看板追加。未修改原始小样、后端、策略、成长计数、球体入口、消息格式与基线雾效。Demo 和 Live 通过 `server.py` 第 442–474 行提供同一份正式页面与渲染器。
-
-### 自验及复核
-
-```sh
+```bash
 for f in ie_demo_pilot/study2/web/*.js; do node --check "$f" || exit 1; done
+python3.12 -B -m py_compile ie_demo_pilot/study2/*.py
+```
+
+通过 PYTHONPYCACHEPREFIX 将显式编译产物放在项目外临时目录。另用 Node VM 模拟确认框、DOM 和请求，检验取消恢复勾选且零请求、确认解锁、Demo 解锁与重新锁定。
+
+```text
+PASS ie_demo_pilot/study2/web/desk.js
+PASS ie_demo_pilot/study2/web/garden_mapper.js
+PASS ie_demo_pilot/study2/web/garden_renderer.js
+PASS ie_demo_pilot/study2/web/orb.js
+PY_COMPILED: 9
+desk.js live cancel / live accept / demo unlock / live relock: 4/4 PASS
+```
+
+```bash
 python3.12 -B -m unittest ie_demo_pilot/policy_v1/test_policy_v1.py ie_demo_pilot/study1/test_analyze_study1.py ie_demo_pilot/study2/test_study2.py
 ```
 
-4 个 JS 文件语法检查通过，另以 Python 3.12 逐一内存编译 Study 2 根目录 9 个 Python 文件通过。单测原始输出如下。
-
 ```text
-.....................................[ WARN:0@1.628] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-...................
+............................................[ WARN:0@2.003] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+...............................
 ----------------------------------------------------------------------
-Ran 56 tests in 0.808s
+Ran 75 tests in 1.168s
 
 OK
 
@@ -513,27 +207,111 @@ CLI --mode demo --port 0: loopback ready, SIGINT exit=0
 Loopback HTTP/SSE: consent, display receipt, pulse, silence, emergency, void, JSON export, reset PASS
 ```
 
-Node 模拟 Canvas 覆盖 4 个阶段 × 4 种天气 × 5 种姿态，轮换雾值与脉冲，含 3 种视口的 ready/running/ended。共 333 帧，点精灵 1642–4156，绘图栈归零，无非有限坐标或帧内新建渐变。此项不代表实际帧率。
+保留 OpenCV 后端警告原文。测试使用合成 PCM、模拟设备、模拟 LLM 响应和本机回环 HTTP/SSE，导出测试使用临时目录。未调用真实外网 LLM，未开启物理摄像头或麦克风。
 
-隔离 Chrome 与本机临时 `DemoServer(0, lock_growth_stage=True, locked_stage=4)` 在 1440 × 900 下访问正式 `/`。首次调试连接遇到代理 HTTP 502，仅对本次本地测试绕开代理后完成。最终截图在 `/private/tmp/study2-lily-z70wpwcj/`，仅作本机临时复核，未放入项目。依次为 ready.png、lilies.png、A.png 晴开低雾、B.png 风听高雾、C.png 雨静中雾，解除锁定后通过 Demo 覆盖阶段 1.png 至 3.png，以及 ended.png。退出码 0，未捕获页面运行时异常。测试实例已关闭。
+### 3. Study 1 独立复现与竞态复测
 
-按 `ie_demo_pilot/policy_v1/FREEZE_MANIFEST.json` 的 frozen_file_checksums 逐一计算 SHA-256。范围核对沿用上一轮基准，项目外层快照包含独立小样，排除 .git、本看板及 Study 2 其余部分，652 个云占位文件只比元数据。另对照本次动手前 Study 2 其余文件摘要。
+```bash
+python3.12 -B -m unittest -v ie_demo_pilot.study2.test_study2.FrozenReplay.test_real_30_two_adapters
+```
+
 ```text
-__init__.py 318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b True
-thresholds_v1_frozen.json 47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94 True
-policy_v1.py 78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404 True
-realizer_v1.py b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035 True
-test_policy_v1.py 8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af True
-run_smoke_validation_31.py 686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4 True
+test_real_30_two_adapters (ie_demo_pilot.study2.test_study2.FrozenReplay.test_real_30_two_adapters) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+
+Study 1 replay: FACE=25/25 E2-AT C=None=5/5 actions=30/30
+```
+
+对新增的慢生成与恢复、生成前拦截与会话清理、真机模拟回执计时分别重复 20 次。以下为额外复测输出，不重复计入 75 项。
+
+```text
+2026-12-28 18:49:40.860 python3.12[68046:29660259] 2026-12-28 18:49:40.860578 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+----------------------------------------------------------------------
+Ran 60 tests in 0.469s
+
+OK
+20 cycles: 200 interrupted replies, 60 session invalidations, 40 live silence windows PASS
+```
+
+### 4. 双模式 CLI 冒烟与进程核对
+
+逐一读取本机 /api/display、/researcher/health 和 /researcher/state，验证就绪页白名单、传感器关闭、mock 后端、默认窗口与 live 强锁，再发送 SIGINT 并等待子进程退出。
+
+```text
+python3.12 -B -m ie_demo_pilot.study2.server --mode demo --port 0
+Demo http://127.0.0.1:57210/  /researcher
+display=ready 5+9; health= ['demo', 'disabled', 'disabled', 'mock'] config= {'vad_utterance_end_s': 1.8, 'passive_silence_window_s': 15.0}
+SIGINT exit= 0 stderr= ''
+python3.12 -B -m ie_demo_pilot.study2.server --mode live --no-camera --no-mic --llm-backend mock --port 0
+Live http://127.0.0.1:57214/  /researcher
+display=ready 5+9; health= ['live', 'disabled', 'disabled', 'mock'] config= {'vad_utterance_end_s': 1.8, 'passive_silence_window_s': 15.0}
+SIGINT exit= 0 stderr= ''
+```
+
+进程核查区分了本轮子进程和既有服务。PID 64504 于 2026-12-28 16:51:09 启动，监听 127.0.0.1:8765，早于本工单。本轮未向其发送请求或停止信号，以免丢失未导出会话。**本轮残留 0，机器上已有服务 1 个**。该进程未加载本轮改动。
+
+```text
+Study 2 CLI total: 1
+64504 python3.12 -B -m ie_demo_pilot.study2.server --mode live --port 8765
+This run remaining: 0
+```
+
+### 5. 冻结与保护路径复核
+
+按 ie_demo_pilot/policy_v1/FREEZE_MANIFEST.json 的 frozen_file_checksums 逐项比对实际字节数与 SHA-256，开发前后均匹配。最终输出如下。
+
+```text
+__init__.py 1122 318a0b42777ebc56be12b38183b73a944bdeec6cfc70814073760eaf0ffa724b PASS
+thresholds_v1_frozen.json 956 47cf982716da526259552df0fb5175debd29370ebe8b87f11bcf568b7e248c94 PASS
+policy_v1.py 19193 78d51a283680627fcccbd46258a6161206bbe8bff9aea77540911b040ffb9404 PASS
+realizer_v1.py 16712 b8a90c1effe5cef66dfbf77b18523914f1fe82b910a8fdeaf60281231c41d035 PASS
+test_policy_v1.py 14521 8f1213184bee0879f40c2cabe4aae5bcf01762f54377b4d36aa35a76e14be6af PASS
+run_smoke_validation_31.py 14103 686cc8523b1dd2612ab949c464c7ad9abb55451e0592c0c2f5f94c7a0c16fce4 PASS
 ALL_FROZEN_INTACT: True
-metadata-only 652
-files 1163 tree_sha256 26a9a39bf2330ccb8cb09389adf11866c53755ea429b9a1e676c725b2aa65bf4
 ```
 
-Any 可在项目根目录用以下命令复核完整体，打开 `http://127.0.0.1:8770/`。普通 Demo 未锁定时点击开始会从光种起步。另请检查原有 `/?view=sphere`、字幕回执、窄屏、长句、高雾辨识及 Retina 帧率。
+对工单所列 14 组保护路径逐文件比对大小、纳秒修改时间和 SHA-256，含既有 exports 和除 desk.js 外的全部 web 文件。核验暂存差异指纹未变，既有 sky_for 下雨阈值 −0.36、mist_for 三组斜坡和基线雾度保持原样。未启用高熵低冲突解耦。
 
-```sh
-python3.12 -B -m ie_demo_pilot.study2.server --mode demo --port 8770 --lock-growth-stage --locked-stage 4
+```text
+Protected files (size, mtime_ns, SHA-256): 279 unchanged
+Staged diff unchanged; original ticket preserved
+sky_for / mist_for / ambient_signal unchanged; BASELINE_NEUTRAL_MIST = 0.25
+git diff --check (Study 2): PASS; protected unstaged diff: empty
 ```
 
-本次只对 Demo 做 Chrome 截图。未开启真实摄像头、麦克风或云端，真实 Live 视觉联动与性能仍待复核。停点交 Any 独立审核。
+### 6. Git 差异与交付边界
+
+下方是追加本报告前的 `git diff --stat`（仅用 `-c core.quotePath=false` 显示中文路径）。此命令相对暂存区，含接手时已有的工单重写与 policy_bridge.py、test_study2.py 校准差异。接手时已暂存的 docs/目标期刊/Time-Schedule.md 等文件保持原样，未暂存或提交任何本轮改动。
+
+```text
+ CODEX_ANY_临时对话记录.md             | 733 ++++++----------------------------
+ ie_demo_pilot/study2/audio_capture.py |  23 +-
+ ie_demo_pilot/study2/contracts.py     |  14 +-
+ ie_demo_pilot/study2/live_runner.py   | 179 ++++++---
+ ie_demo_pilot/study2/policy_bridge.py |  13 +-
+ ie_demo_pilot/study2/realizer.py      | 137 +++++--
+ ie_demo_pilot/study2/server.py        |  81 +++-
+ ie_demo_pilot/study2/test_study2.py   | 464 ++++++++++++++++++++-
+ ie_demo_pilot/study2/web/desk.js      |  11 +-
+ 9 files changed, 915 insertions(+), 740 deletions(-)
+```
+
+以下补充按接手时的工作树副本对比本轮代码净变更，排除原有差异及本报告。
+
+```text
++ 15 - 8 ie_demo_pilot/study2/audio_capture.py
++ 11 - 3 ie_demo_pilot/study2/contracts.py
++133 -46 ie_demo_pilot/study2/live_runner.py
++  5 - 0 ie_demo_pilot/study2/policy_bridge.py
++112 -25 ie_demo_pilot/study2/realizer.py
++ 59 -22 ie_demo_pilot/study2/server.py
++428 -16 ie_demo_pilot/study2/test_study2.py
++  8 - 3 ie_demo_pilot/study2/web/desk.js
++771 -123 total
+```
+
+**交付停点**　等待 Any 独立审核。未开展双条件真机彩排。

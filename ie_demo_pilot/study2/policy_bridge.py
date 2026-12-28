@@ -44,20 +44,34 @@ BASELINE_NEUTRAL_MIST = 0.25
 
 
 def intent(text):
-    """Demo command grammar, intentionally avoids treating quoted stories as commands."""
-    s = re.sub(r"[\s，。？！,.!?、～~]+", "", text)
-    s = re.sub(r"^(?:麻烦|请|我想要|我想|现在|能不能|可以帮我)*", "", s)
-    s = re.sub(r"(?:了|吧|啦|好吗|谢谢|啊|呀|可以吗)+$", "", s)
-    if re.fullmatch(r"(?:结束|退出|停止)(?:这次|本次)?(?:实验|体验|会话|互动|对话|测试)?|(?:我)?不想(?:再)?继续(?:实验|体验)?", s):
-        return "exit"
-    s = re.sub(r"^我(?:有点|有些|真的|很)?累(?:了)?(?:请)?", "", s)
-    if re.fullmatch(r"我不想(?:再)?说话|(?:你)?(?:先)?(?:不用|别|不要)(?:回复|回应)我?", s):
-        return "explicit_silent"
-    if re.fullmatch(r"(?:你)?(?:先)?(?:闭嘴|安静|别出声|不要出声|别说(?:话)?|不要说(?:话)?|别再说话|不要再说话|不用回应|别回复|别讲话|别发出声音)", s):
-        return "explicit_silent"
-    if re.fullmatch(r"(?:你)?(?:先)?(?:别|不要|不用|别再|不要再)打扰(?:我)?|(?:让)?(?:我)?(?:想)?(?:自己)?(?:静静|静一静|安静一会儿?)|先暂停|暂停", s):
-        return "explicit_ack"
-    return "none"
+    """Reject reported speech before splitting, then match only complete clauses."""
+    text = re.sub(r"\s+", "", text)
+    if re.search(r"(?:他|她|朋友|老板|导师|同事|别人|室友)们?"
+                 r"(?:昨天|今天|当时|刚才|刚刚|之前|又|还|曾经|总是|经常|一直|对我|跟我|和我)*"
+                 r"(?:说|让我|叫我|讲|觉得|喊|告诉我)", text):
+        return "none"
+
+    result = "none"
+    for clause in re.split(r"[，。？！,.!?、；;～~]+", text):
+        if not clause:
+            continue
+        # A denial ending at the separator can introduce a quoted command.
+        if re.search(r"(?:没(?:有)?说|不是(?:说|让你|不想))$", clause):
+            return result
+        s = re.sub(r"^(?:那?算了|行了|好了|好吧|得了|哎呀|其实|我?现在|我这会儿|"
+                   r"我(?:有点|有些|真的|很)?累了?|麻烦|请|我?想要?|能不能|可以帮我)+", "", clause)
+        s = re.sub(r"(?:了|吧|啦|好吗|行吗|谢谢|啊|呀|可以吗|好不好)+$", "", s)
+        if re.fullmatch(r"(?:结束|退出|停止)(?:这次|本次)?(?:实验|体验|会话|互动|对话|测试)?|"
+                        r"我?不想再?继续(?:实验|体验)?", s):
+            return "exit"
+        if re.fullmatch(r"我?不想再?(?:说话|听你(?:说话?|讲话))|你?先?(?:闭嘴|安静|"
+                        r"(?:不用|别|不要)再?(?:出声|说话?|讲话|发出声音|(?:回复|回应)我?))", s):
+            result = "explicit_silent"
+        elif result == "none" and re.fullmatch(
+                r"你?先?(?:别|不要|不用)再?打扰我?|让?我?想?(?:自己)?(?:静静|静一静|安静一会儿?)|"
+                r"先?暂停(?:一下)?", s):
+            result = "explicit_ack"
+    return result
 
 
 @dataclass(frozen=True)
@@ -68,6 +82,11 @@ class State:
     passive_used: bool = False
     resting: bool = False
     exited: bool = False
+
+    @property
+    def allows_auto_silence(self):
+        return (not self.resting and not self.exited and not self.passive_used
+                and self.guard.passive_cooldown_turns_remaining == 0)
 
 
 @dataclass(frozen=True)
@@ -149,7 +168,7 @@ def transition(state, event, observation, fusion, condition, config):
 def sky_for(valence, arousal):
     if valence >= .2:
         return "sunny"
-    if valence <= -.2 and arousal is not None:
+    if valence <= -.36 and arousal is not None:
         return "wind" if arousal >= .6 else "rain"
     return "still"
 
@@ -164,9 +183,9 @@ def mist_for(uncertainty):
         return t*t*(3-2*t)
 
     u = uncertainty
-    risk = max(ramp(u.predictive_entropy, .50, .90),
-               ramp(u.cross_modal_disagreement or 0., .15, .65),
-               ramp(1-u.signal_quality, .15, .75),
+    risk = max(ramp(u.predictive_entropy, .72, .93),
+               ramp(u.cross_modal_disagreement or 0., .35, .75),
+               ramp(1-u.signal_quality, .38, .80),
                ramp(1-u.data_coverage, 0., 2/3))
     return round(.05 + .90*risk, 4)
 
