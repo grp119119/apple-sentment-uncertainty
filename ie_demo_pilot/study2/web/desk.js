@@ -124,12 +124,28 @@ function renderHealth(h){
   write("faces","近 1 秒检出 "+h.faces_last_s+" 帧 · 最近窗口 "+h.valid_face_frames+"/16");
   write("microphone",h.mic+" · "+Math.round(100*h.volume)+"%");
   byId("level").value=h.volume;
-  write("backend",h.llm_backend==="live"?"qwen3.7-plus":"本地 mock");
+  write("backend",h.llm_backend==="live"?(h.llm_model||"qwen3.7-plus"):"本地 mock");
   write("drops","队列丢弃 "+h.dropped+" · 音频异常 "+h.overruns);
+  if(typeof h.show_camera_preview==="boolean") byId("showCamHud").checked=h.show_camera_preview;
+}
+if(byId("showCamHud")){
+  byId("showCamHud").onchange=e=>act("camera",{show_camera_preview:e.target.checked});
+}
+if(byId("deskCamSwitch")){
+  byId("deskCamSwitch").onclick=()=>act("camera",{switch:true});
 }
 async function updatePerf(){
   try{
-    if(current?.mode==="live") renderHealth(await (await fetch("/researcher/health")).json());
+    if(current?.mode==="live"){
+      renderHealth(await (await fetch("/researcher/health")).json());
+      const cam=await (await fetch("/researcher/camera_preview")).json();
+      const img=byId("deskCamFrame"),empty=byId("deskCamEmpty");
+      if(cam.visible){
+        write("deskCamSummary",cam.summary);
+        if(cam.frame){img.src=cam.frame;img.hidden=false;empty.hidden=true;}
+        else{img.hidden=true;empty.hidden=false;empty.textContent=cam.status==="waiting"?"等待开始体验开启镜头…":"无实时画面";}
+      }
+    }
     const sample=await (await fetch("/researcher/metrics")).json();
     write("perf",sample.fps?"参与端 "+sample.fps.toFixed(1)+" FPS / "+sample.frame_ms.toFixed(1)+" ms":"参与端 — FPS / — ms");
   }catch{write("perf","参与端 — FPS / — ms");}

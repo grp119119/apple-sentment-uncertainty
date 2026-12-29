@@ -21,7 +21,17 @@
 <section class="live-health" id="healthPanel" hidden>
   <div class="row"><h2>设备与响应</h2><span id="workState" role="status"></span></div>
   <div class="metrics">
-    <div>摄像头 · MAE-DFER<strong id="camera"></strong><span id="faces"></span></div>
+    <div>摄像头 · MAE-DFER<strong id="camera"></strong><span id="faces"></span>
+      <div class="desk-cam-box">
+        <img id="deskCamFrame" alt="后台摄像头画面" hidden>
+        <span id="deskCamEmpty">等待开始体验开启镜头…</span>
+      </div>
+      <small id="deskCamSummary" class="desk-cam-note"></small>
+      <div class="row desk-cam-actions">
+        <label><input type="checkbox" id="showCamHud" checked> 参与端显示小窗（盲测请关）</label>
+        <button type="button" id="deskCamSwitch">⇄ 切镜头</button>
+      </div>
+    </div>
     <div>麦克风<strong id="microphone"></strong><meter id="level" min="0" max="1" value="0" aria-label="输入音量"></meter></div>
     <div>语言后端<strong id="backend"></strong><span id="drops"></span></div>
   </div>
@@ -61,7 +71,7 @@
     <button data-scene="no_face">视觉缺失<small>E2-V · 面试后</small></button>
     <button data-scene="visual">仅有画面<small>E2-AT · 模拟主动</small></button>
     <button data-scene="unclear">连续确认<small>连续点两次看封顶</small></button>
-    <button data-scene="silence">无回应退场<small id="window">快进 15 秒静默</small></button>
+    <button data-scene="silence">无回应退场<small id="window">快进 10 秒静默</small></button>
     <button data-scene="hush">拒绝出声<small>别说话</small></button>
     <button data-scene="rest">口头退让<small>我想静静</small></button>
     <button data-scene="resume">再次唤醒<small>我想接着说</small></button>

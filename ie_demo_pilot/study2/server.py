@@ -15,10 +15,11 @@ from urllib.parse import urlsplit
 from affective.models import AffectLabel
 from affective.multimodal import Modality, ModalityEvidence, MultimodalObservation
 from affective.fusion import fuse_observation
-from .contracts import (Session, Study2Condition, Study2Config, Turn, GARDEN_DEFAULTS,
+from .contracts import (Session, Study2Condition, Study2Config, Study2Mechanisms, Turn, GARDEN_DEFAULTS,
                         project_participant_payload, summarize_fps, validate_garden, utc)
-from .policy_bridge import BASELINE_NEUTRAL_MIST, Event, State, ambient_signal, transition
+from .policy_bridge import BASELINE_NEUTRAL_MIST, Event, State, ambient_signal, displayed_active, transition
 from .realizer import Realizer, build_cues, delivered_history
+from .semantics import contains_question
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
@@ -65,26 +66,37 @@ def encode(obj):
 class Demo:
     def __init__(self, config=None, directory=None, clock=time.monotonic, *,
                  mode="demo", lock_growth_stage=None, locked_stage=4, llm_backend="auto",
+                 llm_model=None, lock_llm_model=False,
                  camera_index=None, mic_device=None, visual_device="auto", no_camera=False,
-                 no_mic=False):
+                 no_mic=False, policy_profile="v1.0", mechanisms=None, high_h_decoupling=None,
+                 inconsistency_cue=None, proactive_care=None, show_camera_preview=None):
         self.mode = mode
         self.live = None
         if mode not in ("demo", "live") or (mode == "demo" and llm_backend == "live"):
             raise ValueError("演示模式不使用云端服务")
         validate_garden({"stage": locked_stage})
         self.config = config or Study2Config()
+        if policy_profile not in ("v1.0", "v1.1"):
+            raise ValueError("未知策略版本")
+        profile = Study2Mechanisms.v1_1() if policy_profile == "v1.1" else Study2Mechanisms.v1_0()
+        overrides = dict(high_h_decoupling=high_h_decoupling, inconsistency_cue=inconsistency_cue,
+                         proactive_care=proactive_care)
+        self.mechanisms = replace(mechanisms or profile, **{k: v for k, v in overrides.items() if v is not None})
         self.directory = Path(directory or HERE / "exports")
         self.clock = clock
         self.changed = threading.Condition()
         self.revision = 0
         self.closed = False
         backend = ("live" if mode == "live" else "mock") if llm_backend == "auto" else llm_backend
-        self.realizer = Realizer(backend)
+        self.realizer = Realizer(backend, model=llm_model, lock_model=lock_llm_model)
         self.archives = {}
         self.live_lock_default = lock_growth_stage is not False
         self.initial_stage = locked_stage
         self.lock_growth_stage = mode == "live" if lock_growth_stage is None else lock_growth_stage
         self.locked_stage = locked_stage
+        self.show_camera_preview = (
+            (mode == "live" and not no_camera) if show_camera_preview is None else bool(show_camera_preview)
+        )
         self.metrics = None
         self.reset(Study2Condition.OURS)
         if mode == "live":
@@ -101,7 +113,8 @@ class Demo:
         # Keep the rolling sample window out of Session exports and archives.
         self._fps_samples = deque(maxlen=3600)
         self.session = Session(condition=Study2Condition(condition), config=self.config,
-                               mode=self.mode, llm_backend=self.realizer.backend,
+                               mode=self.mode, llm_backend=self.realizer.backend, mechanisms=self.mechanisms,
+                               llm_model=self.realizer.model, lock_llm_model=self.realizer.lock_model,
                                lock_growth_stage=self.lock_growth_stage, locked_stage=self.locked_stage)
         self.sent_at = None
         self.state = State()
@@ -243,18 +256,31 @@ class Demo:
 
     def health(self):
         status = self.live.health() if self.live else dict(camera="disabled", mic="disabled")
-        return dict(status, mode=self.mode, llm_backend=self.realizer.backend)
+        return dict(status, mode=self.mode, llm_backend=self.realizer.backend,
+                    llm_model=self.realizer.model, lock_llm_model=self.realizer.lock_model,
+                    show_camera_preview=self.show_camera_preview)
+
+    def camera_preview(self, *, public=True):
+        if not self.live or (public and not self.show_camera_preview):
+            return {"visible": False}
+        return {"visible": True, "show_on_participant": self.show_camera_preview} | self.live.visual.preview()
 
     def can_observe(self):
         s = self.session
-        if (s.session_status != "running" or self.preview or self.receipt or not s.turns
-                or not self.state.allows_auto_silence):
+        if s.session_status != "running" or self.preview or self.receipt or not s.turns:
             return False
-        # Only a displayed active turn can open a new silence window.
+        # One final silent observation after a displayed care turn can only withdraw.
         last = s.turns[-1]
-        return (last.session_id == s.session_id and last.boundary["user_initiated"] is True
-                and last.delivery.get("caption") == "displayed" and not last.error
-                and last.defer_mode == "none")
+        if (self.state.last_passive and self.state.last_delivered == "TENTATIVE"
+                and last.guardrail_flags.get("proactive_care")):
+            return (not self.state.resting and not self.state.exited and last.error is None
+                    and last.delivery.get("caption") == "displayed" and last.session_id == s.session_id)
+        return self.state.allows_auto_silence and displayed_active(s)
+
+    def decide(self, event, observation, fusion, *, automatic):
+        s = self.session
+        return transition(self.state, event, observation, fusion, s.condition, s.config,
+                          mechanisms=s.mechanisms, session=s, automatic=automatic)
 
     def arm(self):
         self.deadline = None
@@ -281,6 +307,7 @@ class Demo:
         if self.receipt:
             turn = self.session.turns[-1]
             turn.delivery["caption"] = "superseded"
+            turn.guardrail_state["after"] = asdict(self.state.guard)
             if turn.boundary["user_initiated"] and turn.defer_mode == "none" and not turn.error:
                 self.session.growth_count -= 1
             self.pending_state = None
@@ -303,7 +330,8 @@ class Demo:
             turn.guardrail_state["after"]["consecutive_confirm_count"] = 1
         self.receipt = None
         self.pulse = 0.
-        self.state = replace(self.state, last_delivered=turn.guarded_mode)
+        asked = bool(turn.error is None and contains_question(turn.verbal_reply))
+        self.state = replace(self.state, last_delivered=turn.guarded_mode, last_question=asked)
         s.record("displayed", turn_id=turn.turn_id)
         self.arm()
         self.publish()
@@ -330,7 +358,7 @@ class Demo:
         ev = Event(kind, phrase, elapsed if kind != "initiated" else 0.)
         obs = demo_observation(scene)
         fusion = fuse_observation(obs)
-        result = transition(self.state, ev, obs, fusion, s.condition, self.config)
+        result = self.decide(ev, obs, fusion, automatic=automatic)
         if result is None:
             self.reject(kind, "state_gate")
             if automatic:
@@ -339,11 +367,13 @@ class Demo:
             raise ValueError("已在静默中，请模拟再次开口")
         decision, inp = result
         self.preview, self.preset = {}, None
-        cues = build_cues(decision, fusion.affect, obs.evidence, passive=passive, unclear=scene == "unclear")
+        cues = build_cues(decision, fusion.affect, obs.evidence, text=phrase, passive=passive, unclear=scene == "unclear")
         history = delivered_history(s.turns, s.session_id)
         prepared = self.clock()
-        reply = self.realizer.generate(decision.guarded_mode, decision.defer_mode, phrase,
-                                       cues, history, len(s.turns))
+        reply = self.realizer.generate(
+            decision.guarded_mode, decision.defer_mode, phrase, cues, history, len(s.turns),
+            no_question=bool(decision.flags.get("question_suppressed")),
+        )
         generation_ms = round((self.clock()-prepared)*1000, 3)
         timing = {"prepare": round((prepared-start)*1000, 3), "generation_ms": generation_ms,
                   "generation": generation_ms, "display": None}
@@ -381,6 +411,7 @@ class Demo:
             "modalities": modalities, "visual_meta": visual_meta,
             "reasons": list(decision.reasons),
             "token_usage": reply.token_usage,
+            "llm_model": reply.llm_model,
         }
         if generation_id is not None:
             measurement.update(generation_id=generation_id, merged_segments=merged_segments)
@@ -390,7 +421,7 @@ class Demo:
                       "growth_count": self.growth_count, "locked_stage": self.locked_stage,
                       "rejected_events": len(s.rejected_events),
                       "lock_growth_stage": self.lock_growth_stage, "stage": self.stage}
-        t = Turn(condition=s.condition, config=s.config, session_id=s.session_id,
+        t = Turn(condition=s.condition, config=s.config, mechanisms=s.mechanisms, session_id=s.session_id,
                  session_status=s.session_status, voided=s.voided, turn_id=len(s.turns)+1,
                  boundary={"user_initiated": not passive, "receptive": inp.receptive if inp else False,
                            "elapsed_s": ev.seconds, "face_absent_continuous": ev.face_absent_continuous,
@@ -427,14 +458,30 @@ class Demo:
                 self.garden_preview(data)
             elif action == "growth_lock":
                 self.growth_lock(data)
+            elif action == "camera":
+                if not self.live:
+                    raise ValueError("仅真机模式支持摄像头控制")
+                if "show_camera_preview" in data:
+                    if type(data["show_camera_preview"]) is not bool:
+                        raise ValueError("无效显示开关")
+                    self.show_camera_preview = data["show_camera_preview"]
+                if data.get("switch") is True:
+                    self.live.visual.cycle_camera()
+            elif action == "camera_switch":
+                if not self.live or not self.show_camera_preview:
+                    raise ValueError("摄像头小窗未启用")
+                self.live.visual.cycle_camera()
             elif action == "start":
                 if s.session_status != "ready" or data.get("revision") != self.revision:
                     raise ValueError("会话已更换，请重新进入")
                 s.session_status = "running"
+                s.llm_model, s.lock_llm_model = self.realizer.model, self.realizer.lock_model
                 s.record("started", config_check=dict(
+                    llm_model=s.llm_model, lock_llm_model=s.lock_llm_model,
                     condition=s.condition.value, mode=s.mode, llm_backend=s.llm_backend,
                     lock_growth_stage=s.lock_growth_stage, locked_stage=s.locked_stage, stage=self.stage,
                     **asdict(s.config), policy_core_version=s.policy_core_version,
+                    study2_config_version=s.study2_config_version, mechanisms=asdict(s.mechanisms),
                     realizer_version=s.realizer_version))
                 self.arm()
             elif action == "new":
@@ -523,7 +570,7 @@ class Handler(BaseHTTPRequestHandler):
                 note = ("点击开始后，系统将在本机启用" + sensors + "感知。" if sensors
                         else "当前摄像头与麦克风均已关闭。")
                 note += "原始音视频不上传，单句转写所需临时录音会在处理后删除。"
-                note += ('仅将转写文本与脱敏上下文摘要发送至云端 <span class="model-name">qwen3.7-plus</span> 生成回复。'
+                note += ('仅将转写文本、粗略线索与脱敏上下文摘要发送至云端生成回复。'
                          if app.realizer.backend == "live" else "当前只使用本地测试回复，不调用云服务。")
                 stop = ("可随时说「结束」或示意研究者中止。" if app.live.audio.enabled
                         else "请随时示意研究者中止。")
@@ -536,6 +583,8 @@ class Handler(BaseHTTPRequestHandler):
             self.stream(app, path == "/events")
         elif path == "/researcher/health":
             self.send_bytes(encode(app.health()))
+        elif path in ("/api/camera_preview", "/researcher/camera_preview"):
+            self.send_bytes(encode(app.camera_preview(public=path == "/api/camera_preview")))
         elif path == "/researcher/metrics":
             self.send_bytes(encode(app.read_metrics()))
         elif path in ("/api/display", "/researcher/state"):
@@ -583,9 +632,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/researcher/export":
                 name, body = self.server.app.export(data.get("session_id"))
                 return self.send_bytes(body, name=name)
-            paths = {"/api/start":"start", "/api/seen":"seen",
+            paths = {"/api/start":"start", "/api/seen":"seen", "/api/camera_switch":"camera_switch",
                      **{"/researcher/"+k:k for k in ("new","stop","void","scene","pulse",
-                                                       "garden_preview","growth_lock")}}
+                                                       "garden_preview","growth_lock","camera")}}
             if self.path not in paths:
                 return self.send_error(404)
             self.server.app.control(paths[self.path], data)
@@ -624,16 +673,25 @@ def main():
     parser.add_argument("--no-camera", action="store_true")
     parser.add_argument("--no-mic", action="store_true")
     parser.add_argument("--llm-backend", choices=("auto", "live", "mock"), default="auto")
+    parser.add_argument("--llm-model")
+    parser.add_argument("--lock-llm-model", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--lock-growth-stage", action=argparse.BooleanOptionalAction)
     parser.add_argument("--locked-stage", type=int, choices=range(1, 5), default=4)
     parser.add_argument("--port", type=int, default=8770)
-    parser.add_argument("--passive-silence-window-s", type=float, default=15.)
+    parser.add_argument("--passive-silence-window-s", type=float, default=10.)
     parser.add_argument("--vad-utterance-end-s", type=float, default=1.8)
+    parser.add_argument("--policy-profile", choices=("v1.0", "v1.1"), default="v1.0")
+    for name in ("high-h-decoupling", "inconsistency-cue", "proactive-care", "show-camera-preview"):
+        parser.add_argument("--" + name, action=argparse.BooleanOptionalAction)
     args = parser.parse_args()
     config = Study2Config(args.vad_utterance_end_s, args.passive_silence_window_s)
     if args.mode == "demo" and args.llm_backend == "live":
         parser.error("演示模式禁止使用云端服务")
     with DemoServer(args.port, config=config, mode=args.mode, llm_backend=args.llm_backend,
+                    llm_model=args.llm_model, lock_llm_model=args.lock_llm_model,
+                    policy_profile=args.policy_profile, high_h_decoupling=args.high_h_decoupling,
+                    inconsistency_cue=args.inconsistency_cue, proactive_care=args.proactive_care,
+                    show_camera_preview=args.show_camera_preview,
                     camera_index=args.camera_index, mic_device=args.mic_device,
                     visual_device=args.visual_device, no_camera=args.no_camera, no_mic=args.no_mic,
                     lock_growth_stage=args.lock_growth_stage, locked_stage=args.locked_stage) as server:

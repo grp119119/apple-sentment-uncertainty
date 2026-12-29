@@ -2,17 +2,17 @@
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 import queue
+import re
 import time
-
-import numpy as np
+import unicodedata
 
 from affective.models import AffectLabel
 from affective.perception.adapter import safe_fuse_records
 from affective.perception.contracts import PerceptionModality, PerceptionRecord, PerceptionSource
 
-from .audio_capture import RATE, AudioCapture, SilenceEvent, SilenceWindow, UtteranceEvent, analyze_utterance
+from .audio_capture import AudioCapture, SilenceEvent, SilenceWindow, UtteranceEvent, analyze_utterance
 from .visual_window import VisualWindow, missing_visual
-from .policy_bridge import Event, transition
+from .policy_bridge import Event
 from .realizer import build_cues, delivered_history
 
 
@@ -23,9 +23,9 @@ def unavailable_audio(reason):
                                           (PerceptionModality.TEXT, PerceptionSource.ASR)))
 
 
-def timed(fn, *args):
+def timed(fn, *args, **kwargs):
     start = time.perf_counter()
-    result = fn(*args)
+    result = fn(*args, **kwargs)
     return result, round(1000*(time.perf_counter()-start), 3)
 
 
@@ -36,24 +36,17 @@ class Snapshot:
     records: tuple
     meta: dict
     timing: dict
+    rejection: str | None = None
 
 
-def join_audio(first, last):
-    pcm = np.concatenate((first.pcm_16k, last.pcm_16k))[-25 * RATE:]
-    return UtteranceEvent(pcm, first.start_ts, last.end_ts, max(first.peak_volume, last.peak_volume))
+def cough_noise(text):
+    compact = "".join(c for c in text if not c.isspace() and not unicodedata.category(c).startswith("P"))
+    return re.fullmatch(r"[咳呸吭]+", compact) is not None
 
 
-def append_transcript(phrases, transcript):
-    """Keep known words when the rolling ASR window drops a prefix."""
-    # Only discard a repeated segment, not a coincidental overlap of a few characters.
-    for index in range(len(phrases)):
-        previous = "".join(phrases[index:]).rstrip("，。！？,.!? ")
-        if previous and transcript.startswith(previous):
-            transcript = transcript[len(previous):]
-            if phrases[-1][-1] in "，。！？,.!? ":
-                transcript = transcript.lstrip("，。！？,.!? ")
-            break
-    return phrases + (transcript,) if transcript.strip("，。！？,.!? ") else phrases
+def transcript_for(phrases):
+    return "".join(p + ("，" if i < len(phrases)-1 and not unicodedata.category(p[-1]).startswith("P")
+                        else "") for i, p in enumerate(phrases))
 
 
 class LiveRunner:
@@ -126,6 +119,11 @@ class LiveRunner:
         def onset():
             if self._current(session) and events is self.events:
                 self._advance()
+                if self.app.receipt and not session.turns[-1].boundary["user_initiated"]:
+                    # Invalidate an unacknowledged passive caption before a late
+                    # seen() can start cooldown or append it to delivered history.
+                    self.app.cancel_pending()
+                    self.app.publish()
 
         def enqueue(event):
             if self._current(session) and events is self.events:
@@ -199,34 +197,42 @@ class LiveRunner:
         if event is None:
             return previous
         passive = isinstance(event, SilenceEvent)
-        segment = event
+        if passive:
+            start, end = now - self.app.config.passive_silence_window_s, now
+        else:
+            start, end = event.start_ts, event.end_ts
         if previous:
-            event = join_audio(previous.event, segment)
-        start, end = (now-4., now) if passive else (event.start_ts, event.end_ts)
+            start = max(end - 25., previous.event.start_ts)
         wall = time.perf_counter()
-        video = self.inference.submit(timed, self._look, start, end)
+        # In steady state vision and ASR run concurrently. On the first utterance
+        # wait until after ASR so we can use the first real camera frames.
+        ready_since = self.visual.ready_since
+        cold = not passive and self.visual.enabled and (ready_since is None or ready_since > start)
+        video = None if cold else self.inference.submit(timed, self._look, start, end)
         if passive:
             (audio, text), audio_ms = unavailable_audio("PASSIVE_SILENCE"), None
         else:
-            audio_job = self.inference.submit(timed, self._listen, event)
-            (audio, text), audio_ms = audio_job.result()
-        (visual, meta), visual_ms = video.result()
+            (audio, text), audio_ms = timed(self._listen, event)
+        if cold:
+            if self.visual.status == "opening":
+                self.visual.ready.wait(.6)
+            (visual, meta), visual_ms = timed(self._look, start, end)
+        else:
+            (visual, meta), visual_ms = video.result()
         phrase = (text.transcript or "").strip() if text.available else ""
-        phrases = () if not phrase else (phrase,)
+        if cough_noise(phrase):
+            return replace(previous, rejection="COUGH_NOISE") if previous else Snapshot(
+                event, (), (visual, audio, text), meta, {}, rejection="COUGH_NOISE")
+        phrases = (phrase,) if phrase else ()
         if previous:
-            phrases = append_transcript(previous.phrases, phrase)
-            if phrases == previous.phrases:
-                # No new words in the joint decode. Try just U2 before falling back to U1.
-                (part_audio, part_text), extra = timed(self._listen, segment)
-                audio_ms += extra
-                new = (part_text.transcript or "").strip() if part_text.available else ""
-                if not new:
-                    return previous
-                phrases += (new,)
-                text = part_text
-                if not audio.available:
-                    audio = part_audio
-            text = replace(text, transcript="".join(phrases))
+            if not phrase:
+                return previous
+            phrases = previous.phrases + phrases
+            text = replace(text, transcript=transcript_for(phrases))
+            # Keep the latest valid acoustic segment, never resubmit concatenated PCM.
+            if not audio.available or audio.signal_quality <= 0:
+                audio = previous.records[1]
+            event = replace(event, start_ts=start, peak_volume=max(previous.event.peak_volume, event.peak_volume))
         timing = dict(audio_ms=audio_ms, visual_ms=visual_ms,
                       perception_wall_ms=round((time.perf_counter()-wall)*1000, 3))
         return Snapshot(event, phrases, (visual, audio, text), meta, timing)
@@ -254,7 +260,16 @@ class LiveRunner:
         ready = time.perf_counter()
         event, records, meta = snapshot.event, snapshot.records, snapshot.meta
         passive = isinstance(event, SilenceEvent)
-        phrase = "".join(snapshot.phrases)
+        if snapshot.rejection:
+            with app.changed:
+                if not self._current(session):
+                    return
+                app.reject("speech", snapshot.rejection)
+                app.publish()
+                if not snapshot.phrases:
+                    return
+            snapshot = replace(snapshot, rejection=None)
+        phrase = transcript_for(snapshot.phrases)
         fusion = safe_fuse_records(records)
         end = now if passive else event.end_ts
         volume = 0. if passive else event.peak_volume
@@ -273,7 +288,7 @@ class LiveRunner:
             if not self._current_or_stash(session, generation_id, snapshot):
                 return
             self.continuation = None
-            result = transition(app.state, ev, records, fusion, session.condition, app.config)
+            result = app.decide(ev, records, fusion, automatic=True)
             if result is None:
                 app.reject(ev.kind, "state_gate")
                 app.publish()
@@ -281,13 +296,14 @@ class LiveRunner:
             decision, inp = result
             history = delivered_history(session.turns, session.session_id)
             index = len(session.turns)
-            cues = build_cues(decision, fusion.affect, records, passive=passive)
+            cues = build_cues(decision, fusion.affect, records, text=phrase, passive=passive)
             if app.receipt:
                 app.cancel_pending()
                 app.publish()
         prepared = time.perf_counter()
         reply, generation = timed(app.realizer.generate, decision.guarded_mode,
-                                  decision.defer_mode, phrase, cues, history, index)
+                                  decision.defer_mode, phrase, cues, history, index,
+                                  no_question=bool(decision.flags.get("question_suppressed")))
         timing = dict(snapshot.timing,
                       fusion_policy_ms=round((prepared-ready)*1000, 3),
                       generation_ms=generation, display_ms=None, total_turn_ms=None)

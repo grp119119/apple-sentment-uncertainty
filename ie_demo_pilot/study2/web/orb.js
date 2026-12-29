@@ -82,6 +82,61 @@ function sampleFrame(now){
     body:JSON.stringify(sample)}).catch(()=>{});
 }
 document.addEventListener("visibilitychange",()=>{frameStart=0;});
+let camEls=null;
+function ensureCamHud(){
+  if(camEls) return camEls;
+  const hud=document.createElement("aside");
+  hud.id="camHud"; hud.className="cam-hud"; hud.dataset.tone="idle";
+  hud.setAttribute("aria-label","摄像头感知小窗");
+  hud.innerHTML='<div class="cam-bar"><span class="cam-dot" aria-hidden="true"></span>'+
+    '<strong id="camTitle">摄像头感知</strong><div class="cam-tools">'+
+    '<button type="button" id="camSwitch" title="切换摄像头设备">⇄</button>'+
+    '<button type="button" id="camFold" title="收起或展开画面">—</button></div></div>'+
+    '<div id="camViewport" class="cam-viewport"><img id="camFrame" alt="摄像头实时人脸画面" hidden>'+
+    '<span id="camPlaceholder">等待摄像头画面…</span></div>'+
+    '<small id="camSummary" class="cam-summary">正在检测摄像头状态…</small>';
+  document.body.append(hud);
+  const fold=hud.querySelector("#camFold"),sw=hud.querySelector("#camSwitch");
+  fold.onclick=()=>{const folded=hud.classList.toggle("folded");fold.textContent=folded?"＋":"—";};
+  sw.onclick=()=>{
+    sw.disabled=true;
+    fetch("/api/camera_switch",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})
+      .catch(()=>{}).finally(()=>setTimeout(()=>{sw.disabled=false;},500));
+  };
+  camEls={hud,frame:hud.querySelector("#camFrame"),placeholder:hud.querySelector("#camPlaceholder"),
+          summary:hud.querySelector("#camSummary"),title:hud.querySelector("#camTitle")};
+  return camEls;
+}
+async function pollCamera(){
+  if(!document.hidden){
+    try{
+      const res=await fetch("/api/camera_preview",{cache:"no-store"});
+      if(res.ok){
+        const cam=await res.json();
+        if(!cam.visible){
+          if(camEls) camEls.hud.hidden=true;
+        }else{
+          const el=ensureCamHud();
+          el.hud.hidden=false;
+          el.hud.dataset.tone=cam.tone||"idle";
+          el.title.textContent=cam.camera_index==null?"摄像头感知":("摄像头 #"+cam.camera_index);
+          el.summary.textContent=cam.summary||"";
+          if(cam.frame){
+            el.frame.src=cam.frame;
+            el.frame.hidden=false;
+            el.placeholder.hidden=true;
+          }else{
+            el.frame.hidden=true;
+            el.placeholder.hidden=false;
+            el.placeholder.textContent=cam.status==="waiting"?"点击「开始体验」后开启镜头":"等待镜头画面…";
+          }
+        }
+      }
+    }catch{}
+  }
+  setTimeout(pollCamera,240);
+}
+pollCamera();
 if(!sphere){
   const garden=new GardenRenderer(canvas,ctx);
   addEventListener("resize",()=>garden.resize());

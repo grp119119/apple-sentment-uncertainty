@@ -10,8 +10,28 @@ from datetime import datetime, timezone
 from enum import StrEnum
 
 POLICY_CORE_VERSION = "policy-v1.0-frozen"
-REALIZER_VERSION = "realizer-v1.1"
-STUDY2_CONFIG_VERSION = "study2-live-v1.0"
+REALIZER_VERSION = "realizer-v1.2"
+STUDY2_CONFIG_VERSION = "study2-live-v1.0.1"
+STUDY2_V1_1_CONFIG_VERSION = "study2-live-v1.1.1"
+
+
+@dataclass(frozen=True)
+class Study2Mechanisms:
+    high_h_decoupling: bool = False
+    inconsistency_cue: bool = False
+    proactive_care: bool = False
+
+    @property
+    def any_enabled(self) -> bool:
+        return self.high_h_decoupling or self.inconsistency_cue or self.proactive_care
+
+    @classmethod
+    def v1_0(cls):
+        return cls()
+
+    @classmethod
+    def v1_1(cls):
+        return cls(True, True, True)
 
 
 class Study2Condition(StrEnum):
@@ -22,7 +42,7 @@ class Study2Condition(StrEnum):
 @dataclass(frozen=True)
 class Study2Config:
     vad_utterance_end_s: float = 1.8
-    passive_silence_window_s: float = 15.0
+    passive_silence_window_s: float = 10.0
 
     def __post_init__(self):
         times = (self.vad_utterance_end_s, self.passive_silence_window_s)
@@ -43,7 +63,12 @@ class Metadata:
     voided: bool
     policy_core_version: str = field(default=POLICY_CORE_VERSION, init=False)
     realizer_version: str = field(default=REALIZER_VERSION, init=False)
+    mechanisms: Study2Mechanisms = field(default_factory=Study2Mechanisms)
     study2_config_version: str = field(default=STUDY2_CONFIG_VERSION, init=False)
+
+    def __post_init__(self):
+        if self.mechanisms.any_enabled:
+            self.study2_config_version = STUDY2_V1_1_CONFIG_VERSION
 
 
 @dataclass(kw_only=True)
@@ -118,6 +143,8 @@ class Session(Metadata):
     error: str | None = None
     mode: str = "demo"
     llm_backend: str = "mock"
+    llm_model: str | None = None
+    lock_llm_model: bool = False
     growth_count: int = 0
     lock_growth_stage: bool = False
     locked_stage: int = 4
@@ -133,13 +160,18 @@ class Session(Metadata):
 
 # Fail closed even under python -O. Match fullwidth text and untrusted model output.
 _PRIVATE = re.compile(
-    r"ours|emotion[\s_-]*only|baseline|direct|tentative|confirm|wait|defer|"
+    r"(?<![a-z])(?:ours|emotion[\s_-]*only|baseline|direct|tentative|confirm|wait|defer|"
     r"joy|happy|anger|angry|sadness|sad|fear|disgust|neutral|surprise|"
-    r"policy[-_ ]?v|realizer[-_ ]?v|entropy|q[_ -]?fus|分歧度|预测熵|fps|frame_ms|fallback|content_guard|"
+    r"policy[-_ ]?v|realizer[-_ ]?v|entropy|q[_ -]?fus|fps|frame_ms|fallback|content_guard|"
     r"generation[_ -]?id|merged[_ -]?segments|continuation[_ -]?merged|config[_ -]?check|"
-    r"token[_ -]?usage|(?:prompt|completion|total)[_ -]?tokens|整体情感倾向|信息性质|感知确定度|"
+    r"token[_ -]?usage|(?:prompt|completion|total)[_ -]?tokens|implicit_silent|explicit_(?:silent|ack)|"
     r"attempts|llm_backend|lock_growth_stage|locked_stage|vad_utterance_end_s|passive_silence_window_s|"
-    r"policy_core_version|realizer_version|偏轻快积极|偏紧绷高唤醒|偏低落沉重|偏平缓中性|"
+    r"policy_core_version|realizer_version|study2_config_version|study2[-_ ]?live|v1\.[01]|"
+    r"mechanisms|study2mechanisms|disagreement_kind|positive_vs_negative|negative_vs_positive|negative_subtypes|"
+    r"question_suppressed|last_question|(?:lock[_ -]?)?llm[_ -]?model|qwen[0-9.]*[-_ ]?(?:plus|max)?|"
+    r"policy[-_ ]?profile|high[-_ ]?h[-_ ]?decoupl(?:ing|ed)|inconsistency[-_ ]?cue|"
+    r"proactive[-_ ]?care)(?![a-z])|分歧度|预测熵|整体情感倾向|信息性质|感知确定度|提问约束|"
+    r"跨模态一致性|回应原则|当前情境|偏轻快积极|偏紧绷高唤醒|偏低落沉重|偏平缓中性|"
     r"当前多模态线索|辅助参考,不代表用户真实感受|尚未证实具体感受|"
     r"(?<![a-z])[hc]\s*(?:值|为)?\s*[:=]?\s*[+-]?(?:\d|\.\d)|[\[\]【】]", re.I
 )
